@@ -7,7 +7,7 @@ import type { Localized } from '../types'
  * katru darbu, kas šo prasmi parāda.
  */
 
-export type NodeId = 'silva' | 'anda' | 'vizium' | 'senciems' | 'mail'
+export type NodeId = 'silva' | 'anda' | 'vizium' | 'senciems' | 'rts3d' | 'mail'
 
 export type Skill = {
   id: string
@@ -59,6 +59,7 @@ export const skills: Skill[] = [
     aliases: ['unity', 'c#', 'csharp', 'c sharp', 'eksponati', 'exhibits', 'instalacijas', 'installations'],
     proof: {
       vizium: { lv: 'VIZIUM · eksponāti ar OVERLY', en: 'VIZIUM · exhibits, with OVERLY' },
+      rts3d: { lv: '2 Player RTS 3D · Android spēle', en: '2 Player RTS 3D · Android game' },
     },
   },
   {
@@ -100,6 +101,7 @@ export const skills: Skill[] = [
     aliases: ['speles', 'spele', 'games', 'game', 'gamedev'],
     proof: {
       senciems: { lv: 'Senciems · spēle pārlūkā', en: 'Senciems · a browser game' },
+      rts3d: { lv: '2 Player RTS 3D · Google Play', en: '2 Player RTS 3D · Google Play' },
     },
   },
 ]

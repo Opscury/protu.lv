@@ -85,6 +85,29 @@ const allWorks: Work[] = [
     cta: { lv: 'Spēlēt', en: 'Play it' },
     side: true,
   },
+  {
+    id: 'rts3d',
+    title: '2 Player RTS Game 3D',
+    label: { lv: 'Blakusprojekts · mobilā spēle', en: 'Side project · mobile game' },
+    spec: 'Unity · C# · Android',
+    blurb: {
+      lv:
+        'Reāllaika stratēģija diviem uz viena telefona: audzē kāpostus, veido armiju ' +
+        'un cīnies trīs joslās — pret draugu vai datoru. Google Play, 1000+ lejupielāžu.',
+      en:
+        'Real-time strategy for two on one phone: farm cabbages, raise an army and fight ' +
+        'across three lanes, against a friend or the AI. On Google Play, 1K+ downloads.',
+    },
+    image: '/work/rts3d/rts3d-battle.webp',
+    imageAlt: {
+      lv: 'Kauja trīs joslās spēlē 2 Player RTS Game 3D',
+      en: 'A three-lane battle in 2 Player RTS Game 3D',
+    },
+    href: 'https://play.google.com/store/apps/details?id=com.Opscury.TwoPlayerRTSGamePremium',
+    external: true,
+    cta: { lv: 'Skatīt Google Play', en: 'See it on Google Play' },
+    side: true,
+  },
 ]
 
 /** protu.lv rāda tikai klientu darbus (biznesa pierādījumi);
