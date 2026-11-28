@@ -88,15 +88,19 @@ const allWorks: Work[] = [
   {
     id: 'rts3d',
     title: '2 Player RTS Game 3D',
-    label: { lv: 'Blakusprojekts · mobilā spēle', en: 'Side project · mobile game' },
+    label: { lv: 'Mobilā spēle · 2021 · bez MI', en: 'Mobile game · 2021 · no AI' },
     spec: 'Unity · C# · Android',
     blurb: {
       lv:
         'Reāllaika stratēģija diviem uz viena telefona: audzē kāpostus, veido armiju ' +
-        'un cīnies trīs joslās — pret draugu vai datoru. Google Play, 1000+ lejupielāžu.',
+        'un cīnies trīs joslās — pret draugu vai datoru. Uztaisīju 2021. gadā, pirms ' +
+        'ChatGPT vēl bija iznācis, tāpēc katra koda rinda ir rakstīta ar roku, bez MI. ' +
+        'Google Play, 1000+ lejupielāžu.',
       en:
         'Real-time strategy for two on one phone: farm cabbages, raise an army and fight ' +
-        'across three lanes, against a friend or the AI. On Google Play, 1K+ downloads.',
+        'across three lanes, against a friend or the AI opponent. I built it in 2021, before ' +
+        'ChatGPT existed, so every line of code was written by hand with no AI. ' +
+        'On Google Play, 1K+ downloads.',
     },
     image: '/work/rts3d/rts3d-battle.webp',
     imageAlt: {
