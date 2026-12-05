@@ -18,6 +18,9 @@ import {
   BUILDER_TERMS,
 } from './data/builder'
 import BlogPost from './components/BlogPost'
+import LandingPage from './components/LandingPage'
+import NotFound from './components/NotFound'
+import { landingHref, landingHub, landingRoute } from './data/landing'
 import WorkRow from './components/WorkRow'
 import { BLOG_PATH, blogRoute } from './data/blog'
 
@@ -77,13 +80,17 @@ function App() {
   const route = isPersonal ? null : serviceRoute(path)
   const service = route?.service ?? null
   const blog = isPersonal ? null : blogRoute(path)
+  // Portfolio atslēgvārdu lapas (/portfolio-majaslapa/ …): tikai protu.lv, tikai latviski.
+  const landing = isPersonal ? null : landingRoute(path)
+  // Nezināma adrese: sava lapa ar noindex, nevis sākumlapa ar 200 (meklētājiem tas ir "soft 404").
+  const notFound = path !== '/' && !caseId && !route && !blog && !landing
   // Kuru plānu lasītājs piesaka; der tikai tajā lapā, kur to izvēlējās.
   const [picked, setPicked] = useState<{ path: string; plan: string } | null>(null)
   const plan = picked?.path === path ? service?.plans.find((p) => p.id === picked.plan) : undefined
   const request = service ? (plan ? (plan.requestName ?? plan.name) : service.name) : undefined
-  const subPage = Boolean(caseId || route || blog)
+  const subPage = Boolean(caseId || route || blog || landing || notFound)
   // Blogs ir tikai latviski: tur lapa vienmēr ir LV, bet izvēlētā valoda paliek atmiņā.
-  const pageLang: Lang = blog ? 'lv' : lang
+  const pageLang: Lang = blog || landing ? 'lv' : lang
 
   const t = ui[pageLang]
 
@@ -109,7 +116,7 @@ function App() {
   // Blogā angļu versijas nav: EN ved uz angļu sākumlapu, nevis uz tukšu lapu.
   const changeLang = (next: Lang) => {
     setLang(next)
-    if (blog && next === 'en') navigate('/')
+    if ((blog || landing) && next === 'en') navigate('/')
   }
 
   // Lapas maiņa: atpakaļ uz to pašu vietu, uz #enkuru vai uz augšu.
@@ -228,7 +235,15 @@ function App() {
       </div>
 
       <div id="top" className={isPersonal ? undefined : 'site-protu'}>
-        {blog ? (
+        {notFound ? (
+          <main className="case-page" id="main">
+            <NotFound lang={pageLang} />
+          </main>
+        ) : landing ? (
+          <main className="case-page" id="main">
+            <LandingPage key={landing.slug} page={landing} />
+          </main>
+        ) : blog ? (
           <main className="case-page" id="main">
             {blog.post ? <BlogPost key={blog.post.slug} post={blog.post} /> : <BlogIndex />}
           </main>
@@ -324,6 +339,11 @@ function App() {
               <a href={BUILDER_SIGNUP}>{builder.cta[pageLang]}</a>
               {pageLang === 'lv' && <a href={KONKURSI_PATH}>{t.konkursi}</a>}
               {pageLang === 'lv' && <a href={BLOG_PATH} onClick={onLinkClick}>{t.blog}</a>}
+              {pageLang === 'lv' && landingHub && (
+                <a href={landingHref(landingHub.slug)} onClick={onLinkClick}>
+                  {landingHub.h1}
+                </a>
+              )}
               <a href={SERVICES_PATH} onClick={onLinkClick}>{t.services}</a>
               <a href={VALDIS_URL}>{t.aboutMe}</a>
             </nav>

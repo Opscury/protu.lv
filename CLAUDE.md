@@ -16,7 +16,14 @@ NODE_ENV=production is set in the Windows user environment, so `npm install` ski
 
 ## Prerender and hydration
 
-- Home, Pakalpojumi, the service pages and the blog are prerendered in Latvian (`scripts/prerender.mjs`). `src/main.tsx` hydrates them, so their first client render must match that HTML exactly: no localStorage, matchMedia, Date or language reads during render, and no image swaps. Read client-only values in effects. (BuilderIntro's `currentOrientation` initializer is safe only because LightRays mounts after load.)
+- Home, Pakalpojumi, the service pages, the blog and the portfolio keyword pages (`src/content/lapas/*.md`, e.g. /portfolio-fotografam/) are prerendered in Latvian (`scripts/prerender.mjs`). `src/main.tsx` hydrates them, so their first client render must match that HTML exactly: no localStorage, matchMedia, Date or language reads during render, and no image swaps. Read client-only values in effects. (BuilderIntro's `currentOrientation` initializer is safe only because LightRays mounts after load.)
 - App renders Latvian while hydrating and switches to the visitor's language in an effect (`src/hydration.ts`), so only text nodes change.
 - `index.html`'s head script adds `lang-swap` on Home only (hides the Latvian text for visitors who will see English; Home's main content is an image, so this costs nothing, while on text-led pages it would delay their LCP) and `spa-fallback` (hides the prerendered Home when nginx serves it for another path, e.g. /darbi/silva). App's language effect clears both; a failsafe clears them if one of the app's own /assets/ scripts fails to load (or after 10s). Those classes only hide things: `main.tsx` decides hydrate vs. fresh render by comparing `<head data-path>` with the address, never from the class.
 - A hydration error shows as React #418 in the console; check LV and EN on /, /pakalpojumi/ and /darbi/silva after changes to those pages.
+
+## SEO (5 Dec 2026)
+
+- Case studies (/darbi/silva/, /darbi/anda/) are not prerendered (they read matchMedia in render) but get a head-only HTML file with their own title, canonical and og:*, so link previews and crawlers never see the Home head. Their URLs end in a slash.
+- Unknown paths render `NotFound` with `noindex` (nginx still answers 200 with index.html; a real 404 status needs an nginx rule).
+- protu.lv home carries the WebSite (`https://protu.lv/#website`) and Organization (`https://protu.lv/#org`) JSON-LD that the konkursi pages (protu-admin `konkursi/seo.py`) point to. Keep the ids in step.
+- A new keyword page = one .md file in `src/content/lapas/` (fields documented in `src/data/landing.ts`); it is prerendered and added to the sitemap automatically.

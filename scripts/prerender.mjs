@@ -12,7 +12,7 @@ const outDir = process.argv[2] ?? 'dist'
 const dist = join(root, outDir)
 const ssr = join(root, `${outDir}-ssr`)
 
-const { render, renderHomeHead, prerenderHome, prerenderPaths, sitemapXml, SITE } = await import(
+const { render, renderHomeHead, renderPathHead, headOnlyPaths, prerenderHome, prerenderPaths, sitemapXml, SITE } = await import(
   pathToFileURL(join(ssr, 'entry-server.js')).href
 )
 const template = await readFile(join(dist, 'index.html'), 'utf8')
@@ -22,6 +22,14 @@ for (const path of prerenderPaths) {
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, render(path, template))
   console.log(`prerendered ${path}`)
+}
+
+// Gadījuma izpētes: sava galva bez satura (to zīmē pārlūks), lai saites priekšskatījums nav sākumlapas.
+for (const path of headOnlyPaths) {
+  const file = join(dist, path, 'index.html')
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, renderPathHead(path, template))
+  console.log(`wrote head for ${path}`)
 }
 
 // Sākumlapa (un visu nezināmo ceļu SPA rezerve). protu.lv: pilns HTML, lai pirmā skata attēls ir

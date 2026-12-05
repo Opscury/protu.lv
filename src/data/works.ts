@@ -34,7 +34,7 @@ const allWorks: Work[] = [
     },
     image: '/work/silva/new-home-desktop.webp',
     imageAlt: { lv: 'Jaunā Bistro Silva sākumlapa', en: 'The rebuilt Bistro Silva home page' },
-    href: '/darbi/silva',
+    href: '/darbi/silva/',
     cta: { lv: 'Skatīt gadījuma izpēti', en: 'Read the case study' },
   },
   {
@@ -52,7 +52,7 @@ const allWorks: Work[] = [
     },
     image: '/work/anda/new-home-desktop.webp',
     imageAlt: { lv: 'Andas Viškas jaunā portfolio sākumlapa', en: 'Anda Viška’s new portfolio home page' },
-    href: '/darbi/anda',
+    href: '/darbi/anda/',
     cta: { lv: 'Skatīt gadījuma izpēti', en: 'Read the case study' },
   },
   {
@@ -66,7 +66,7 @@ const allWorks: Work[] = [
     },
     image: '/work/vizium/vizium-10.webp',
     imageAlt: { lv: 'VIZIUM ekspozīcijas interjers', en: 'VIZIUM exhibition interior' },
-    href: '/darbi/vizium',
+    href: '/darbi/vizium/',
     cta: { lv: 'Skatīt gadījuma izpēti', en: 'Read the case study' },
   },
   {

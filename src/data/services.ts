@@ -279,8 +279,8 @@ export const services: Service[] = [
     },
     seoDescription: {
       lv:
-        'Pārceļu mājaslapu no Wix vai Tilda uz tavu domēnu: tas pats saturs un izskats, ' +
-        'ātrāka lapa, un tā pieder tev. No €300 vai bez maksas ar Hostings Plus uz 12 mēnešiem. Jelgava.',
+        'Pārceļu mājaslapu no Wix vai Tilda: tas pats saturs un izskats, ātrāka lapa, ' +
+        'kas pieder tev. No €300 vai bez maksas ar Hostings Plus uz 12 mēnešiem.',
       en:
         'I move websites off Wix or Tilda to your own domain: same content and look, a faster ' +
         'site, and you own it. From €300, or free with a 12-month Hosting Plus plan.',
@@ -461,8 +461,8 @@ export const services: Service[] = [
     },
     seoDescription: {
       lv:
-        'Hostings un uzturēšana uz mana servera ES: HTTPS, ikdienas rezerves kopijas, ' +
-        'uzraudzība un ikmēneša atskaite. Pamata €15/mēn, Plus €35/mēn. Jelgava un visa Latvija.',
+        'Mājaslapas hostings uz mana servera ES: HTTPS, ikdienas rezerves kopijas, ' +
+        'uzraudzība un ikmēneša atskaite. Pamata €15/mēn, Plus €35/mēn.',
       en:
         'Hosting and maintenance on my own server in the EU: HTTPS, daily backups, uptime ' +
         'monitoring and a monthly report. Basic €15/month, Plus €35/month.',
@@ -653,15 +653,15 @@ export const services: Service[] = [
     },
     cardPrice: { from: true, parts: [{ amount: 79 }, { amount: 5, monthly: true }] },
     seoTitle: {
-      lv: 'Portfolio lapa pēc pasūtījuma māksliniekiem un dizaineriem · no €79',
-      en: 'Custom-made portfolio website for artists and designers · from €79',
+      lv: 'Portfolio lapa pēc pasūtījuma māksliniekiem · no €79',
+      en: 'Custom portfolio website for artists · from €79',
     },
     seoDescription: {
       lv:
-        'Portfolio lapa ar dizainu tieši tev māksliniekiem, dizaineriem un studentiem adresē vārds.protu.lv: ' +
-        '€79 vienreiz + €5/mēn vai €129 ar pirmo gadu. Izstrādāts Jelgavā, piemērs: anda.protu.lv.',
+        'Portfolio lapa ar dizainu tieši tev: māksliniekiem, dizaineriem un studentiem. ' +
+        '€79 vienreiz + €5/mēn vai €129 ar pirmo gadu. Piemērs: anda.protu.lv.',
       en:
-        'A portfolio site designed just for you, for artists, designers and students at yourname.protu.lv: ' +
+        'A portfolio site designed just for you, for artists, designers and students. ' +
         '€79 once + €5/month, or €129 including the first year. Example: anda.protu.lv.',
     },
     serviceType: 'Portfolio website',
@@ -824,7 +824,7 @@ export const portfolioExample = {
   },
   image: '/work/anda/new-home-desktop.webp',
   imageAlt: { lv: 'Andas Viškas portfolio sākumlapa', en: 'Anda Viška’s portfolio home page' },
-  caseHref: '/darbi/anda',
+  caseHref: '/darbi/anda/',
   caseLink: { lv: 'Lasīt Andas portfolio gadījuma izpēti', en: 'Read the Anda portfolio case study' },
   liveHref: 'https://anda.protu.lv',
   liveLink: { lv: 'Atvērt anda.protu.lv', en: 'Open anda.protu.lv' },

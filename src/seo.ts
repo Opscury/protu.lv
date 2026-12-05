@@ -10,6 +10,7 @@ import {
 import { allPosts, BLOG_PATH, blogPage, blogRoute, postHref, publishedPosts, type Post } from './data/blog'
 import { ui } from './data/ui'
 import { caseFromPath, caseIds, works } from './data/works'
+import { landingHref, landingRoute, landings, type Landing } from './data/landing'
 import type { Lang } from './types'
 
 /** Virsraksts, apraksts, kanoniskā adrese un JSON-LD katrai lapai.
@@ -150,6 +151,91 @@ function postJsonLd(post: Post) {
   ]
 }
 
+/** protu.lv kā vietne un kā zīmols. Konkursu lapas (protu-admin konkursi/seo.py) atsaucas uz šiem pašiem @id. */
+export const WEBSITE_ID = `${PROTU_URL}/#website`
+export const ORG_ID = `${PROTU_URL}/#org`
+
+const organization = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'protu.lv',
+  url: `${PROTU_URL}/`,
+  logo: `${PROTU_URL}/favicon.svg`,
+  image: `${PROTU_URL}/og-protu.png`,
+  email: 'valdis@protu.lv',
+  founder: { '@id': PERSON_ID },
+  areaServed: { '@type': 'Country', name: 'Latvia' },
+  knowsLanguage: ['lv', 'en'],
+}
+
+function homeJsonLd(lang: Lang, title: string, description: string) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': WEBSITE_ID,
+          name: 'protu.lv',
+          url: `${PROTU_URL}/`,
+          inLanguage: ['lv', 'en'],
+          publisher: { '@id': ORG_ID },
+        },
+        organization,
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl('/', lang)}#page`,
+          name: title,
+          description,
+          url: pageUrl('/', lang),
+          inLanguage: lang,
+          isPartOf: { '@id': WEBSITE_ID },
+          about: { '@id': ORG_ID },
+          primaryImageOfPage: `${PROTU_URL}/og-protu.png`,
+        },
+      ],
+    },
+  ]
+}
+
+function landingJsonLd(page: Landing) {
+  const url = pageUrl(landingHref(page.slug), 'lv')
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${url}#page`,
+          name: page.title,
+          description: page.description,
+          url,
+          inLanguage: 'lv',
+          dateModified: page.updated,
+          isPartOf: { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'protu.lv', url: `${PROTU_URL}/` },
+          publisher: organization,
+          ...(page.sample ? { primaryImageOfPage: `${PROTU_URL}/builder/${page.sample.id}-site.webp` } : {}),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'protu.lv', item: pageUrl('/', 'lv') },
+            ...(page.hub
+              ? []
+              : (() => {
+                  const hub = landings.find((l) => l.hub)
+                  return hub
+                    ? [{ '@type': 'ListItem', position: 2, name: hub.h1, item: pageUrl(landingHref(hub.slug), 'lv') }]
+                    : []
+                })()),
+            { '@type': 'ListItem', position: page.hub ? 2 : 3, name: page.h1, item: url },
+          ],
+        },
+      ],
+    },
+  ]
+}
+
 function blogJsonLd() {
   return [
     {
@@ -172,7 +258,17 @@ function blogJsonLd() {
 }
 
 export function pageMeta(path: string, lang: Lang): PageMeta {
-  const blog = blogRoute(path)
+  const landing = isPersonal ? null : landingRoute(path)
+  if (landing) {
+    return {
+      title: `${landing.title} · protu.lv`,
+      description: landing.description,
+      path: landingHref(landing.slug),
+      jsonLd: landingJsonLd(landing),
+      lvOnly: true,
+    }
+  }
+  const blog = isPersonal ? null : blogRoute(path)
   if (blog?.post) {
     const post = blog.post
     return {
@@ -194,7 +290,7 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
       lvOnly: true,
     }
   }
-  const route = serviceRoute(path)
+  const route = isPersonal ? null : serviceRoute(path)
   if (route?.service) {
     const s = route.service
     return {
@@ -215,7 +311,7 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
   const work = works.find((w) => w.id === caseFromPath(path))
   if (work) {
     return {
-      title: `${work.title} · ${ui[lang].caseStudy} · Valdis Viška`,
+      title: `${work.title} · ${ui[lang].caseStudy} · ${CLIENT_CASES.includes(work.id) ? 'protu.lv' : 'Valdis Viška'}`,
       description: work.blurb[lang],
       path: work.href,
       jsonLd: [],
@@ -223,8 +319,21 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
       base: CLIENT_CASES.includes(work.id) ? PROTU_URL : SITE,
     }
   }
+  if (path !== '/') {
+    // Nezināma adrese (App rāda NotFound): noindex, lai tā nekļūst par sākumlapas dublikātu.
+    return {
+      title: lang === 'lv' ? 'Lapa nav atrasta · protu.lv' : 'Page not found · protu.lv',
+      description: '',
+      path,
+      jsonLd: [],
+      lvOnly: true,
+      noindex: true,
+    }
+  }
   if (!isPersonal) {
-    return { title: ui[lang].protuTitle, description: ui[lang].protuDescription, path: '/', jsonLd: [] }
+    const title = ui[lang].protuTitle
+    const description = ui[lang].protuDescription
+    return { title, description, path: '/', jsonLd: homeJsonLd(lang, title, description) }
   }
   return { title: ui[lang].documentTitle, description: ui[lang].documentDescription, path: '/', jsonLd: [] }
 }
@@ -308,6 +417,7 @@ export function renderHead(template: string, meta: PageMeta, lang: Lang) {
     content('name', 'twitter:title', meta.title),
     content('name', 'twitter:description', meta.description),
     content('property', 'og:image', OG_IMAGE),
+    content('property', 'og:site_name', isPersonal ? 'valdis.protu.lv' : 'protu.lv'),
     content('property', 'og:image:alt', OG_IMAGE_ALT),
     content('name', 'twitter:image', OG_IMAGE),
     href('rel="canonical"', url),
@@ -340,7 +450,15 @@ export const prerenderPaths = isPersonal
       ...services.map((s) => serviceHref(s.slug)),
       BLOG_PATH,
       ...allPosts.map((p) => postHref(p.slug)),
+      ...landings.map((l) => landingHref(l.slug)),
     ]
+
+/** Gadījuma izpētes nav iepriekšrenderētas (tās lasa ekrāna platumu jau pirmajā renderī), bet tām ir
+ *  sava galva: virsraksts, apraksts, kanoniskā adrese un og:*, lai saites priekšskatījums un meklētāji
+ *  neredz sākumlapas galvu. Tikai tās, kuru kanoniskā adrese ir šajā vietnē. */
+export const headOnlyPaths = works
+  .filter((w) => !w.external && (isPersonal ? !CLIENT_CASES.includes(w.id) : true))
+  .map((w) => w.href)
 
 /** protu.lv sākumlapa ir iepriekšrenderēta (pirmā skata attēls ir HTML no pirmā baita); valdis.protu.lv nav. */
 export const prerenderHome = !isPersonal
@@ -351,7 +469,7 @@ export function sitemapXml() {
   const ownCases = caseIds.filter((id) => (isPersonal ? !CLIENT_CASES.includes(id) : true))
   const bilingual = [
     '/',
-    ...ownCases.map((id) => `/darbi/${id}`),
+    ...ownCases.map((id) => works.find((w) => w.id === id)!.href),
     ...(isPersonal ? [] : [SERVICES_PATH, ...services.map((s) => serviceHref(s.slug))]),
   ]
   const xml = (s: string) => s.replace(/&/g, '&amp;')
@@ -365,13 +483,14 @@ export function sitemapXml() {
   </url>`,
     ),
   )
-  // Blogs ir tikai latviski: viena adrese bez valodu alternatīvām; melnraksti nav iekšā.
+  // Blogs un portfolio lapas ir tikai latviski: viena adrese bez valodu alternatīvām; melnraksti nav iekšā.
   const newest = publishedPosts.map((p) => p.updated ?? p.date).sort().at(-1)
   const blogPaths = isPersonal
     ? []
     : [
         { path: BLOG_PATH, lastmod: newest },
         ...publishedPosts.map((p) => ({ path: postHref(p.slug), lastmod: p.updated ?? p.date })),
+        ...landings.map((l) => ({ path: landingHref(l.slug), lastmod: l.updated })),
       ]
   const blogEntries = blogPaths.map(
     ({ path, lastmod }) => `  <url>

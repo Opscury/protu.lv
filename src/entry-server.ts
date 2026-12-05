@@ -2,7 +2,7 @@ import { StrictMode, createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import { setServerPath } from './router'
-import { pageMeta, prerenderHome, prerenderPaths, renderHead, sitemapXml } from './seo'
+import { headOnlyPaths, pageMeta, prerenderHome, prerenderPaths, renderHead, sitemapXml } from './seo'
 
 /** Būvēšanas ieeja (scripts/prerender.mjs): lapa kā gatavs HTML ar īstu tekstu. */
 export function render(path: string, template: string) {
@@ -21,5 +21,11 @@ export function renderHomeHead(template: string) {
   return renderHead(template, pageMeta('/', 'lv'), 'lv')
 }
 
-export { prerenderHome, prerenderPaths, sitemapXml }
+/** Gadījuma izpētes: tikai sava galva (virsraksts, apraksts, canonical, og:*), saturu zīmē pārlūks.
+ *  Bez <head data-path>, tāpēc index.html to neuzskata par rezerves lapu un main.tsx zīmē no jauna. */
+export function renderPathHead(path: string, template: string) {
+  return renderHead(template, pageMeta(path, 'lv'), 'lv')
+}
+
+export { headOnlyPaths, prerenderHome, prerenderPaths, sitemapXml }
 export { SITE } from './site'
