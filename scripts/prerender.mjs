@@ -1,7 +1,7 @@
 // Pēc `vite build`: pakalpojumu lapas kļūst par statisku HTML ar īstu tekstu
 // (dist/pakalpojumi/…/index.html), un tiek uzģenerēts dist/sitemap.xml.
 // Pārlūkā React lapu uzzīmē no jauna, tāpēc viss pārējais strādā kā līdz šim.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -15,7 +15,16 @@ const ssr = join(root, `${outDir}-ssr`)
 const { render, renderHomeHead, renderPathHead, headOnlyPaths, prerenderHome, prerenderPaths, sitemapXml, SITE } = await import(
   pathToFileURL(join(ssr, 'entry-server.js')).href
 )
-const template = await readFile(join(dist, 'index.html'), 'utf8')
+// Inter Tight (latin + latin-ext, Latvian needs both) is preloaded: without it the text reflows when the
+// font arrives (Lighthouse CLS 0.15 on text-led pages on a phone, 5 Dec 2026).
+const fonts = (await readdir(join(dist, 'assets'))).filter((f) => /^inter-tight-latin(-ext)?-wght-normal-.*\.woff2$/.test(f))
+const preload = fonts
+  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`)
+  .join('\n    ')
+const template = (await readFile(join(dist, 'index.html'), 'utf8')).replace(
+  /(\s*)(<link rel="stylesheet")/,
+  (_, space, link) => `${space}${preload}${space}${link}`,
+)
 
 for (const path of prerenderPaths) {
   const file = join(dist, path, 'index.html')
@@ -41,6 +50,11 @@ if (prerenderHome) {
   await writeFile(join(dist, 'index.html'), renderHomeHead(template))
   console.log('wrote home head')
 }
+
+// 404.html: nginx's error_page for addresses that are no file (see deploy/nginx-404.md). Its head says
+// noindex; React draws NotFound for whatever address it is shown at.
+await writeFile(join(dist, '404.html'), render('/404', template))
+console.log('wrote 404.html')
 
 await writeFile(join(dist, 'sitemap.xml'), sitemapXml())
 console.log('wrote sitemap.xml')

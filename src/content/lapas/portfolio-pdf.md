@@ -3,7 +3,7 @@ slug: portfolio-pdf
 title: Portfolio PDF pieteikumam: konkursi un studijas
 description: Kā sagatavot portfolio PDF konkursam, rezidencei vai iestājpārbaudījumiem, un kā protu.lv to saliek no tavas lapas, pārbaudot faila lielumu.
 h1: Portfolio PDF pieteikumam
-lead: Konkursi, rezidences, stipendijas un augstskolas gandrīz vienmēr prasa portfolio failā. Lūk, kā to sagatavot, lai tas atbilst prasībām.
+lead: Konkursi, rezidences, stipendijas un augstskolas gandrīz vienmēr prasa portfolio failā. Te ir, kā to sagatavot, lai tas atbilstu prasībām.
 updated: 2026-12-05
 calls: /konkursi/veids/rezidence/
 callsLabel: Rezidences māksliniekiem
@@ -30,7 +30,7 @@ Nesūti visiem vienu un to pašu failu. Rezidencei izvēlies darbus, kas saistī
 
 ## Kā to dara protu.lv
 
-Protu lapās darbi jau ir ar parakstiem, tāpēc PDF nav jāliek kopā no jauna. Izvēlies darbus un secību un lejupielādē PDF, CV un JPG paku. PDF tiek pārbaudīts pēc konkrētā pieteikuma prasībām, arī pēc faila lieluma. Bezmaksas plānā ir 3 pieteikumu komplekti sezonā.
+Protu lapās darbi jau ir ar parakstiem, tāpēc PDF nav jāliek kopā no jauna. Izvēlies darbus un secību, tad lejupielādē PDF, CV un JPG paku. Protu lapas pārbauda PDF pēc konkrētā pieteikuma prasībām, arī faila izmēru. Bezmaksas plānā ir 3 pieteikumu komplekti sezonā.
 
 ## Iestājpārbaudījumiem
 

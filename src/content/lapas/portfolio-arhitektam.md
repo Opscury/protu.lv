@@ -12,7 +12,7 @@ callsLabel: Arhitektūras konkursi
 
 ## Statuss ir svarīgs
 
-Arhitektūrā vienmēr jāsaprot, vai projekts ir uzbūvēts, vēl top, palika konkursa stadijā vai bija studiju darbs. Arhitektūras jomai paraksts saliekas no vietas, platības un statusa, piemēram: «Māja pie bērziem, Jelgava, 240 m², realizēts».
+Arhitektūrā vienmēr jāsaprot, vai projekts ir uzbūvēts, vēl top, palika konkursa stadijā vai bija studiju darbs. Arhitektūras jomā paraksts veidojas no vietas, platības un statusa, piemēram: «Māja pie bērziem, Jelgava, 240 m², realizēts».
 
 ## Rasējumi un fotogrāfijas kopā
 
@@ -20,7 +20,7 @@ Labs arhitektūras projekts parāda gan rezultātu, gan domu: fotogrāfijas vai 
 
 ## A3 PDF
 
-Arhitektūras portfolio bieži iesniedz A3 formātā. Protu lapās PDF var būt A3, un katram pieteikumam vari izvēlēties savus projektus un secību. Fails tiek pārbaudīts arī pēc lieluma, jo birojiem un konkursiem bieži ir limits.
+Arhitektūras portfolio bieži iesniedz A3 formātā. Protu lapās PDF var būt A3, un katram pieteikumam vari izvēlēties savus projektus un secību. Protu lapas pārbauda arī faila izmēru, jo birojiem un konkursiem bieži ir ierobežojums.
 
 ## Studentiem un jaunajiem arhitektiem
 

@@ -902,7 +902,10 @@ export const servicesPage = {
 export function serviceRoute(path: string): { service: Service | null } | null {
   const m = path.match(/^\/pakalpojumi(?:\/([\w-]+))?\/?$/)
   if (!m) return null
-  return { service: services.find((s) => s.slug === m[1]) ?? null }
+  if (!m[1]) return { service: null }
+  // Nezināms pakalpojums: null, lai App rāda NotFound (noindex), nevis pārskata kopiju.
+  const service = services.find((s) => s.slug === m[1])
+  return service ? { service } : null
 }
 
 /** "no €400", "€15/mēn", "€79 + €5/mēn". */

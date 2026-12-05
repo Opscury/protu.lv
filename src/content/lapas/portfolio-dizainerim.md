@@ -15,7 +15,7 @@ Glezna var runāt pati par sevi, bet dizaina projektam vajag kontekstu. Kāds bi
 
 ## Norādi savu lomu
 
-Komandas projektos vienmēr raksti, ko darīji pats, piemēram: «Zīmola identitāte, loma: vadošā dizainere, 2025». Dizaina jomai Protu lapās ir vieta lomai, tāpēc tā parādās pie katra darba un arī PDF.
+Komandas projektos vienmēr raksti, ko darīji pats, piemēram: «Zīmola identitāte, loma: vadošā dizainere, 2025». Dizaina jomā Protu lapās ir atsevišķs lauks lomai, tāpēc tā parādās pie katra darba un arī PDF.
 
 ## Studiju darbi ir derīgi
 

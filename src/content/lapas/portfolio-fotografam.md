@@ -16,7 +16,7 @@ Fotogrāfijas konkursos un portfolio skatēs parasti vērtē sēriju: kadrus, ka
 
 ## Paraksts fotogrāfam
 
-Pie kadra var norādīt sēriju, vietu, gadu un tirāžu, piemēram: «Sērija «Krasts», Pāvilosta, 2024, tirāža 5». Ja pārdod izdrukas, tirāža ir svarīga. Ja strādā pasūtījumā, to vari atstāt tukšu.
+Pie kadra var norādīt sēriju, vietu, gadu un tirāžu, piemēram: «Sērija «Krasts», Pāvilosta, 2024, tirāža 5». Ja pārdod izdrukas, tirāža ir svarīga. Ja strādā pēc pasūtījuma, šo lauku vari atstāt tukšu.
 
 ## Bildes, kas ielādējas ātri
 
@@ -24,8 +24,8 @@ Tu augšupielādē oriģinālu, un lapa katram ekrānam sagatavo piemērota izm�
 
 ## PDF ar faila limitu
 
-Daudzi konkursi pieņem PDF tikai līdz noteiktam izmēram, piemēram, 10 MB. Ar fotogrāfijām to viegli pārsniegt. Protu lapās PDF tiek pārbaudīts arī pēc faila lieluma, tāpēc jau pirms iesniegšanas zini, vai tas der.
+Daudzi konkursi pieņem PDF tikai līdz noteiktam izmēram, piemēram, 10 MB. Ar fotogrāfijām to viegli pārsniegt. Protu lapas pārbauda arī PDF faila izmēru, tāpēc jau pirms iesniegšanas zini, vai tas der.
 
 ## Pasūtījumi un savi projekti
 
-Ja fotografē kāzas vai produktus un taisi arī savus projektus, liec tos atsevišķos projektos. Pasūtītājs ieraudzīs savu, žūrija savu. Konkursa pieteikumam saliec PDF tikai no tiem, kas atbilst tēmai.
+Ja fotografē kāzas vai produktus un taisi arī savus projektus, liec tos atsevišķos projektos. Tā pasūtītājs ieraudzīs savus darbus, bet žūrija savus. Konkursa pieteikumam saliec PDF tikai no tiem, kas atbilst tēmai.

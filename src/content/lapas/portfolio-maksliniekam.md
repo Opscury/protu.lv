@@ -16,7 +16,7 @@ Pirmkārt, skaidru virzienu. Labāk 10 darbi no vienas sērijas nekā 30 pilnīg
 
 ## Paraksts, kādu prasa māksla
 
-Glezniecības un grafikas darbiem paraksts saliekas no tehnikas, izmēra un gada, piemēram: «Kūts martā. Eļļa uz audekla, 80 × 100 cm, 2025». Tas pats paraksts nonāk arī PDF, tāpēc tas nav jāraksta divreiz.
+Glezniecības un grafikas darbiem paraksts veidojas no tehnikas, izmēra un gada, piemēram: «Kūts martā. Eļļa uz audekla, 80 × 100 cm, 2025». Tas pats paraksts nonāk arī PDF, tāpēc tas nav jāraksta divreiz.
 
 ## Viena izlase, vairāki pieteikumi
 

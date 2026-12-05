@@ -16,10 +16,10 @@ Instagram ir labs, lai cilvēki tevi atrastu. Bet konkursa žūrija, kurators va
 
 ## Kas tev būs
 
-- Lapa adresē vards.protu.lv, kas strādā telefonā un datorā.
+- Lapa adresē vards.protu.lv, kas labi izskatās gan telefonā, gan datorā.
 - Projekti ar darbiem un parakstiem, kādus prasa tava joma: fotogrāfam sērija un tirāža, arhitektam platība un statuss, dizainerim loma projektā.
-- Izskats no gataviem variantiem. Tos ir grūti sabojāt, pat ja dizains nav tava joma.
-- Pieteikuma PDF: katram konkursam saliec savu darbu komplektu, un fails tiek pārbaudīts pēc pieteikuma prasībām, arī pēc lieluma.
+- Izskatu izvēlies no gataviem variantiem, un tos ir grūti sabojāt, pat ja dizains nav tava joma.
+- Pieteikuma PDF: katram konkursam saliec savu darbu komplektu, un Protu lapas pārbauda, vai fails atbilst pieteikuma prasībām, arī izmēra ziņā.
 
 ## Kā tas notiek
 

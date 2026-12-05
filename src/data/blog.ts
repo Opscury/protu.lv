@@ -116,11 +116,14 @@ export const allPosts: Post[] = Object.entries(files)
 export const publishedPosts = allPosts.filter((p) => !p.draft)
 export const listedPosts = import.meta.env.DEV ? allPosts : publishedPosts
 
-/** /blog/ → saraksts; /blog/<slug>/ → raksts; citādi null. Nezināms slug rāda sarakstu. */
+/** /blog/ → saraksts; /blog/<slug>/ → raksts; citādi (arī nezināms slug) null. */
 export function blogRoute(path: string): { post: Post | null } | null {
   const m = path.match(/^\/blog(?:\/([\w-]+))?\/?$/)
   if (!m) return null
-  return { post: allPosts.find((p) => p.slug === m[1]) ?? null }
+  if (!m[1]) return { post: null }
+  // Nezināms raksts: null, lai App rāda NotFound (noindex), nevis saraksta kopiju.
+  const post = allPosts.find((p) => p.slug === m[1])
+  return post ? { post } : null
 }
 
 const MONTHS = [
