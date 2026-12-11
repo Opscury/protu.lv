@@ -644,11 +644,11 @@ export const services: Service[] = [
     name: { lv: 'Portfolio lapa pēc pasūtījuma', en: 'Custom-made portfolio site' },
     problem: { lv: 'Darbi izkaisīti pa Instagram un mapēm', en: 'Your work is scattered across Instagram and folders' },
     scope: {
-      lv: 'Salieku tos vienā lapā adresē vārds.protu.lv',
+      lv: 'Salieku tos vienā lapā adresē vards.protu.lv',
       en: 'I put it on one page at yourname.protu.lv',
     },
     pitch: {
-      lv: 'Negribi pats? Salieku tavus darbus un uztaisu lapu ar dizainu tieši tev, adresē vārds.protu.lv.',
+      lv: 'Negribi pats? Salieku tavus darbus un uztaisu lapu ar dizainu tieši tev, adresē vards.protu.lv.',
       en: 'Rather not do it yourself? I set up your work and design the site just for you, at yourname.protu.lv.',
     },
     cardPrice: { from: true, parts: [{ amount: 79 }, { amount: 5, monthly: true }] },

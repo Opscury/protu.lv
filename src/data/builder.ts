@@ -43,7 +43,7 @@ export const builder = {
     {
       id: 'marta',
       verb: { lv: 'gleznot', en: 'paint' },
-      address: 'marta.protu.lv',
+      address: 'marta-zvirgzde.protu.lv',
       person: 'Marta Zvirgzde',
       look: { lv: 'Papīrs', en: 'Papīrs (paper)' },
       caption: { lv: 'Kūts martā. Eļļa uz audekla, 80 × 100 cm, 2025', en: 'Oil on canvas, 80 × 100 cm, 2025' },
@@ -56,7 +56,7 @@ export const builder = {
     {
       id: 'kriss',
       verb: { lv: 'fotografēt', en: 'photograph' },
-      address: 'kriss.protu.lv',
+      address: 'kriss-vitols.protu.lv',
       person: 'Krišs Vītols',
       look: { lv: 'Tumsa', en: 'Tumsa (dark)' },
       caption: { lv: 'Sērija «Krasts», Pāvilosta, 2024, tirāža 5', en: 'Series “Shore”, Pāvilosta, 2024, edition of 5' },
@@ -69,7 +69,7 @@ export const builder = {
     {
       id: 'elina',
       verb: { lv: 'projektēt', en: 'design' },
-      address: 'elina.protu.lv',
+      address: 'elina-rudzite.protu.lv',
       person: 'Elīna Rudzīte',
       look: { lv: 'Žurnāls', en: 'Žurnāls (magazine)' },
       caption: { lv: 'Māja pie bērziem, Jelgava, 240 m², realizēts', en: 'House by the birches, Jelgava, 240 m², built' },
@@ -82,7 +82,7 @@ export const builder = {
     {
       id: 'toms',
       verb: { lv: 'rakstīt', en: 'write' },
-      address: 'toms.protu.lv',
+      address: 'toms-apinis.protu.lv',
       person: 'Toms Apinis',
       look: { lv: 'Grāmata', en: 'Grāmata (book)' },
       caption: { lv: 'Klusā osta, tulkojums FR → LV, 2024', en: 'Klusā osta, translated FR → LV, 2024' },

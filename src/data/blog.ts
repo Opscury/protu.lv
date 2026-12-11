@@ -17,7 +17,7 @@ export const blogCtas = {
   portfolio: {
     title: 'Saliec savu portfolio lapu bez maksas',
     text:
-      'Ieliec darbus vienreiz, un tev būs lapa vārds.protu.lv un PDF konkursu un studiju pieteikumiem.',
+      'Ieliec darbus vienreiz, un tev būs lapa vards.protu.lv un PDF konkursu un studiju pieteikumiem.',
     href: BUILDER_SIGNUP,
     linkLabel: 'Izveidot savu lapu',
     secondary: {
