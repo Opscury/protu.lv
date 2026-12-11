@@ -86,6 +86,33 @@ const allWorks: Work[] = [
     side: true,
   },
   {
+    id: 'dyp',
+    title: 'Defend Your Planet',
+    label: { lv: 'Mobilā spēle · 2026', en: 'Mobile game · 2026' },
+    spec: 'Unity 6 · C# · Android',
+    blurb: {
+      lv:
+        'Planēta ar seju atkaujas no lidojošajiem šķīvīšiem: tā griežas, tu ar vienu ' +
+        'pirkstu izvēlies īsto brīdi šāvienam un starp viļņiem būvē silosus un rūpnīcas. ' +
+        '15 līmeņu kampaņa un bezgalīgais režīms, latviski un angliski. Spēli izdomāju un ' +
+        'uzzīmēju pats, 2026. gada kodu un tekstus rakstīju kopā ar MI.',
+      en:
+        'A planet with a face fights off flying saucers: it keeps spinning, you time each ' +
+        'shot with one finger and build silos and factories between waves. A 15-level ' +
+        'campaign and an endless mode, in English and Latvian. I designed the game and drew ' +
+        'the art myself, and wrote the 2026 code and texts with AI.',
+    },
+    image: '/work/dyp/dyp-planet.webp',
+    imageAlt: {
+      lv: 'Smaidoša planēta ar raķešu silosiem un lidojošajiem šķīvīšiem spēlē Defend Your Planet',
+      en: 'A grinning planet ringed with missile silos and flying saucers in Defend Your Planet',
+    },
+    href: 'https://play.google.com/store/apps/details?id=com.Opscury.DefendYourPlanet',
+    external: true,
+    cta: { lv: 'Skatīt Google Play', en: 'See it on Google Play' },
+    side: true,
+  },
+  {
     id: 'rts3d',
     title: '2 Player RTS Game 3D',
     label: { lv: 'Mobilā spēle · 2021 · bez MI', en: 'Mobile game · 2021 · no AI' },
