@@ -1,4 +1,12 @@
-# Real 404 status for protu.lv (prepared 5 Dec 2026, not applied)
+# Real 404 status for protu.lv (applied 11 Dec 2026)
+
+Applied on the server on 11 Dec 2026 (backup of the old block: `/root/protu.lv.nginx.bak-20261211`). valdis.protu.lv still has the old fallback.
+
+## Sample sites as real addresses (11 Dec 2026)
+
+`marta-zvirgzde`, `kriss-vitols`, `elina-rudzite` and `toms-apinis.protu.lv` are links in `/srv/sites/` to `/var/www/protu.lv/current/piemeri/<marta|kriss|elina|toms>`, so they follow every protu.lv deploy. `lapas-certs.sh` issued their certificates. The names are reserved in protu-lapas (`accounts/names.py`, `SAMPLE_NAMES`).
+
+## The 404 change
 
 Today nginx answers every unknown address with `index.html` and status 200. React then shows
 "Šādas lapas nav" with `noindex`, but search engines still see a 200 ("soft 404").
