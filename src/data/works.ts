@@ -139,6 +139,33 @@ const allWorks: Work[] = [
     side: true,
   },
   {
+    id: 'cheeks',
+    title: 'Cheeks and the Cat',
+    label: { lv: 'Mobil? sp?le ? 2026', en: 'Mobile game ? 2026' },
+    spec: 'Unity 6 ? C# ? Android',
+    blurb: {
+      lv:
+        'K?mis, ritenis un ?oti garlaic?gs ka?is. Septi?as naktis tu sarg? Cheeks riekstus, ' +
+        'kam?r ka?is grib tikai sp?l?ties; ar nesaglab?tajiem riekstiem pamaz?m iek?rtojas ala. ' +
+        'Bez kontiem, darbojas bez interneta, ar vienu rekl?mu tikai tad, kad pats to v?lies. ' +
+        'Latviski un angliski. Sp?li tais?ju kop? ar MI.',
+      en:
+        'A hamster, a wheel and a very bored cat. For seven nights you keep Cheeks\'s nuts safe ' +
+        'while the cat just wants to play, and the nuts you save slowly furnish his burrow. ' +
+        'No accounts, works offline, and one optional ad only when you ask for it. ' +
+        'In English and Latvian. Built together with AI.',
+    },
+    image: '/work/cheeks/cheeks-screens.webp',
+    imageAlt: {
+      lv: 'Cheeks and the Cat: k?mis skrien riten?, virs vi?a kast? s?? ka?is; blakus Alas iek?rto?anas ekr?ns',
+      en: 'Cheeks and the Cat: a hamster runs in a wheel while the cat watches from a box, next to the Burrow screen',
+    },
+    href: 'https://play.google.com/store/apps/details?id=com.Opscury.Cheeks',
+    external: true,
+    cta: { lv: 'Skat?t Google Play', en: 'See it on Google Play' },
+    side: true,
+  },
+  {
     id: 'rts3d',
     title: '2 Player RTS Game 3D',
     label: { lv: 'Mobilā spēle · 2021 · bez MI', en: 'Mobile game · 2021 · no AI' },
