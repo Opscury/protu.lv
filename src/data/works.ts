@@ -15,7 +15,10 @@ export type Work = {
   href: string
   external?: boolean
   cta: Localized
+  /** Pašu spēles: sākumlapā tās ir kompaktā režģī zem lielajām rindām. */
   side?: boolean
+  /** Vēl top: pie apzīmējuma parādās statusa punkts. */
+  wip?: boolean
 }
 
 const allWorks: Work[] = [
@@ -112,21 +115,45 @@ const allWorks: Work[] = [
     side: true,
   },
   {
+    id: 'clc',
+    title: 'Couple Last Conductors',
+    label: { lv: 'Steam spēle · top', en: 'Steam game · in development' },
+    spec: 'Godot 4 · GDScript · Windows',
+    blurb: {
+      lv:
+        'Dīvāna kooperatīvā spēle diviem uz viena ļodzīga vilcieniņa: met ogles, sēdini pasažierus ' +
+        'un izgaisini kvēpu bumbuļus, pirms tumsa panāk. Top Godot dzinējā kopā ar MI; ' +
+        'demo plānots Steam Couch Co-op Fest laikā 2027. gada februārī.',
+      en:
+        'Couch co-op for two on one wobbly little train: shovel coal, seat riders and poof ' +
+        'soot-balls before the dark catches up. In the works in Godot, built with AI; ' +
+        'a demo is planned for the Steam Couch Co-op Fest in February 2027.',
+    },
+    image: '/work/clc/clc-capsule.webp',
+    imageAlt: {
+      lv: 'Couple Last Conductors: vilciena vagons naktī, kvēpu bumbuļi uz jumta un gaismas uzliesmojums',
+      en: 'Couple Last Conductors: a train car at night, soot-balls on the roof and a burst of light',
+    },
+    href: 'https://store.steampowered.com/app/1969040/Couple_Last_Conductors/',
+    external: true,
+    cta: { lv: 'Skatīt Steam', en: 'See it on Steam' },
+    side: true,
+    wip: true,
+  },
+  {
     id: 'dyp',
     title: 'Defend Your Planet',
     label: { lv: 'Mobilā spēle · 2026', en: 'Mobile game · 2026' },
     spec: 'Unity 6 · C# · Android',
     blurb: {
       lv:
-        'Planēta ar seju atkaujas no lidojošajiem šķīvīšiem: tā griežas, tu ar vienu ' +
-        'pirkstu izvēlies īsto brīdi šāvienam un starp viļņiem būvē silosus un rūpnīcas. ' +
-        '15 līmeņu kampaņa un bezgalīgais režīms, latviski un angliski. Spēli izdomāju un ' +
-        'uzzīmēju pats, 2026. gada kodu un tekstus rakstīju kopā ar MI.',
+        'Planēta ar seju atkaujas no lidojošajiem šķīvīšiem: tā griežas, un tu ar vienu pirkstu ' +
+        'izvēlies īsto brīdi šāvienam. 15 līmeņu kampaņa un bezgalīgais režīms. Spēli izdomāju ' +
+        'un uzzīmēju pats, 2026. gada kodu rakstīju kopā ar MI.',
       en:
-        'A planet with a face fights off flying saucers: it keeps spinning, you time each ' +
-        'shot with one finger and build silos and factories between waves. A 15-level ' +
-        'campaign and an endless mode, in English and Latvian. I designed the game and drew ' +
-        'the art myself, and wrote the 2026 code and texts with AI.',
+        'A planet with a face fights off flying saucers: it keeps spinning and you time each ' +
+        'shot with one finger. A 15-level campaign and an endless mode. I designed the game ' +
+        'and drew the art myself, and wrote the 2026 code with AI.',
     },
     image: '/work/dyp/dyp-planet.webp',
     imageAlt: {
@@ -146,14 +173,11 @@ const allWorks: Work[] = [
     blurb: {
       lv:
         'Kāmis, ritenis un ļoti garlaicīgs kaķis. Septiņas naktis tu sargā Cheeks riekstus, ' +
-        'kamēr kaķis grib tikai spēlēties, un saglabātie rieksti pamazām iekārto viņa alu. ' +
-        'Bez kontiem, darbojas bez interneta, ar vienu reklāmu tikai tad, kad pats to vēlies. ' +
-        'Latviski un angliski. Spēli taisīju kopā ar MI.',
+        'kamēr kaķis grib tikai spēlēties. Bez kontiem, darbojas bez interneta. ' +
+        'Spēli taisīju kopā ar MI.',
       en:
-        'A hamster, a wheel and a very bored cat. For seven nights you keep Cheeks\'s nuts safe ' +
-        'while the cat just wants to play, and the nuts you save slowly furnish his burrow. ' +
-        'No accounts, works offline, and one optional ad only when you ask for it. ' +
-        'In English and Latvian. Built together with AI.',
+        'A hamster, a wheel and a very bored cat. For seven nights you keep Cheeks’s nuts safe ' +
+        'while the cat just wants to play. No accounts, works offline. Built together with AI.',
     },
     image: '/work/cheeks/cheeks-screens.webp',
     imageAlt: {
@@ -172,14 +196,12 @@ const allWorks: Work[] = [
     spec: 'Unity · C# · Android',
     blurb: {
       lv:
-        'Reāllaika stratēģija diviem uz viena telefona: audzē kāpostus, veido armiju ' +
-        'un cīnies trīs joslās — pret draugu vai datoru. Uztaisīju 2021. gadā, pirms ' +
-        'ChatGPT vēl bija iznācis, tāpēc katra koda rinda ir rakstīta ar roku, bez MI. ' +
+        'Reāllaika stratēģija diviem uz viena telefona: audzē kāpostus, veido armiju un cīnies ' +
+        'trīs joslās. Uztaisīju 2021. gadā, katra koda rinda rakstīta ar roku. ' +
         'Google Play, 1000+ lejupielāžu.',
       en:
-        'Real-time strategy for two on one phone: farm cabbages, raise an army and fight ' +
-        'across three lanes, against a friend or the AI opponent. I built it in 2021, before ' +
-        'ChatGPT existed, so every line of code was written by hand with no AI. ' +
+        'Real-time strategy for two on one phone: farm cabbages, raise an army and fight across ' +
+        'three lanes. I built it in 2021 and wrote every line of code by hand. ' +
         'On Google Play, 1K+ downloads.',
     },
     image: '/work/rts3d/rts3d-battle.webp',

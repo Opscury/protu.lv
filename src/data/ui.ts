@@ -18,6 +18,10 @@ type Strings = {
   provesLabel: string
   works: string
   worksLead: string
+  worksClient: string
+  worksGames: string
+  worksGamesLead: string
+  wip: string
   certificates: string
   certificatesLead: string
   langLabel: string
@@ -89,7 +93,11 @@ export const ui: Record<Lang, Strings> = {
     opensNew: 'atveras jaunā cilnē',
     provesLabel: 'Ko šis darbs pierāda',
     works: 'Darbi',
-    worksLead: 'Klientu vietnes, zinātnes centra eksponāti un viena spēle.',
+    worksLead: 'Vispirms klientu vietnes un zinātnes centra eksponāti, zem tiem manas spēles.',
+    worksClient: 'Klientu un komandas darbi',
+    worksGames: 'Spēles',
+    worksGamesLead: 'Pašu projekti: pārlūkā, Steam un Google Play.',
+    wip: 'top',
     certificates: 'Sertifikāti',
     certificatesLead: 'Ko esmu mācījies, ar saiti, kur to pārbaudīt.',
     langLabel: 'Valoda',
@@ -151,7 +159,11 @@ export const ui: Record<Lang, Strings> = {
     opensNew: 'opens in a new tab',
     provesLabel: 'What this work proves',
     works: 'Work',
-    worksLead: 'Client sites, science-centre exhibits and one game.',
+    worksLead: 'Client sites and science-centre exhibits first, my own games below them.',
+    worksClient: 'Client and team work',
+    worksGames: 'Games',
+    worksGamesLead: 'My own projects: in the browser, on Steam and on Google Play.',
+    wip: 'in development',
     certificates: 'Certificates',
     certificatesLead: 'What I’ve studied, each with a link to verify it.',
     langLabel: 'Language',

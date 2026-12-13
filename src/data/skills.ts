@@ -7,7 +7,7 @@ import type { Localized } from '../types'
  * katru darbu, kas šo prasmi parāda.
  */
 
-export type NodeId = 'silva' | 'anda' | 'vizium' | 'senciems' | 'dyp' | 'cheeks' | 'rts3d' | 'mail'
+export type NodeId = 'silva' | 'anda' | 'vizium' | 'senciems' | 'clc' | 'dyp' | 'cheeks' | 'rts3d' | 'mail'
 
 export type Skill = {
   id: string
@@ -100,9 +100,10 @@ export const skills: Skill[] = [
   {
     id: 'games',
     word: { lv: 'spēles', en: 'games' },
-    aliases: ['speles', 'spele', 'games', 'game', 'gamedev'],
+    aliases: ['speles', 'spele', 'games', 'game', 'gamedev', 'godot', 'gdscript', 'steam'],
     proof: {
       senciems: { lv: 'Senciems · spēle pārlūkā', en: 'Senciems · a browser game' },
+      clc: { lv: 'Couple Last Conductors · Steam, top', en: 'Couple Last Conductors · Steam, in development' },
       dyp: { lv: 'Defend Your Planet · Google Play', en: 'Defend Your Planet · Google Play' },
       cheeks: { lv: 'Cheeks and the Cat · Google Play', en: 'Cheeks and the Cat · Google Play' },
       rts3d: { lv: '2 Player RTS 3D · Google Play', en: '2 Player RTS 3D · Google Play' },

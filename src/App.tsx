@@ -132,17 +132,46 @@ function App() {
 
   // protu.lv: klientu darbi dzīvo pie pakalpojumiem; valdis.protu.lv: sākumlapā.
   const worksHref = isPersonal ? '/#darbi' : `${SERVICES_PATH}#darbi`
+  const mainWorks = works.filter((w) => !w.side)
+  const gameWorks = works.filter((w) => w.side)
   const worksSection = (
     <section className="section" id="darbi" aria-labelledby="darbi-title">
       <div className="section-head">
         <h2 id="darbi-title">{t.works}</h2>
         <p>{isPersonal ? t.worksLead : t.clientWorksLead}</p>
       </div>
-      <ol className="work-list">
-        {works.map((work) => (
-          <WorkRow key={work.id} work={work} lang={lang} active={skillId} />
-        ))}
-      </ol>
+      {isPersonal ? (
+        <>
+          {/* Divas grupas: darbi klientiem un komandā lielās rindās, pašu spēles kompaktā režģī. */}
+          <h3 className="work-group">
+            {t.worksClient}
+            <span>{mainWorks.length}</span>
+          </h3>
+          <ol className="work-list">
+            {mainWorks.map((work) => (
+              <WorkRow key={work.id} work={work} lang={lang} active={skillId} level="h4" />
+            ))}
+          </ol>
+          <div className="work-group work-group-games" id="speles">
+            <h3>
+              {t.worksGames}
+              <span>{gameWorks.length}</span>
+            </h3>
+            <p>{t.worksGamesLead}</p>
+          </div>
+          <ol className="work-grid">
+            {gameWorks.map((work) => (
+              <WorkRow key={work.id} work={work} lang={lang} active={skillId} level="h4" compact />
+            ))}
+          </ol>
+        </>
+      ) : (
+        <ol className="work-list">
+          {works.map((work) => (
+            <WorkRow key={work.id} work={work} lang={lang} active={skillId} />
+          ))}
+        </ol>
+      )}
     </section>
   )
   // protu.lv sākumlapa ir veidotāja vitrīna: kontaktforma tur, kur kāds nolīgst Valdi.
