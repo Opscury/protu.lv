@@ -847,11 +847,74 @@ export const servicesPage = {
   },
   lead: {
     lv:
-      'Mājaslapas, hostings un portfolio maziem uzņēmumiem un radošajiem Jelgavā, Zemgalē ' +
-      'un visā Latvijā. Visu daru pats, no dizaina līdz serverim.',
+      'Jauna lapa, vecās pārbūve un hostings maziem uzņēmumiem Zemgalē un visā Latvijā. ' +
+      'Visu daru pats, no dizaina līdz serverim, un uz vēstulēm atbildu pats.',
     en:
-      'Websites, hosting and portfolios for small businesses and creatives in Jelgava, ' +
-      'Zemgale and across Latvia. I do it all myself, from design to the server.',
+      'New sites, rebuilds and hosting for small businesses in Zemgale and across Latvia. ' +
+      'I do it all myself, from design to the server, and I answer my own email.',
+  },
+  /** Pirmais teikums ir tas pats, ar ko sākas manas vēstules: kas atver lapu, uzreiz atpazīst rakstītāju. */
+  heroName: { lv: 'Esmu Valdis Viška.', en: 'I’m Valdis Viška.' },
+  heroDoes: { lv: 'Taisu mājaslapas Jelgavā.', en: 'I build websites in Jelgava, Latvia.' },
+  heroFacts: [
+    { lv: 'Jelgava', en: 'Jelgava, Latvia' },
+    { lv: 'strādāju viens', en: 'one-person studio' },
+  ] as Localized[],
+  /** Kas notiek pēc pirmās vēstules. Secība ir īsta, tāpēc soļi ir numurēti. */
+  replyTitle: { lv: 'Ja atrakstīsi', en: 'If you write to me' },
+  replyLead: {
+    lv: 'Viss notiek e-pastā, zvanīt nevajag. Līdz trešajam solim tas neko nemaksā.',
+    en: 'Everything happens by email, no calls needed. Up to step three it costs nothing.',
+  },
+  replySteps: [
+    {
+      title: { lv: 'Pāris teikumu', en: 'A few sentences' },
+      body: {
+        lv: 'Uzraksti, kas tev ir tagad un ko vajag. Atbildu pats.',
+        en: 'Tell me what you have now and what you need. I answer myself.',
+      },
+    },
+    {
+      title: { lv: 'Skice bez maksas', en: 'A free sketch' },
+      body: {
+        lv: 'Uzskicēju sākumlapu, lai redzi, kā tā izskatītos. Ja nepatīk, ar to arī beidzam.',
+        en: 'I sketch the home page so you can see how it would look. If you don’t like it, we stop there.',
+      },
+    },
+    {
+      title: { lv: 'Precīza cena', en: 'An exact price' },
+      body: {
+        lv: 'Nosaucu summu un termiņu. Darbu sāku tikai tad, kad esi piekritis.',
+        en: 'I name the price and the date. I start only once you’ve agreed.',
+      },
+    },
+    {
+      title: { lv: 'Lapa tiešsaistē', en: 'The site goes live' },
+      body: {
+        lv: 'Pēc 2–4 nedēļām lapa strādā uz tava domēna. Domēns un lapa pieder tev.',
+        en: 'In 2–4 weeks the site is running on your domain. The domain and the site are yours.',
+      },
+    },
+  ],
+  /** Darbs komandā pirms protu.lv: nav klienta vietne, tāpēc atsevišķi un ar savu birku. */
+  before: {
+    title: 'VIZIUM',
+    label: { lv: 'Darbs komandā · OVERLY · Ventspils', en: 'Team work · OVERLY · Ventspils' },
+    year: '2022',
+    summary: {
+      lv:
+        'Pirms protu.lv programmēju interaktīvus eksponātus Ventspils zinātnes centram VIZIUM, ' +
+        'OVERLY komandā ar Unity un C#. Tie ir ekspozīcijā, un tos lieto apmeklētāji.',
+      en:
+        'Before protu.lv I programmed interactive exhibits for the VIZIUM science centre in Ventspils, ' +
+        'in OVERLY’s team with Unity and C#. They are part of the exhibition and visitors use them.',
+    },
+    cta: { lv: 'Vairāk par mani', en: 'More about me' },
+    image: '/work/vizium/vizium-10.webp',
+  },
+  closeNote: {
+    lv: 'Zvanīt nevajag, viss notiek e-pastā.',
+    en: 'No call needed, everything happens by email.',
   },
   principlesTitle: { lv: 'Kā es strādāju', en: 'How I work' },
   principles: [

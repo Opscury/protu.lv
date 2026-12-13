@@ -34,6 +34,50 @@
   text-wrap: balance;
 }
 
+/* Pirmais skats: tas pats teikums, ar ko sākas vēstule. Vārds vieglāks, darbs treknāks (kā "Protu ___"). */
+.svo-hello {
+  font-size: clamp(2.25rem, 5.6vw, 4.5rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.svo-hello-name {
+  display: block;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  color: var(--ink-soft);
+}
+
+.svo-hello-does { display: block; }
+
+.svo-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0;
+  margin: 1.5rem 0 0;
+  font-family: var(--mono);
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+  color: var(--muted);
+}
+
+.svo-facts > * + *::before {
+  content: '·';
+  margin: 0 0.75em;
+  color: var(--muted);
+}
+
+.svo-facts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.svo-facts span { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.svo-facts a:hover { color: var(--light-hover-ink, #ffd7a8); }
+
 /* Dēlis: augšmala ir gaismas līnija (lampas avots), zem tās rindas. */
 .svo-board {
   position: relative;
@@ -440,6 +484,44 @@
   object-position: top;
 }
 
+/* Ja atrakstīsi: četri soļi pēc kārtas, cipars ir tā pati dzintara krāsa kā cenām. */
+.svo-reply { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+
+.svo-reply ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.4vw, 2rem) clamp(1rem, 1.8vw, 1.5rem);
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.svo-reply-n {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  color: var(--accent-ink);
+}
+
+.svo-reply h3 {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.svo-reply li p {
+  max-width: 34ch;
+  margin: 0.5rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.svo-close .svo-close-note { margin-top: 0.25rem; font-size: 1rem; }
+
 /* Kā es strādāju */
 
 .svo-ways { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
@@ -534,6 +616,11 @@
 
   .svo-sec-head p { grid-column: auto; }
   .svo-ways ul { grid-template-columns: minmax(0, 1fr); }
+  .svo-reply ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 34rem) {
+  .svo-reply ol { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Šaurā ekrānā cena zem apraksta, punktotās līnijas nav. */

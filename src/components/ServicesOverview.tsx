@@ -5,6 +5,7 @@ import { metrics, shot, silva } from '../data/silva'
 import { works } from '../data/works'
 import { ui } from '../data/ui'
 import { onLinkClick } from '../router'
+import { VALDIS_URL } from '../site'
 import { LAMP_DEFAULTS, loadLampTuning } from '../serviceLampSettings'
 import type { LampSettings } from '../serviceLampSettings'
 import type { Lang } from '../types'
@@ -130,8 +131,16 @@ function ServicesOverview({ lang }: { lang: Lang }) {
   return (
     <article className="svo">
       <header className="svo-head">
-        <h1 className="svo-title">{t.title[lang]}</h1>
+        <h1 className="svo-title svo-hello">
+          <span className="svo-hello-name">{t.heroName[lang]}</span> <span className="svo-hello-does">{t.heroDoes[lang]}</span>
+        </h1>
         <p className="svo-lead">{t.lead[lang]}</p>
+        <p className="svo-facts">
+          {t.heroFacts.map((f) => (
+            <span key={f.en}>{f[lang]}</span>
+          ))}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </p>
       </header>
 
       <div
@@ -304,6 +313,54 @@ function ServicesOverview({ lang }: { lang: Lang }) {
             </a>
           </div>
         )}
+
+        <div className="svo-case svo-case-second svo-case-before">
+          <div className="svo-case-text">
+            <h3>{t.before.title}</h3>
+            <p className="svo-case-meta">
+              {t.before.label[lang]} · <time dateTime={t.before.year}>{t.before.year}</time>
+            </p>
+            <p className="svo-case-summary">{t.before.summary[lang]}</p>
+            <ul className="svo-case-links">
+              <li>
+                <a href={VALDIS_URL}>
+                  {t.before.cta[lang]}
+                  <span className="sr-only">, Valdis Viška</span>
+                </a>
+              </li>
+              <li>
+                <a className="svo-addr" href={VALDIS_URL}>
+                  valdis.protu.lv
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="svo-case-media svo-frame" aria-hidden="true">
+            {workNear ? (
+              <img src={t.before.image} alt="" width={900} height={600} loading="lazy" decoding="async" />
+            ) : (
+              <span className="svo-img-wait" />
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="svo-reply" aria-labelledby="svo-reply-title">
+        <div className="svo-sec-head">
+          <h2 id="svo-reply-title">{t.replyTitle[lang]}</h2>
+          <p>{t.replyLead[lang]}</p>
+        </div>
+        <ol>
+          {t.replySteps.map((step, i) => (
+            <li key={step.title.en}>
+              <span className="svo-reply-n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{step.title[lang]}</h3>
+              <p>{step.body[lang]}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="svo-ways" aria-labelledby="svo-ways-title">
@@ -326,6 +383,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
         <a className="svo-email" href={`mailto:${EMAIL}`}>
           {EMAIL}
         </a>
+        <p className="svo-close-note">{t.closeNote[lang]}</p>
       </section>
 
       {LampTuner && lamp === 'on' && (
