@@ -56,6 +56,32 @@ const allWorks: Work[] = [
     cta: { lv: 'Skatīt gadījuma izpēti', en: 'Read the case study' },
   },
   {
+    id: 'meiju',
+    title: 'Meiju Autoserviss',
+    label: { lv: 'Klienta darbs · mājaslapa', en: 'Client work · website' },
+    spec: 'HTML · CSS · JS · VPS',
+    blurb: {
+      lv:
+        'Viena lapa ģimenes autoservisam Jelgavā: pakalpojumi uzreiz pirmajā ekrānā, ' +
+        'zvana poga, karte un darba laika statuss, kas pats parāda, vai servisā šobrīd strādā. ' +
+        'Mehāniķa logotips zīmēts no jauna, ar griezīgu uzgriežņu atslēgu. ' +
+        'Servisam ir arī neliels iekšējs darbu pielietojums.',
+      en:
+        'A one-page site for a family car service in Jelgava: services on the first screen, ' +
+        'a call button, a map and an open/closed status that updates itself. ' +
+        'The mechanic logo was redrawn with a spinning wrench. ' +
+        'The workshop also has a small internal job-tracking app.',
+    },
+    image: '/work/meiju/home-desktop.webp',
+    imageAlt: {
+      lv: 'Meiju Autoserviss mājaslapa ar mehāniķa logotipu un pakalpojumu sarakstu',
+      en: 'The Meiju Autoserviss home page with the mechanic logo and the service list',
+    },
+    href: 'https://meijuserviss.lv',
+    external: true,
+    cta: { lv: 'Atvērt vietni', en: 'Open the site' },
+  },
+  {
     id: 'vizium',
     title: 'VIZIUM',
     label: { lv: 'Gadījuma izpēte', en: 'Case study' },
