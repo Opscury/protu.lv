@@ -7,7 +7,7 @@ import type { Localized } from '../types'
  * katru darbu, kas šo prasmi parāda.
  */
 
-export type NodeId = 'silva' | 'anda' | 'vizium' | 'senciems' | 'dyp' | 'rts3d' | 'mail'
+export type NodeId = 'silva' | 'anda' | 'vizium' | 'senciems' | 'dyp' | 'cheeks' | 'rts3d' | 'mail'
 
 export type Skill = {
   id: string
@@ -60,6 +60,7 @@ export const skills: Skill[] = [
     proof: {
       vizium: { lv: 'VIZIUM · eksponāti ar OVERLY', en: 'VIZIUM · exhibits, with OVERLY' },
       dyp: { lv: 'Defend Your Planet · Unity 6 spēle', en: 'Defend Your Planet · Unity 6 game' },
+      cheeks: { lv: 'Cheeks and the Cat · Unity 6 spēle', en: 'Cheeks and the Cat · Unity 6 game' },
       rts3d: { lv: '2 Player RTS 3D · Android spēle', en: '2 Player RTS 3D · Android game' },
     },
   },
@@ -103,6 +104,7 @@ export const skills: Skill[] = [
     proof: {
       senciems: { lv: 'Senciems · spēle pārlūkā', en: 'Senciems · a browser game' },
       dyp: { lv: 'Defend Your Planet · Google Play', en: 'Defend Your Planet · Google Play' },
+      cheeks: { lv: 'Cheeks and the Cat · Google Play', en: 'Cheeks and the Cat · Google Play' },
       rts3d: { lv: '2 Player RTS 3D · Google Play', en: '2 Player RTS 3D · Google Play' },
     },
   },

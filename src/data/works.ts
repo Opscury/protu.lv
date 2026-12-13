@@ -141,14 +141,14 @@ const allWorks: Work[] = [
   {
     id: 'cheeks',
     title: 'Cheeks and the Cat',
-    label: { lv: 'Mobil? sp?le ? 2026', en: 'Mobile game ? 2026' },
-    spec: 'Unity 6 ? C# ? Android',
+    label: { lv: 'Mobilā spēle · 2026', en: 'Mobile game · 2026' },
+    spec: 'Unity 6 · C# · Android',
     blurb: {
       lv:
-        'K?mis, ritenis un ?oti garlaic?gs ka?is. Septi?as naktis tu sarg? Cheeks riekstus, ' +
-        'kam?r ka?is grib tikai sp?l?ties; ar nesaglab?tajiem riekstiem pamaz?m iek?rtojas ala. ' +
-        'Bez kontiem, darbojas bez interneta, ar vienu rekl?mu tikai tad, kad pats to v?lies. ' +
-        'Latviski un angliski. Sp?li tais?ju kop? ar MI.',
+        'Kāmis, ritenis un ļoti garlaicīgs kaķis. Septiņas naktis tu sargā Cheeks riekstus, ' +
+        'kamēr kaķis grib tikai spēlēties, un saglabātie rieksti pamazām iekārto viņa alu. ' +
+        'Bez kontiem, darbojas bez interneta, ar vienu reklāmu tikai tad, kad pats to vēlies. ' +
+        'Latviski un angliski. Spēli taisīju kopā ar MI.',
       en:
         'A hamster, a wheel and a very bored cat. For seven nights you keep Cheeks\'s nuts safe ' +
         'while the cat just wants to play, and the nuts you save slowly furnish his burrow. ' +
@@ -157,12 +157,12 @@ const allWorks: Work[] = [
     },
     image: '/work/cheeks/cheeks-screens.webp',
     imageAlt: {
-      lv: 'Cheeks and the Cat: k?mis skrien riten?, virs vi?a kast? s?? ka?is; blakus Alas iek?rto?anas ekr?ns',
+      lv: 'Cheeks and the Cat: kāmis skrien ritenī, virs viņa kastē sēž kaķis; blakus Alas iekārtošanas ekrāns',
       en: 'Cheeks and the Cat: a hamster runs in a wheel while the cat watches from a box, next to the Burrow screen',
     },
     href: 'https://play.google.com/store/apps/details?id=com.Opscury.Cheeks',
     external: true,
-    cta: { lv: 'Skat?t Google Play', en: 'See it on Google Play' },
+    cta: { lv: 'Skatīt Google Play', en: 'See it on Google Play' },
     side: true,
   },
   {
