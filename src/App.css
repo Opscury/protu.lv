@@ -332,14 +332,28 @@
     0 30px 56px -18px rgb(17 18 20 / 38%);
 }
 
+/* Iepriekšējais attēls stāv fonā, kamēr jaunais uzpeld (darbi mainās vietām). */
+.protu-shot {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background-color: var(--ground);
+  background-size: cover;
+}
+
 .protu-frame img {
   display: block;
   width: 100%;
   aspect-ratio: var(--ratio);
-  border-radius: 0.55rem;
   object-fit: cover;
   object-position: top;
-  background: var(--ground);
+}
+
+.protu-swap { animation: protu-swap var(--swap-ms, 420ms) var(--ease-out) both; }
+
+@keyframes protu-swap {
+  from { opacity: 0; scale: 1.04; }
+  to { opacity: 1; scale: 1; }
 }
 
 .protu-list { display: contents; }
@@ -508,7 +522,7 @@
 
   .protu-frame img {
     aspect-ratio: 4 / 3;
-    border-radius: 0.42rem;
+    border-radius: 0;
   }
 
   .protu-chip {

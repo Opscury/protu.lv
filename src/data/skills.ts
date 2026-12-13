@@ -7,7 +7,7 @@ import type { Localized } from '../types'
  * katru darbu, kas šo prasmi parāda.
  */
 
-export type NodeId = 'silva' | 'anda' | 'vizium' | 'senciems' | 'clc' | 'dyp' | 'cheeks' | 'rts3d' | 'mail'
+export type NodeId = 'silva' | 'anda' | 'meiju' | 'vizium' | 'senciems' | 'clc' | 'dyp' | 'cheeks' | 'rts3d' | 'mail'
 
 export type Skill = {
   id: string
@@ -33,6 +33,7 @@ export const skills: Skill[] = [
     proof: {
       silva: { lv: 'Silva · uz mana VPS', en: 'Silva · on my own VPS' },
       anda: { lv: 'Anda · uz mana servera', en: 'Anda · on my server' },
+      meiju: { lv: 'Meiju · vietne un lietotne uz VPS', en: 'Meiju · site and app on a VPS' },
       mail: { lv: 'paša pasta serveris', en: 'my own mail server' },
     },
   },
@@ -42,6 +43,7 @@ export const skills: Skill[] = [
     aliases: ['django', 'backend', 'back-end', 'api', 'rest'],
     proof: {
       silva: { lv: 'Silva · Django admin panelis', en: 'Silva · Django admin panel' },
+      meiju: { lv: 'Meiju · darbu uzskaites lietotne', en: 'Meiju · workshop job app' },
     },
   },
   {
@@ -51,6 +53,7 @@ export const skills: Skill[] = [
     proof: {
       anda: { lv: 'Anda · no Canva uz savu domēnu', en: 'Anda · Canva → her own domain' },
       silva: { lv: 'Silva · admin bez instrukcijas', en: 'Silva · admin with no manual' },
+      meiju: { lv: 'Meiju · lapa un jauns logotips', en: 'Meiju · site and a redrawn logo' },
     },
   },
   {
@@ -86,6 +89,7 @@ export const skills: Skill[] = [
     aliases: ['python', 'py'],
     proof: {
       silva: { lv: 'Silva · Python + Django serveris', en: 'Silva · Python + Django back end' },
+      meiju: { lv: 'Meiju · Django lietotne', en: 'Meiju · Django app' },
     },
   },
   {
@@ -95,24 +99,34 @@ export const skills: Skill[] = [
     proof: {
       anda: { lv: 'Anda · tīrs HTML, CSS, JS', en: 'Anda · plain HTML, CSS, JS' },
       silva: { lv: 'Silva · katram ekrānam', en: 'Silva · fits every screen' },
+      meiju: { lv: 'Meiju · tīrs HTML, CSS, JS', en: 'Meiju · plain HTML, CSS, JS' },
     },
   },
   {
     id: 'games',
     word: { lv: 'spēles', en: 'games' },
-    aliases: ['speles', 'spele', 'games', 'game', 'gamedev', 'godot', 'gdscript', 'steam'],
+    aliases: ['speles', 'spele', 'games', 'game', 'gamedev', 'godot', 'gdscript', 'steam', 'android', 'mobile', 'mobilas'],
     proof: {
       senciems: { lv: 'Senciems · spēle pārlūkā', en: 'Senciems · a browser game' },
-      clc: { lv: 'Couple Last Conductors · Steam, top', en: 'Couple Last Conductors · Steam, in development' },
+      clc: { lv: 'Couple Last Conductors · top, Steam', en: 'Couple Last Conductors · Steam, WIP' },
       dyp: { lv: 'Defend Your Planet · Google Play', en: 'Defend Your Planet · Google Play' },
       cheeks: { lv: 'Cheeks and the Cat · Google Play', en: 'Cheeks and the Cat · Google Play' },
       rts3d: { lv: '2 Player RTS 3D · Google Play', en: '2 Player RTS 3D · Google Play' },
     },
   },
+  {
+    id: 'apps',
+    word: { lv: 'lietotnes', en: 'apps' },
+    aliases: ['lietotnes', 'lietotne', 'lietotni', 'apps', 'app', 'aplikacijas', 'aplikacija', 'pwa', 'webapp', 'web app', 'admin', 'panelis', 'crm'],
+    proof: {
+      meiju: { lv: 'Meiju · darbu uzskaite servisam', en: 'Meiju · workshop job tracker' },
+      silva: { lv: 'Silva · admin panelis personālam', en: 'Silva · staff admin panel' },
+    },
+  },
 ]
 
 /** Automātiskās rakstīšanas secība: plašākais pierādījums vispirms. */
-export const cycle = ['react', 'servers', 'django', 'design', 'unity', 'mail', 'typescript']
+export const cycle = ['react', 'games', 'servers', 'apps', 'design', 'unity', 'django', 'mail', 'typescript']
 
 const fold = (s: string) =>
   s
