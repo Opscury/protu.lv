@@ -68,7 +68,7 @@ const allWorks: Work[] = [
         'Viena lapa ģimenes autoservisam Jelgavā: pakalpojumi uzreiz pirmajā ekrānā, ' +
         'zvana poga, karte un darba laika statuss, kas pats parāda, vai servisā šobrīd strādā. ' +
         'Mehāniķa logotips zīmēts no jauna, ar griezīgu uzgriežņu atslēgu. ' +
-        'Servisam ir arī neliels iekšējs darbu pielietojums.',
+        'Servisam ir arī neliela iekšēja darbu uzskaites lietotne.',
       en:
         'A one-page site for a family car service in Jelgava: services on the first screen, ' +
         'a call button, a map and an open/closed status that updates itself. ' +
@@ -219,6 +219,9 @@ const allWorks: Work[] = [
 /** protu.lv rāda tikai klientu darbus (biznesa pierādījumi);
  *  valdis.protu.lv rāda visu, arī VIZIUM un Senciems. */
 export const works: Work[] = isPersonal ? allWorks : CLIENT_CASES.flatMap((id) => allWorks.filter((w) => w.id === id))
+
+/** Meiju is an external client example: shown on /pakalpojumi/ only, not in the portfolio list or case routes. */
+export const meijuWork = allWorks.find((w) => w.id === 'meiju')
 
 /** Pilno lapu secība — "nākamais darbs" saitei. */
 export const caseIds = works.filter((w) => !w.external).map((w) => w.id)

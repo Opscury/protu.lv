@@ -2,7 +2,7 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import BeforeAfter from './BeforeAfter'
 import { FOLLOW_ON, serviceHref, services, servicesPage, type Price, type Service } from '../data/services'
 import { metrics, shot, silva } from '../data/silva'
-import { works } from '../data/works'
+import { meijuWork, works } from '../data/works'
 import { ui } from '../data/ui'
 import { onLinkClick } from '../router'
 import { VALDIS_URL } from '../site'
@@ -126,6 +126,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
 
   const anda = works.find((w) => w.id === 'anda')
   const silvaWork = works.find((w) => w.id === 'silva')
+  const meiju = meijuWork
   const device = phone ? 'mobile' : 'desktop'
 
   return (
@@ -307,6 +308,37 @@ function ServicesOverview({ lang }: { lang: Lang }) {
             <a className="svo-case-media svo-frame" href={anda.href} onClick={onLinkClick} tabIndex={-1} aria-hidden="true">
               {workNear ? (
                 <img src={anda.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+              ) : (
+                <span className="svo-img-wait" />
+              )}
+            </a>
+          </div>
+        )}
+
+        {meiju && (
+          <div className="svo-case svo-case-second">
+            <div className="svo-case-text">
+              <h3>{meiju.title}</h3>
+              <p className="svo-case-meta">{meiju.label[lang]}</p>
+              <p className="svo-case-summary">{meiju.blurb[lang]}</p>
+              <ul className="svo-case-links">
+                <li>
+                  <a href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
+                    {meiju.cta[lang]}
+                    <span className="sr-only">, {meiju.title} ({u.opensNew})</span>
+                  </a>
+                </li>
+                <li>
+                  <a className="svo-addr" href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
+                    meijuserviss.lv
+                    <span className="sr-only"> ({u.opensNew})</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <a className="svo-case-media svo-frame" href="https://meijuserviss.lv" target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+              {workNear ? (
+                <img src={meiju.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
               ) : (
                 <span className="svo-img-wait" />
               )}
