@@ -3,7 +3,7 @@ import BeforeAfter from './BeforeAfter'
 import { FOLLOW_ON, serviceHref, services, servicesPage, type Price, type Service } from '../data/services'
 import { metrics, shot, silva } from '../data/silva'
 import { meijuWork, works } from '../data/works'
-import { ui } from '../data/ui'
+import { formalLv, ui } from '../data/ui'
 import { onLinkClick } from '../router'
 import { VALDIS_URL } from '../site'
 import { LAMP_DEFAULTS, loadLampTuning } from '../serviceLampSettings'
@@ -411,7 +411,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
 
       <section className="svo-close" id="contact" aria-labelledby="svo-close-title">
         <h2 id="svo-close-title">{u.contactTitle}</h2>
-        <p>{u.contactLead}</p>
+        <p>{lang === 'lv' ? formalLv.contactLead : u.contactLead}</p>
         <a className="svo-email" href={`mailto:${EMAIL}`}>
           {EMAIL}
         </a>

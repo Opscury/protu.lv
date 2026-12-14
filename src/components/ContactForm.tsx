@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react'
-import { ui } from '../data/ui'
+import { formalLv, ui } from '../data/ui'
 import { isPersonal } from '../site'
 import type { Lang, Localized } from '../types'
 
@@ -13,7 +13,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaeogwv'
 const CONTACT_EMAIL = 'valdis@protu.lv'
 
 function ContactForm({ lang, request }: Props) {
-  const t = ui[lang]
+  const t = !isPersonal && lang === 'lv' ? { ...ui.lv, ...formalLv } : ui[lang]
   const [status, setStatus] = useState<'idle' | 'submitting' | 'succeeded' | 'failed'>('idle')
   // Tēma nonāk e-pasta tēmas rindā — uzreiz redzams, vai raksta klients vai darba devējs.
   const [picked, setTopic] = useState<keyof typeof t.topics | null>(null)

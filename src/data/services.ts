@@ -64,7 +64,7 @@ export const services: Service[] = [
     name: { lv: 'Jauna mājaslapa', en: 'New website' },
     problem: { lv: 'Uzņēmums ir tikai Facebook', en: 'Your business is only on Facebook' },
     scope: {
-      lv: 'Jauna mājaslapa uz tava domēna, gatava 2⁠–⁠4 nedēļās',
+      lv: 'Jauna mājaslapa uz jūsu domēna, gatava 2⁠–⁠4 nedēļās',
       en: 'A new website on your own domain, ready in 2⁠–⁠4 weeks',
     },
     pitch: {
@@ -79,7 +79,7 @@ export const services: Service[] = [
     seoDescription: {
       lv:
         'Uztaisu ātru mājaslapu uzņēmumam Jelgavā un Zemgalē: vienas lapas vietne no €400 ' +
-        'vai līdz 5 lapām ar vienkāršu admin paneli no €850. Domēns uz tava vārda.',
+        'vai līdz 5 lapām ar vienkāršu admin paneli no €850. Domēns uz jūsu vārda.',
       en:
         'I build fast websites for small businesses in Jelgava and Zemgale: a one-page site ' +
         'from €400, or up to 5 pages with a simple admin from €850. The domain is in your name.',
@@ -87,7 +87,7 @@ export const services: Service[] = [
     serviceType: 'Website design and development',
     lead: {
       lv:
-        'Tavs uzņēmums ir tikai Facebook? Vai vecā lapa ir lēna un neērta telefonā? ' +
+        'Jūsu uzņēmums ir tikai Facebook? Vai vecā lapa ir lēna un neērta telefonā? ' +
         'Uztaisu jaunu mājaslapu: ātru, skaidru un tādu, ko atrod Google. Visu tehnisko daru es.',
       en:
         'Is your business only on Facebook? Or is the old site slow and awkward on a phone? ' +
@@ -99,7 +99,7 @@ export const services: Service[] = [
         en: 'Small businesses in Jelgava and Zemgale: cafés, salons, repair shops, craftspeople.',
       },
       {
-        lv: 'Ja tev ir tikai Facebook lapa, un klienti nevar ātri atrast cenas vai darba laiku.',
+        lv: 'Ja jums ir tikai Facebook lapa, un klienti nevar ātri atrast cenas vai darba laiku.',
         en: 'If you only have a Facebook page, and customers can’t quickly find prices or opening hours.',
       },
       {
@@ -109,7 +109,7 @@ export const services: Service[] = [
     ],
     includes: [
       {
-        lv: 'Savs domēns uz tava vārda. Tas pieder tev, nevis man.',
+        lv: 'Savs domēns uz jūsu vārda. Tas pieder jums, nevis man.',
         en: 'Your own domain, registered in your name. You own it, not me.',
       },
       {
@@ -144,12 +144,12 @@ export const services: Service[] = [
         price: { from: true, parts: [{ amount: 400 }] },
         includes: [
           {
-            lv: 'Viena ātra lapa: ko tu dari, cenas vai pakalpojumi',
+            lv: 'Viena ātra lapa: ko jūs darāt, cenas vai pakalpojumi',
             en: 'One fast page: what you do, prices or services',
           },
           { lv: 'Darba laiks, karte un kontakti', en: 'Opening hours, a map and contacts' },
           {
-            lv: 'Google draudzīga: tevi atrod pēc nosaukuma un vietas',
+            lv: 'Google draudzīga: jūs atrod pēc nosaukuma un vietas',
             en: 'Google-friendly: people find you by name and place',
           },
         ],
@@ -159,7 +159,7 @@ export const services: Service[] = [
         id: 'uznemuma',
         name: { lv: 'Uzņēmuma mājaslapa', en: 'Business website' },
         solves: {
-          lv: 'Kad ar vienu lapu nepietiek, un tekstus gribi mainīt pats.',
+          lv: 'Kad ar vienu lapu nepietiek, un tekstus gribat mainīt paši.',
           en: 'When one page isn’t enough and you want to change the texts yourself.',
         },
         price: { from: true, parts: [{ amount: 850 }] },
@@ -169,7 +169,7 @@ export const services: Service[] = [
             en: 'Up to ~5 pages: for example home, services, prices, about, contact',
           },
           {
-            lv: 'Vienkāršs admin panelis: tekstus un bildes maini pats',
+            lv: 'Vienkāršs admin panelis: tekstus un bildes maināt paši',
             en: 'A simple admin: change texts and photos yourself',
           },
           { lv: 'Vispirms telefonam, ātra', en: 'Mobile-first and fast' },
@@ -182,7 +182,7 @@ export const services: Service[] = [
       {
         title: { lv: 'Vēstule', en: 'An email' },
         body: {
-          lv: 'Uzraksti par uzņēmumu un to, kas vajadzīgs. Zvanīt nevajag.',
+          lv: 'Uzrakstiet par uzņēmumu un to, kas vajadzīgs. Zvanīt nevajag.',
           en: 'Write to me about the business and what you need. No call needed.',
         },
       },
@@ -196,7 +196,7 @@ export const services: Service[] = [
       {
         title: { lv: 'Izstrāde', en: 'Building' },
         body: {
-          lv: 'Uzbūvēju lapu, ielieku tavus tekstus un bildes, iestatu domēnu.',
+          lv: 'Uzbūvēju lapu, ielieku jūsu tekstus un bildes, iestatu domēnu.',
           en: 'I build the site, add your texts and photos, and set up the domain.',
         },
       },
@@ -220,8 +220,8 @@ export const services: Service[] = [
         q: { lv: 'Kam pieder domēns?', en: 'Who owns the domain?' },
         a: {
           lv:
-            'Tev. Domēnu reģistrēju uz tava vārda. Ja kādreiz gribēsi strādāt ar citu ' +
-            'izstrādātāju, domēns paliek tev. Domēna cenu (.lv aptuveni €15 gadā) maksā tu, ' +
+            'Jums. Domēnu reģistrēju uz jūsu vārda. Ja kādreiz gribēsiet strādāt ar citu ' +
+            'izstrādātāju, domēns paliek jums. Domēna cenu (.lv aptuveni €15 gadā) maksājat jūs, ' +
             'tā nav iekļauta lapas cenā.',
           en:
             'You do. I register the domain in your name. If you ever want to work with another ' +
@@ -233,7 +233,7 @@ export const services: Service[] = [
         q: { lv: 'Kāpēc cena ir „no”?', en: 'Why does the price say “from”?' },
         a: {
           lv:
-            'Cena ir atkarīga no satura un funkcijām. Pēc pirmās sarunas nosaucu precīzu ' +
+            'Cena ir atkarīga no satura un funkcijām. Pēc bezmaksas skices nosaucu precīzu ' +
             'summu, un tikai tad sāku darbu.',
           en:
             'The price depends on the content and features. After our first talk I give you ' +
@@ -263,13 +263,13 @@ export const services: Service[] = [
   {
     slug: 'parcelsana',
     name: { lv: 'Pārcelšana no Wix vai Tilda', en: 'Move from Wix or Tilda' },
-    problem: { lv: 'Maksā Wix vai Tilda, bet lapa nav tava', en: 'Paying Wix or Tilda for a site that isn’t yours' },
+    problem: { lv: 'Maksājat Wix vai Tilda, bet lapa nav jūsu', en: 'Paying Wix or Tilda for a site that isn’t yours' },
     scope: {
-      lv: 'Uzbūvēju to pašu lapu no jauna uz tava domēna',
+      lv: 'Uzbūvēju to pašu lapu no jauna uz jūsu domēna',
       en: 'I rebuild the same site on your own domain',
     },
     pitch: {
-      lv: 'Maksā platformai katru mēnesi, bet lapa tev nepieder? Pārceļu to pie tevis.',
+      lv: 'Maksājat platformai katru mēnesi, bet lapa jums nepieder? Pārceļu to pie jums.',
       en: 'Paying a platform every month and still don’t own your site? I’ll move it to you.',
     },
     cardPrice: { from: true, parts: [{ amount: 300 }] },
@@ -280,7 +280,7 @@ export const services: Service[] = [
     seoDescription: {
       lv:
         'Pārceļu mājaslapu no Wix vai Tilda: tas pats saturs un izskats, ātrāka lapa, ' +
-        'kas pieder tev. No €300 vai bez maksas ar Hostings Plus uz 12 mēnešiem.',
+        'kas pieder jums. No €300 vai bez maksas ar Hostings Plus uz 12 mēnešiem.',
       en:
         'I move websites off Wix or Tilda to your own domain: same content and look, a faster ' +
         'site, and you own it. From €300, or free with a 12-month Hosting Plus plan.',
@@ -288,8 +288,8 @@ export const services: Service[] = [
     serviceType: 'Website migration',
     lead: {
       lv:
-        'Tu maksā platformai katru mēnesi, bet lapa tev tik un tā nepieder. ' +
-        'Pārceļu to uz tavu domēnu un savu serveri: tas pats saturs, tas pats izskats, tikai ātrāk.',
+        'Jūs maksājat platformai katru mēnesi, bet lapa jums tik un tā nepieder. ' +
+        'Pārceļu to uz jūsu domēnu un savu serveri: tas pats saturs, tas pats izskats, tikai ātrāk.',
       en:
         'You pay a platform every month, and the site still isn’t yours. ' +
         'I move it to your own domain and my server: the same content, the same look, only faster.',
@@ -300,7 +300,7 @@ export const services: Service[] = [
         lv:
           'Wix lapu eksportēt nevar. Tilda to ļauj tikai dārgākajā plānā, un tad kods ir ' +
           'smags un grūti uzturams. Tāpēc es lapu uzbūvēju no jauna ar to pašu saturu un ' +
-          'izskatu. Tā kļūst ātrāka, un beidzot tā pieder tev.',
+          'izskatu. Tā kļūst ātrāka, un beidzot tā pieder jums.',
         en:
           'A Wix site can’t be exported. Tilda only allows it on its most expensive plan, ' +
           'and the exported code is heavy and hard to maintain. So I rebuild the site with the ' +
@@ -309,11 +309,11 @@ export const services: Service[] = [
     },
     audience: [
       {
-        lv: 'Tev ir lapa Wix, Tilda vai līdzīgā platformā, un tu par to maksā katru mēnesi.',
+        lv: 'Jums ir lapa Wix, Tilda vai līdzīgā platformā, un jūs par to maksājat katru mēnesi.',
         en: 'Your site is on Wix, Tilda or a similar platform, and you pay for it every month.',
       },
       {
-        lv: 'Gribi lapu, kas pieder tev, nevis platformai.',
+        lv: 'Gribat lapu, kas pieder jums, nevis platformai.',
         en: 'You want a site that belongs to you, not to the platform.',
       },
       {
@@ -331,7 +331,7 @@ export const services: Service[] = [
         lv: 'Vecās adreses pāradresēju uz jaunajām, lai Google un klienti neatduras pret kļūdu',
         en: 'Old addresses redirect to the new ones, so Google and customers don’t hit errors',
       },
-      { lv: 'Domēns uz tava vārda', en: 'The domain in your name' },
+      { lv: 'Domēns uz jūsu vārda', en: 'The domain in your name' },
       { lv: 'Ātrāka lapa, vispirms telefonam', en: 'A faster, mobile-first site' },
     ],
     plans: [
@@ -339,18 +339,18 @@ export const services: Service[] = [
         id: 'parcelsana',
         name: { lv: 'Pārcelšana no platformas', en: 'Platform move' },
         solves: {
-          lv: 'Kad maksā par platformu, bet gribi, lai lapa būtu tava.',
+          lv: 'Kad maksājat par platformu, bet gribat, lai lapa būtu jūsu.',
           en: 'When you pay for a platform but want the site to be yours.',
         },
         price: { from: true, parts: [{ amount: 300 }] },
         priceNote: {
-          lv: 'Vai bez maksas, ja izvēlies Hostings Plus uz 12 mēnešiem.',
+          lv: 'Vai bez maksas, ja izvēlaties Hostings Plus uz 12 mēnešiem.',
           en: 'Or free when you choose Hosting Plus for 12 months.',
         },
         includes: [
           { lv: 'Tas pats saturs un izskats', en: 'The same content and look' },
           { lv: 'Pāradresācijas no vecajām adresēm', en: 'Redirects from the old addresses' },
-          { lv: 'Domēns uz tava vārda', en: 'The domain in your name' },
+          { lv: 'Domēns uz jūsu vārda', en: 'The domain in your name' },
         ],
         cta: { lv: 'Pieteikt lapas pārcelšanu', en: 'Request a site move' },
         requestName: { lv: 'Pārcelšana no Wix vai Tilda', en: 'Move from Wix or Tilda' },
@@ -358,16 +358,16 @@ export const services: Service[] = [
     ],
     steps: [
       {
-        title: { lv: 'Apskatu tavu lapu', en: 'I look at your site' },
+        title: { lv: 'Apskatu jūsu lapu', en: 'I look at your site' },
         body: {
-          lv: 'Atsūti saiti. Pasaku, cik tas maksās un cik ilgi aizņems.',
+          lv: 'Atsūtiet saiti. Pasaku, cik tas maksās un cik ilgi aizņems.',
           en: 'Send me the link. I tell you what it will cost and how long it will take.',
         },
       },
       {
         title: { lv: 'Uzbūvēju no jauna', en: 'I rebuild it' },
         body: {
-          lv: 'Uztaisu to pašu lapu uz sava servera. Tu to redzi pirms palaišanas.',
+          lv: 'Uztaisu to pašu lapu uz sava servera. Jūs to redzat pirms palaišanas.',
           en: 'I build the same site on my server. You see it before it goes live.',
         },
       },
@@ -381,7 +381,7 @@ export const services: Service[] = [
       {
         title: { lv: 'Atsakies no platformas', en: 'You cancel the platform' },
         body: {
-          lv: 'Kad jaunā lapa strādā, vari atteikt Wix vai Tilda abonementu.',
+          lv: 'Kad jaunā lapa strādā, varat atteikt Wix vai Tilda abonementu.',
           en: 'Once the new site is running, you can cancel your Wix or Tilda subscription.',
         },
       },
@@ -393,7 +393,7 @@ export const services: Service[] = [
           lv:
             'Wix neļauj lapu lejupielādēt tā, lai tā strādātu citur. Tilda to ļauj tikai ' +
             'dārgākajā plānā, un kods ir smags. Tāpēc uzbūvēju no jauna: vairāk darba man, ' +
-            'bet rezultāts ir ātrāks un pilnībā tavs.',
+            'bet rezultāts ir ātrāks un pilnībā jūsu.',
           en:
             'Wix doesn’t let you download a site that works elsewhere. Tilda only allows it ' +
             'on its top plan, and the code is heavy. So I rebuild it: more work for me, but ' +
@@ -403,7 +403,7 @@ export const services: Service[] = [
       {
         q: { lv: 'Vai lapa izskatīsies tāpat?', en: 'Will the site look the same?' },
         a: {
-          lv: 'Jā, saturs un izskats paliek tie paši. Ja gribi, pa ceļam varam ko uzlabot.',
+          lv: 'Jā, saturs un izskats paliek tie paši. Ja gribat, pa ceļam varam ko uzlabot.',
           en: 'Yes, the content and look stay the same. If you like, we can improve things along the way.',
         },
       },
@@ -411,7 +411,7 @@ export const services: Service[] = [
         q: { lv: 'Kā tas var būt bez maksas?', en: 'How can it be free?' },
         a: {
           lv:
-            'Ja izvēlies Hostings Plus uz 12 mēnešiem (€35/mēn), pārcelšanu atsevišķi neņemu. ' +
+            'Ja izvēlaties Hostings Plus uz 12 mēnešiem (€35/mēn), pārcelšanu atsevišķi neņemu. ' +
             'Tā ir daļa no sadarbības.',
           en:
             'If you choose Hosting Plus for 12 months (€35/month), I don’t charge for the move. ' +
@@ -433,8 +433,8 @@ export const services: Service[] = [
         q: { lv: 'Kas notiks ar manu domēnu?', en: 'What happens to my domain?' },
         a: {
           lv:
-            'Ja domēns jau ir uz tava vārda, tas tāds arī paliek. Ja tas ir reģistrēts caur ' +
-            'platformu, palīdzu to pārnest uz tava vārda.',
+            'Ja domēns jau ir uz jūsu vārda, tas tāds arī paliek. Ja tas ir reģistrēts caur ' +
+            'platformu, palīdzu to pārnest uz jūsu vārda.',
           en:
             'If the domain is already in your name, it stays that way. If it was registered ' +
             'through the platform, I help you move it into your name.',
@@ -451,7 +451,7 @@ export const services: Service[] = [
       en: 'After launch: my EU server, daily backups, uptime monitoring',
     },
     pitch: {
-      lv: 'Tava lapa uz mana servera ES. Es rūpējos, lai tā strādā.',
+      lv: 'Jūsu lapa uz mana servera ES. Es rūpējos, lai tā strādā.',
       en: 'Your site on my server in the EU. I make sure it keeps running.',
     },
     cardPrice: { from: true, parts: [{ amount: 15, monthly: true }] },
@@ -478,15 +478,15 @@ export const services: Service[] = [
     },
     audience: [
       {
-        lv: 'Tev ir lapa, ko uztaisīju vai pārcēlu es.',
+        lv: 'Jums ir lapa, ko uztaisīju vai pārcēlu es.',
         en: 'You have a site I built or moved for you.',
       },
       {
-        lv: 'Negribi domāt par serveriem, atjauninājumiem un rezerves kopijām.',
+        lv: 'Negribat domāt par serveriem, atjauninājumiem un rezerves kopijām.',
         en: 'You don’t want to think about servers, updates and backups.',
       },
       {
-        lv: 'Gribi vienu cilvēku, kam uzrakstīt, kad kaut kas jāmaina.',
+        lv: 'Gribat vienu cilvēku, kam uzrakstīt, kad kaut kas jāmaina.',
         en: 'You want one person to write to when something needs changing.',
       },
     ],
@@ -496,7 +496,7 @@ export const services: Service[] = [
         en: 'A server in the EU that I set up and maintain myself',
       },
       {
-        lv: 'Viens cilvēks, kas zina tavu lapu',
+        lv: 'Viens cilvēks, kas zina jūsu lapu',
         en: 'One person who knows your site',
       },
       { lv: 'Skaidra cena katru mēnesi', en: 'A clear price every month' },
@@ -534,7 +534,7 @@ export const services: Service[] = [
         id: 'plus',
         name: { lv: 'Plus', en: 'Plus' },
         solves: {
-          lv: 'Kad gribi, lai lapu atrastu Google, un labojumi vajadzīgi bieži.',
+          lv: 'Kad gribat, lai lapu atrastu Google, un labojumi vajadzīgi bieži.',
           en: 'When you want to be found on Google and need changes often.',
         },
         price: { parts: [{ amount: 35, monthly: true }] },
@@ -547,7 +547,7 @@ export const services: Service[] = [
           { lv: '2 nelieli labojumi mēnesī iekļauti', en: '2 small edits a month included' },
           { lv: 'Google Business profila uzturēšana', en: 'Google Business profile upkeep' },
           {
-            lv: 'Atskaitē arī tava vieta Google meklēšanā',
+            lv: 'Atskaitē arī jūsu vieta Google meklēšanā',
             en: 'Your Google ranking in the monthly report',
           },
         ],
@@ -557,9 +557,9 @@ export const services: Service[] = [
     ],
     steps: [
       {
-        title: { lv: 'Izvēlies plānu', en: 'Pick a plan' },
+        title: { lv: 'Izvēlieties plānu', en: 'Pick a plan' },
         body: {
-          lv: 'Pamata vai Plus. Ja nezini, kurš der, pajautā.',
+          lv: 'Pamata vai Plus. Ja nezināt, kurš der, pajautājiet.',
           en: 'Basic or Plus. If you’re not sure which fits, just ask.',
         },
       },
@@ -573,14 +573,14 @@ export const services: Service[] = [
       {
         title: { lv: 'Katru mēnesi atskaite', en: 'A report every month' },
         body: {
-          lv: 'Redzi, cik cilvēku lapu apmeklēja un vai tā visu laiku strādāja.',
+          lv: 'Redzat, cik cilvēku lapu apmeklēja un vai tā visu laiku strādāja.',
           en: 'You see how many people visited and whether the site stayed up.',
         },
       },
       {
-        title: { lv: 'Raksti, kad vajag', en: 'Write when you need something' },
+        title: { lv: 'Rakstiet, kad vajag', en: 'Write when you need something' },
         body: {
-          lv: 'Jauna cena, darba laiks vai bilde? Uzraksti, un es to nomainu.',
+          lv: 'Jauna cena, darba laiks vai bilde? Uzrakstiet, un es to nomainu.',
           en: 'A new price, opening hours or a photo? Write to me and I change it.',
         },
       },
@@ -619,7 +619,7 @@ export const services: Service[] = [
         q: { lv: 'Kas ir Google Business profils?', en: 'What is a Google Business profile?' },
         a: {
           lv:
-            'Tā ir tava uzņēmuma kartīte Google meklēšanā un kartēs: adrese, darba laiks, ' +
+            'Tā ir jūsu uzņēmuma kartīte Google meklēšanā un kartēs: adrese, darba laiks, ' +
             'bildes. Plus plānā es to uzturu aktuālu.',
           en:
             'It’s your business card in Google Search and Maps: address, opening hours, ' +
@@ -631,7 +631,7 @@ export const services: Service[] = [
         a: {
           lv:
             'Cik cilvēku apmeklēja lapu un vai tā visu mēnesi strādāja. Plus plānā arī to, ' +
-            'kurā vietā tu esi Google meklēšanā.',
+            'kurā vietā jūs esat Google meklēšanā.',
           en:
             'How many people visited and whether the site was up all month. On Plus, also ' +
             'where you rank in Google search.',
@@ -648,7 +648,7 @@ export const services: Service[] = [
       en: 'I put it on one page at yourname.protu.lv',
     },
     pitch: {
-      lv: 'Negribi pats? Salieku tavus darbus un uztaisu lapu ar dizainu tieši tev, adresē vards.protu.lv.',
+      lv: 'Negribat paši? Salieku jūsu darbus un uztaisu lapu ar dizainu tieši jums, adresē vards.protu.lv.',
       en: 'Rather not do it yourself? I set up your work and design the site just for you, at yourname.protu.lv.',
     },
     cardPrice: { from: true, parts: [{ amount: 79 }, { amount: 5, monthly: true }] },
@@ -658,7 +658,7 @@ export const services: Service[] = [
     },
     seoDescription: {
       lv:
-        'Portfolio lapa ar dizainu tieši tev: māksliniekiem, dizaineriem un studentiem. ' +
+        'Portfolio lapa ar dizainu tieši jums: māksliniekiem, dizaineriem un studentiem. ' +
         '€79 vienreiz + €5/mēn vai €129 ar pirmo gadu. Piemērs: anda.protu.lv.',
       en:
         'A portfolio site designed just for you, for artists, designers and students. ' +
@@ -667,8 +667,8 @@ export const services: Service[] = [
     serviceType: 'Portfolio website',
     lead: {
       lv:
-        'Tavi darbi ir labi, bet tie ir izkaisīti pa Instagram, Behance un mapēm. ' +
-        'Salieku tos vienā tīrā lapā ar tavu vārdu adresē, ko vari iedot jebkuram.',
+        'Jūsu darbi ir labi, bet tie ir izkaisīti pa Instagram, Behance un mapēm. ' +
+        'Salieku tos vienā tīrā lapā ar jūsu vārdu adresē, ko varat iedot jebkuram.',
       en:
         'Your work is good, but it’s scattered across Instagram, Behance and folders. ' +
         'I put it on one clean page with your name in the address, ready to send to anyone.',
@@ -689,7 +689,7 @@ export const services: Service[] = [
     ],
     includes: [
       {
-        lv: 'Tīrs dizains, kurā galvenie ir tavi darbi',
+        lv: 'Tīrs dizains, kurā galvenie ir jūsu darbi',
         en: 'A clean design where your work comes first',
       },
       {
@@ -712,7 +712,7 @@ export const services: Service[] = [
         id: 'pa-menesiem',
         name: { lv: 'Pa mēnešiem', en: 'Pay monthly' },
         solves: {
-          lv: 'Kad gribi sākt ar mazāku summu.',
+          lv: 'Kad gribat sākt ar mazāku summu.',
           en: 'When you’d rather start with a smaller amount.',
         },
         price: { parts: [{ amount: 79 }, { amount: 5, monthly: true }] },
@@ -731,7 +731,7 @@ export const services: Service[] = [
         id: 'gads',
         name: { lv: 'Gads uzreiz', en: 'First year up front' },
         solves: {
-          lv: 'Kad gribi samaksāt vienreiz un gadu par to nedomāt.',
+          lv: 'Kad gribat samaksāt vienreiz un gadu par to nedomāt.',
           en: 'When you’d rather pay once and not think about it for a year.',
         },
         price: { parts: [{ amount: 129 }] },
@@ -750,7 +750,7 @@ export const services: Service[] = [
     ],
     steps: [
       {
-        title: { lv: 'Atsūti darbus', en: 'Send your work' },
+        title: { lv: 'Atsūtiet darbus', en: 'Send your work' },
         body: {
           lv: 'Bildes, īsu tekstu par sevi un kontaktus.',
           en: 'Images, a short text about you and your contacts.',
@@ -759,21 +759,21 @@ export const services: Service[] = [
       {
         title: { lv: 'Uztaisu lapu', en: 'I build the page' },
         body: {
-          lv: 'Sakārtoju darbus un uztaisu lapu, kas der tavam stilam.',
+          lv: 'Sakārtoju darbus un uztaisu lapu, kas der jūsu stilam.',
           en: 'I arrange the work and build a page that suits your style.',
         },
       },
       {
         title: { lv: 'Lapa ir tiešsaistē', en: 'It goes live' },
         body: {
-          lv: 'Adresē vards.protu.lv vai tavā domēnā.',
+          lv: 'Adresē vards.protu.lv vai jūsu domēnā.',
           en: 'At yourname.protu.lv or on your own domain.',
         },
       },
       {
         title: { lv: 'Atjauno reizi ceturksnī', en: 'Refresh it each quarter' },
         body: {
-          lv: 'Atsūti jaunus darbus, un es tos ielieku.',
+          lv: 'Atsūtiet jaunus darbus, un es tos ielieku.',
           en: 'Send new work, and I add it.',
         },
       },
@@ -789,7 +789,7 @@ export const services: Service[] = [
       {
         q: { lv: 'Kura maksājuma iespēja ir izdevīgāka?', en: 'Which way of paying is cheaper?' },
         a: {
-          lv: 'Ja paliec vismaz gadu, €129 ir lētāk: pa mēnešiem pirmais gads izmaksā €79 + 12 × €5 = €139.',
+          lv: 'Ja paliekat vismaz gadu, €129 ir lētāk: pa mēnešiem pirmais gads izmaksā €79 + 12 × €5 = €139.',
           en: 'If you stay at least a year, €129 is cheaper: monthly, the first year costs €79 + 12 × €5 = €139.',
         },
       },
@@ -866,7 +866,7 @@ export const servicesPage = {
     en: 'You can open and check each one yourself. Where the work is still a concept or was done in a team, it says so.',
   },
   /** Kas notiek pēc pirmās vēstules. Secība ir īsta, tāpēc soļi ir numurēti. */
-  replyTitle: { lv: 'Ja atrakstīsi', en: 'If you write to me' },
+  replyTitle: { lv: 'Ja atrakstīsiet', en: 'If you write to me' },
   replyLead: {
     lv: 'Viss notiek e-pastā, zvanīt nevajag. Līdz trešajam solim tas neko nemaksā.',
     en: 'Everything happens by email, no calls needed. Up to step three it costs nothing.',
@@ -875,28 +875,28 @@ export const servicesPage = {
     {
       title: { lv: 'Pāris teikumu', en: 'A few sentences' },
       body: {
-        lv: 'Uzraksti, kas tev ir tagad un ko vajag. Pietiek ar saiti uz lapu vai Facebook.',
+        lv: 'Uzrakstiet, kas jums ir tagad un ko vajag. Pietiek ar saiti uz lapu vai Facebook.',
         en: 'Tell me what you have now and what you need. A link to your site or Facebook page is enough.',
       },
     },
     {
       title: { lv: 'Skice bez maksas', en: 'A free sketch' },
       body: {
-        lv: 'Uzskicēju sākumlapu, lai redzi, kā tā izskatītos. Ja nepatīk, ar to arī beidzam.',
+        lv: 'Uzskicēju sākumlapu, lai redzat, kā tā izskatītos. Ja nepatīk, ar to arī beidzam.',
         en: 'I sketch the home page so you can see how it would look. If you don’t like it, we stop there.',
       },
     },
     {
       title: { lv: 'Precīza cena', en: 'An exact price' },
       body: {
-        lv: 'Nosaucu summu un termiņu. Darbu sāku tikai tad, kad esi piekritis.',
+        lv: 'Nosaucu summu un termiņu. Darbu sāku tikai tad, kad esat piekrituši.',
         en: 'I name the price and the date. I start only once you’ve agreed.',
       },
     },
     {
       title: { lv: 'Lapa tiešsaistē', en: 'The site goes live' },
       body: {
-        lv: 'Pēc 2–4 nedēļām lapa strādā uz tava domēna. Domēns un lapa pieder tev.',
+        lv: 'Pēc 2–4 nedēļām lapa strādā uz jūsu domēna. Domēns un lapa pieder jums.',
         en: 'In 2–4 weeks the site is running on your domain. The domain and the site are yours.',
       },
     },
@@ -924,9 +924,9 @@ export const servicesPage = {
   principlesTitle: { lv: 'Kā es strādāju', en: 'How I work' },
   principles: [
     {
-      title: { lv: 'Domēns uz tava vārda', en: 'The domain is in your name' },
+      title: { lv: 'Domēns uz jūsu vārda', en: 'The domain is in your name' },
       body: {
-        lv: 'Lapa un adrese pieder tev. Ja kādreiz aiziesi, tās paņem līdzi.',
+        lv: 'Lapa un adrese pieder jums. Ja kādreiz aiziesiet, tās paņemat līdzi.',
         en: 'The site and its address belong to you. If you ever leave, you take them with you.',
       },
     },

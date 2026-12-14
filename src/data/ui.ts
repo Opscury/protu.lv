@@ -210,3 +210,11 @@ export const ui: Record<Lang, Strings> = {
     imageOf: 'Image',
   },
 }
+
+/** protu.lv pakalpojumu un klientu darbu lapās lasītājs ir uzņēmējs, ko vēstulē uzrunāju ar «jūs»:
+ *  saziņas teksti tur ir tajā pašā formā. Sākumlapa un valdis.protu.lv paliek pie «tu». */
+export const formalLv = {
+  contactLead: 'Pastāstiet īsi, kas jums ir tagad un ko vajag. Atbildu pats.',
+  contactDirect: 'Vai rakstiet tieši',
+  contactError: 'Ziņu neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet e-pastu.',
+}
