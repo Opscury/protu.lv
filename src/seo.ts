@@ -16,7 +16,7 @@ import type { Lang } from './types'
 /** Virsraksts, apraksts, kanoniskā adrese un JSON-LD katrai lapai.
  *  To pašu lieto pārlūkā (applyMeta) un būvēšanā (renderHead, sitemap). */
 
-import { CLIENT_CASES, isPersonal, OG_IMAGE, OG_IMAGE_ALT, PERSON_ID, PROTU_URL, SITE, VALDIS_URL } from './site'
+import { CLIENT_CASES, isPersonal, OG_IMAGE, OG_IMAGE_ALT, OG_IMAGE_SERVICES, OG_IMAGE_SERVICES_ALT, PERSON_ID, PROTU_URL, SITE, VALDIS_URL } from './site'
 
 export { SITE }
 
@@ -34,7 +34,11 @@ export type PageMeta = {
   noindex?: boolean
   /** og:type; raksts ir "article", pārējās lapas "website". */
   ogType?: 'article'
+  /** Sava kopīgošanas bilde (og:image); bez tās lapa rāda vietnes kopējo. */
+  image?: { url: string; alt: string }
 }
+
+const servicesImage = { url: OG_IMAGE_SERVICES, alt: OG_IMAGE_SERVICES_ALT }
 
 /** Angļu versija ir tā pati adrese ar ?lang=en, tāpat kā visā vietnē. */
 export const pageUrl = (path: string, lang: Lang, base: string = SITE) =>
@@ -298,6 +302,7 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
       description: s.seoDescription[lang],
       path: serviceHref(s.slug),
       jsonLd: serviceJsonLd(s, lang),
+      image: servicesImage,
     }
   }
   if (route) {
@@ -306,6 +311,7 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
       description: servicesPage.seoDescription[lang],
       path: SERVICES_PATH,
       jsonLd: overviewJsonLd(lang),
+      image: servicesImage,
     }
   }
   const work = works.find((w) => w.id === caseFromPath(path))
@@ -369,6 +375,9 @@ export function applyMeta(meta: PageMeta, lang: Lang) {
   set('meta[property="og:description"]', 'content', meta.description)
   set('meta[property="og:url"]', 'content', url)
   set('meta[property="og:type"]', 'content', meta.ogType ?? 'website')
+  set('meta[property="og:image"]', 'content', meta.image?.url ?? OG_IMAGE)
+  set('meta[property="og:image:alt"]', 'content', meta.image?.alt ?? OG_IMAGE_ALT)
+  set('meta[name="twitter:image"]', 'content', meta.image?.url ?? OG_IMAGE)
   set('meta[property="og:locale"]', 'content', lang === 'lv' ? 'lv_LV' : 'en_US')
   set('meta[property="og:locale:alternate"]', 'content', lang === 'lv' ? 'en_US' : 'lv_LV')
   set('meta[name="twitter:title"]', 'content', meta.title)
@@ -416,10 +425,10 @@ export function renderHead(template: string, meta: PageMeta, lang: Lang) {
     content('property', 'og:type', meta.ogType ?? 'website'),
     content('name', 'twitter:title', meta.title),
     content('name', 'twitter:description', meta.description),
-    content('property', 'og:image', OG_IMAGE),
+    content('property', 'og:image', meta.image?.url ?? OG_IMAGE),
     content('property', 'og:site_name', isPersonal ? 'valdis.protu.lv' : 'protu.lv'),
-    content('property', 'og:image:alt', OG_IMAGE_ALT),
-    content('name', 'twitter:image', OG_IMAGE),
+    content('property', 'og:image:alt', meta.image?.alt ?? OG_IMAGE_ALT),
+    content('name', 'twitter:image', meta.image?.url ?? OG_IMAGE),
     href('rel="canonical"', url),
     href('rel="alternate" hreflang="lv"', pageUrl(meta.path, 'lv', meta.base)),
     href('rel="alternate" hreflang="en"', pageUrl(meta.path, 'en', meta.base)),

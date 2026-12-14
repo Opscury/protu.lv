@@ -76,6 +76,13 @@
 }
 
 .svo-facts span { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* Šauros ekrānos adrese neietilpst vienā rindā ar faktiem: tai sava rinda, bez punkta priekšā. */
+@media (max-width: 30rem) {
+  .svo-facts a { flex-basis: 100%; justify-content: center; }
+  .svo-facts a::before { content: none; }
+  .svo-facts span { min-height: 0; }
+}
 .svo-facts a:hover { color: var(--light-hover-ink, #ffd7a8); }
 
 /* Dēlis: augšmala ir gaismas līnija (lampas avots), zem tās rindas. */
@@ -250,7 +257,8 @@
   border-top: 1.5px solid var(--accent-ink);
   border-right: 1.5px solid var(--accent-ink);
   rotate: 45deg;
-  opacity: 0;
+  /* Vāji redzama vienmēr: rinda ir saite arī tad, kad lampa uz tās nespīd. */
+  opacity: 0.32;
   translate: -0.35rem 0;
   transition: opacity 320ms var(--ease-out), translate 420ms var(--ease-out);
 }

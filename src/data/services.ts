@@ -180,17 +180,17 @@ export const services: Service[] = [
     ],
     steps: [
       {
-        title: { lv: 'Saruna', en: 'A short talk' },
+        title: { lv: 'Vēstule', en: 'An email' },
         body: {
-          lv: 'Pastāsti par uzņēmumu un to, kas vajadzīgs. Pēc tam nosaucu precīzu cenu un termiņu.',
-          en: 'Tell me about the business and what you need. Then I give you an exact price and date.',
+          lv: 'Uzraksti par uzņēmumu un to, kas vajadzīgs. Zvanīt nevajag.',
+          en: 'Write to me about the business and what you need. No call needed.',
         },
       },
       {
-        title: { lv: 'Makets', en: 'A first look' },
+        title: { lv: 'Skice bez maksas', en: 'A free sketch' },
         body: {
-          lv: 'Uztaisu pirmo skatu. Tu pasaki, kas der un kas jāmaina.',
-          en: 'I make a first version. You tell me what works and what to change.',
+          lv: 'Uzskicēju sākumlapu. Ja tā der, nosaucu precīzu cenu un termiņu.',
+          en: 'I sketch the home page. If you like it, I name an exact price and date.',
         },
       },
       {
@@ -857,9 +857,14 @@ export const servicesPage = {
   heroName: { lv: 'Esmu Valdis Viška.', en: 'I’m Valdis Viška.' },
   heroDoes: { lv: 'Taisu mājaslapas Jelgavā.', en: 'I build websites in Jelgava, Latvia.' },
   heroFacts: [
-    { lv: 'Jelgava', en: 'Jelgava, Latvia' },
-    { lv: 'strādāju viens', en: 'one-person studio' },
+    { lv: 'skice bez maksas', en: 'free sketch' },
+    { lv: 'cena pirms darba', en: 'price before any work' },
   ] as Localized[],
+  /** Zem «Darbi»: skeptisks lasītājs pārbauda pats, tāpēc te ir tikai tas, ko var pārbaudīt. */
+  worksLead: {
+    lv: 'Katru var atvērt un pārbaudīt pašam. Kur darbs vēl ir koncepts vai tapis komandā, tas ir pateikts.',
+    en: 'You can open and check each one yourself. Where the work is still a concept or was done in a team, it says so.',
+  },
   /** Kas notiek pēc pirmās vēstules. Secība ir īsta, tāpēc soļi ir numurēti. */
   replyTitle: { lv: 'Ja atrakstīsi', en: 'If you write to me' },
   replyLead: {
@@ -870,8 +875,8 @@ export const servicesPage = {
     {
       title: { lv: 'Pāris teikumu', en: 'A few sentences' },
       body: {
-        lv: 'Uzraksti, kas tev ir tagad un ko vajag. Atbildu pats.',
-        en: 'Tell me what you have now and what you need. I answer myself.',
+        lv: 'Uzraksti, kas tev ir tagad un ko vajag. Pietiek ar saiti uz lapu vai Facebook.',
+        en: 'Tell me what you have now and what you need. A link to your site or Facebook page is enough.',
       },
     },
     {
@@ -913,8 +918,8 @@ export const servicesPage = {
     image: '/work/vizium/vizium-10.webp',
   },
   closeNote: {
-    lv: 'Zvanīt nevajag, viss notiek e-pastā.',
-    en: 'No call needed, everything happens by email.',
+    lv: 'Sākumlapas skice ir bez maksas un bez saistībām.',
+    en: 'The home page sketch is free and comes with no obligation.',
   },
   principlesTitle: { lv: 'Kā es strādāju', en: 'How I work' },
   principles: [

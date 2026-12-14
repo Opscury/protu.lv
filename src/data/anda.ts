@@ -23,12 +23,12 @@ export const anda = {
   place: 'Latvija · 2026',
   summary: {
     lv:
-      'Pārnesu spēļu mākslinieces portfolio no Canva uz viņas pašas domēnu. ' +
+      'Pārnesu spēļu mākslinieces portfolio no Canva uz atsevišķu vietni. ' +
       'Klientes vēlme: „lai izskatās profesionālāk, bet ar pasteļkrāsām”. ' +
       'Personība palika tā pati, struktūra kļuva skaidrāka, un sākumlapa ' +
       'tagad ir 16 reizes vieglāka. Pašlaik vietne ir otrajā versijā, komiksa stilā.',
     en:
-      'I moved a game artist’s portfolio from Canva to her own domain. ' +
+      'I moved a game artist’s portfolio from Canva to a site of its own. ' +
       'The brief: “make it look more professional, but keep the pastel ' +
       'colours”. The personality stayed, the structure got clearer, and ' +
       'the home page is now 16 times lighter. The site is on its second version, in a comic-book style.',

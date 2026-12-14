@@ -208,7 +208,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
       <section ref={work} className="svo-work" id="darbi" aria-labelledby="svo-work-title">
         <div className="svo-sec-head">
           <h2 id="svo-work-title">{u.works}</h2>
-          <p>{u.clientWorksLead}</p>
+          <p>{t.worksLead[lang]}</p>
         </div>
 
         <div className="svo-case">

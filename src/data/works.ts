@@ -47,10 +47,10 @@ const allWorks: Work[] = [
     spec: 'HTML · CSS · JS · VPS',
     blurb: {
       lv:
-        'Pārnesu spēļu mākslinieces portfolio no Canva uz viņas pašas domēnu. ' +
+        'Pārnesu spēļu mākslinieces portfolio no Canva uz atsevišķu vietni. ' +
         'Pasteļkrāsas palika, struktūra kļuva skaidrāka, un katram projektam tagad ir sava lapa.',
       en:
-        'I moved a game artist’s portfolio from Canva to her own domain. ' +
+        'I moved a game artist’s portfolio from Canva to a site of its own. ' +
         'Her pastel colours stayed, the structure got clearer, and every project now has its own page.',
     },
     image: '/work/anda/new-home-desktop.webp',
@@ -67,7 +67,7 @@ const allWorks: Work[] = [
       lv:
         'Viena lapa ģimenes autoservisam Jelgavā: pakalpojumi uzreiz pirmajā ekrānā, ' +
         'zvana poga, karte un darba laika statuss, kas pats parāda, vai servisā šobrīd strādā. ' +
-        'Mehāniķa logotips zīmēts no jauna, ar griezīgu uzgriežņu atslēgu. ' +
+        'Mehāniķa logotipu uzzīmēju no jauna, un uzgriežņu atslēga viņa rokās griežas. ' +
         'Servisam ir arī neliela iekšēja darbu uzskaites lietotne.',
       en:
         'A one-page site for a family car service in Jelgava: services on the first screen, ' +

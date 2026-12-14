@@ -51,7 +51,7 @@ export const skills: Skill[] = [
     word: { lv: 'dizainu', en: 'design' },
     aliases: ['dizains', 'dizainu', 'design', 'figma', 'ui', 'ux', 'uiux'],
     proof: {
-      anda: { lv: 'Anda · no Canva uz savu domēnu', en: 'Anda · Canva → her own domain' },
+      anda: { lv: 'Anda · no Canva uz savu vietni', en: 'Anda · Canva → her own site' },
       silva: { lv: 'Silva · admin bez instrukcijas', en: 'Silva · admin with no manual' },
       meiju: { lv: 'Meiju · lapa un jauns logotips', en: 'Meiju · site and a redrawn logo' },
     },
