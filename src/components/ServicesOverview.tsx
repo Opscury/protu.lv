@@ -211,7 +211,38 @@ function ServicesOverview({ lang }: { lang: Lang }) {
           <p>{t.worksLead[lang]}</p>
         </div>
 
-        <div className="svo-case">
+        {meiju && (
+          <div className="svo-case svo-case-second svo-case-first">
+            <div className="svo-case-text">
+              <h3>{meiju.title}</h3>
+              <p className="svo-case-meta">{meiju.label[lang]}</p>
+              <p className="svo-case-summary">{meiju.blurb[lang]}</p>
+              <ul className="svo-case-links">
+                <li>
+                  <a href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
+                    {meiju.cta[lang]}
+                    <span className="sr-only">, {meiju.title} ({u.opensNew})</span>
+                  </a>
+                </li>
+                <li>
+                  <a className="svo-addr" href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
+                    meijuserviss.lv
+                    <span className="sr-only"> ({u.opensNew})</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <a className="svo-case-media svo-frame" href="https://meijuserviss.lv" target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+              {workNear ? (
+                <img src={meiju.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+              ) : (
+                <span className="svo-img-wait" />
+              )}
+            </a>
+          </div>
+        )}
+
+        <div className="svo-case svo-case-ruled">
           <div className="svo-case-text">
             <h3>{silva.title}</h3>
             <p className="svo-case-meta">
@@ -308,37 +339,6 @@ function ServicesOverview({ lang }: { lang: Lang }) {
             <a className="svo-case-media svo-frame" href={anda.href} onClick={onLinkClick} tabIndex={-1} aria-hidden="true">
               {workNear ? (
                 <img src={anda.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
-              ) : (
-                <span className="svo-img-wait" />
-              )}
-            </a>
-          </div>
-        )}
-
-        {meiju && (
-          <div className="svo-case svo-case-second">
-            <div className="svo-case-text">
-              <h3>{meiju.title}</h3>
-              <p className="svo-case-meta">{meiju.label[lang]}</p>
-              <p className="svo-case-summary">{meiju.blurb[lang]}</p>
-              <ul className="svo-case-links">
-                <li>
-                  <a href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
-                    {meiju.cta[lang]}
-                    <span className="sr-only">, {meiju.title} ({u.opensNew})</span>
-                  </a>
-                </li>
-                <li>
-                  <a className="svo-addr" href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
-                    meijuserviss.lv
-                    <span className="sr-only"> ({u.opensNew})</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <a className="svo-case-media svo-frame" href="https://meijuserviss.lv" target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-              {workNear ? (
-                <img src={meiju.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
               ) : (
                 <span className="svo-img-wait" />
               )}

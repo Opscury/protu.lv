@@ -324,7 +324,10 @@
   padding: clamp(2.25rem, 4.5vw, 3.5rem) 0;
 }
 
-.svo-case-second { border-top: 1px solid var(--rule); }
+.svo-case-second,
+.svo-case-ruled { border-top: 1px solid var(--rule); }
+/* Pirmais piemērs sēž tieši zem sadaļas virsraksta līnijas. */
+.svo-case-first { border-top: 0; }
 
 .svo-case-text h3 {
   margin: 0;
