@@ -63,5 +63,7 @@ console.log('wrote sitemap.xml')
 if (SITE !== 'https://protu.lv') {
   await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
   console.log(`wrote robots.txt for ${SITE}`)
+  // public/llms.txt apraksta protu.lv; citai vietnei tas neder.
+  await rm(join(dist, 'llms.txt'), { force: true })
 }
 await rm(ssr, { recursive: true, force: true })

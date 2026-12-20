@@ -1,0 +1,42 @@
+# protu.lv
+
+> protu.lv ir latviešu rīks radošajiem: bezmaksas portfolio mājaslapa (vards.protu.lv) un pieteikuma PDF no viena darbu saraksta, kā arī ar roku pārbaudīts atvērto konkursu, stipendiju un rezidenču saraksts. Pakalpojumi uzņēmumiem: mājaslapu izstrāde, pārcelšana un hostings Jelgavā. Veido un atbild viens cilvēks, Valdis Viška.
+
+In English: protu.lv is a Latvian tool for creatives. A free portfolio site plus an application PDF made from the same work, a hand-checked list of open calls, grants and residencies, and paid website work for small businesses in Jelgava, Latvia. Latvian is the main language; most pages also have an English version at `?lang=en`.
+
+## Portfolio lapas (bez maksas)
+
+- [Portfolio mājaslapa bez maksas](https://protu.lv/portfolio-majaslapa/): kā strādā Protu lapas, ko dabū un ko tas maksā (neko)
+- [Portfolio māksliniekam](https://protu.lv/portfolio-maksliniekam/): lapa un PDF pieteikumiem
+- [Fotogrāfa portfolio](https://protu.lv/portfolio-fotografam/)
+- [Dizainera portfolio](https://protu.lv/portfolio-dizainerim/)
+- [Arhitekta portfolio un A3 PDF](https://protu.lv/portfolio-arhitektam/)
+- [Portfolio PDF pieteikumam](https://protu.lv/portfolio-pdf/): konkursiem, rezidencēm un studijām
+- [Izveidot lapu](https://mans.protu.lv/): redaktors, latviski
+
+## Atvērtie konkursi
+
+- [Konkursi, stipendijas un rezidences](https://protu.lv/konkursi/): atvērtie konkursi māksliniekiem Latvijā un ārzemēs, katrs pārbaudīts ar roku
+- [Konkursi kā Markdown](https://protu.lv/konkursi/llms.txt): visi atvērtie konkursi ar termiņiem, atjaunots katru dienu
+- [Atvērtie dati (JSON)](https://protu.lv/konkursi/dati.json): CC BY 4.0
+
+## Pakalpojumi uzņēmumiem
+
+- [Pakalpojumi](https://protu.lv/pakalpojumi/): mājaslapas, hostings un portfolio Jelgavā
+- [Mājaslapas izstrāde mazam uzņēmumam](https://protu.lv/pakalpojumi/majaslapa/): no €400
+- [Pārcelšana no Wix vai Tilda](https://protu.lv/pakalpojumi/parcelsana/): no €300
+- [Hostings un uzturēšana](https://protu.lv/pakalpojumi/hostings/): no €15 mēnesī
+- [Portfolio lapa pēc pasūtījuma](https://protu.lv/pakalpojumi/portfolio/): no €79
+- [Darbs: Bistro Silva](https://protu.lv/darbi/silva/)
+- [Darbs: Anda Viška portfolio](https://protu.lv/darbi/anda/)
+
+## Padomi
+
+- [Kā izveidot portfolio: ko tajā iekļaut](https://protu.lv/blog/ko-ielikt-portfolio/)
+- [Behance vai sava portfolio mājaslapa](https://protu.lv/blog/behance-vai-sava-adrese/)
+- [Instagram vai mājaslapa māksliniekam](https://protu.lv/blog/instagram-nav-portfolio/)
+
+## Kontakti
+
+- E-pasts: valdis@protu.lv
+- [Valdis Viška](https://valdis.protu.lv/)
