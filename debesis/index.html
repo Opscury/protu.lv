@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Māju debesis: uzraksti teikumu ar Latvijas māju vārdiem</title>
+    <meta name="description" content="173 tūkstoši Latvijas māju ar vārdiem kā zvaigznes. Uzraksti teikumu, un karte atradīs īsāko zvaigznāju, kas to pasaka." />
+    <meta name="theme-color" content="#12284a" />
+    <link rel="canonical" href="https://debesis.protu.lv/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://debesis.protu.lv/" />
+    <meta property="og:title" content="Māju debesis" />
+    <meta property="og:description" content="Uzraksti teikumu, un Latvijas mājas to pateiks tavā vietā." />
+    <meta property="og:image" content="https://debesis.protu.lv/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./ikona.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="ink" role="img" aria-label="Latvijas karte, kurā katra zvaigzne ir māja ar vārdu"></canvas>
+
+    <header>
+      <h1>Māju debesis</h1>
+      <p id="lead">Katra zvaigzne ir Latvijas māja, kurai ir vārds. Uzraksti teikumu, un mājas to pateiks tavā vietā.</p>
+    </header>
+    <button id="flip" type="button" aria-pressed="false" disabled>Nodzisušās</button>
+
+    <aside id="card" hidden aria-live="polite"></aside>
+
+    <main>
+      <section id="out" aria-live="polite" hidden>
+        <p id="line"></p>
+        <p id="stats"></p>
+        <div id="acts">
+          <button id="save" type="button">Saglabāt attēlu</button>
+          <button id="link" type="button">Kopēt saiti</button>
+          <button id="mute" type="button">Bez skaņas</button>
+          <button id="clear" type="button">Notīrīt</button>
+        </div>
+      </section>
+      <form id="form">
+        <label for="text" class="vh">Teikums, vārds vai galotne</label>
+        <input id="text" type="text" maxlength="140" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="go" placeholder="Uzraksti teikumu" />
+        <button type="submit" id="go" disabled>Rakstīt debesīs</button>
+      </form>
+      <div id="tips"></div>
+    </main>
+
+    <details id="about">
+      <summary>Par datiem</summary>
+      <div>
+        <p>Mājas un to vārdi ir no <a href="https://data.gov.lv/dati/lv/dataset/varis-atvertie-dati" rel="noopener">Valsts adrešu reģistra atvērtajiem datiem</a> (Valsts zemes dienests, <a href="https://creativecommons.org/licenses/by/4.0/deed.lv" rel="noopener">CC BY 4.0</a>), lejupielādēti 2026. gada 21. decembrī. Dati ir pārveidoti: palikušas tikai adreses ar vārdu, bez numuriem, garāžām, fermām un citām tehniskām būvēm.</p>
+        <p>Jo spožāka zvaigzne, jo vairāk māju ar tādu pašu vārdu. Pilsētas ir tumšas, jo tur mājām ir numuri. Zvaigznes vieta ir noapaļota līdz 300 metriem, un par iedzīvotājiem te nav nekādu datu.</p>
+        <p>«Nodzisušās» ir adreses ar vārdu, kas no 2010. līdz 2025. gadam dzēstas no reģistra (<a href="https://data.gov.lv/dati/lv/dataset/dzesto-adresu-koordinatas" rel="noopener">dzēsto adrešu koordinātas</a>). Dzēsta adrese ne vienmēr nozīmē nojauktu māju: dažreiz mainīts tikai nosaukums.</p>
+        <p>Attālumi ir pa gaisu. Zīme ≈ nozīmē, ka tieši tāda vārda nevienai mājai nav un paņemts līdzīgākais.</p>
+        <p>Veidoja <a href="https://protu.lv/">protu.lv</a></p>
+      </div>
+    </details>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
