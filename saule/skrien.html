@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Apsteidz gaismu: Saules dzirnavas</title>
+    <meta name="description" content="Skrien pret gaismu Saules sistēmā, kur Saule ir nodegušās dzirnavas Vilcē. Skriet vari jebkur." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f3c81a" />
+    <meta property="og:title" content="Vai tu skrien ātrāk par gaismu?" />
+    <meta property="og:description" content="Zemgales Saules sistēmā gaisma skrien lēnāk nekā daudzi cilvēki. Pārbaudi sevi." />
+    <meta property="og:image" content="https://saule.protu.lv/og.png" />
+  </head>
+  <body>
+    <main class="race wrap">
+      <a class="crumb" href="/">Uz karti</a>
+      <h1>Apsteidz gaismu</h1>
+      <p class="lead">Ja Saule būtu dzirnavu lielumā, gaisma skrietu <span id="pace"></span> minūtes kilometrā. Izvēlies planētu un sāc reizē ar gaismu, vienalga, kurā pasaules malā tu esi.</p>
+      <form id="race">
+        <fieldset class="targets" id="targets"><legend>Līdz kurai planētai</legend></fieldset>
+        <p style="margin-top:1.4rem"><button class="btn">Skriet</button></p>
+        <p class="note" id="racemsg" role="status" style="margin-top:.8rem">Telefonam jāpaliek ar ieslēgtu ekrānu, citādi tas pārstāj skaitīt metrus. Skrien tur, kur nav mašīnu.</p>
+      </form>
+      <section class="done" id="done" hidden aria-live="polite"></section>
+      <section class="speed" style="margin-top:4.5rem">
+        <h2 style="font-size:clamp(2.4rem,6vw,4rem)">Vari arī neskriet</h2>
+        <p class="lead">Ieraksti savu pēdējo skrējienu, un redzēsi, cik ātrs tu esi pret gaismu.</p>
+        <div class="calc">
+          <label>Distance, km<input id="ckm" inputmode="decimal" value="5" /></label>
+          <label>Laiks, min<input id="cmin" inputmode="decimal" value="30" /></label>
+        </div>
+        <p class="big" id="cx" style="margin-top:1.6rem"></p>
+        <p class="lead" id="ctext" aria-live="polite"></p>
+        <p style="margin-top:1.2rem"><button class="btn" type="button" id="cshare">Nosūtīt draugam</button></p>
+      </section>
+    </main>
+    <section class="live" id="live" hidden aria-label="Skrējiens">
+      <div class="top"><span id="ltime">0:00</span><span id="ldist">0 m</span></div>
+      <div class="gap"><p id="lwho">Gaidu GPS signālu</p><p class="big" id="lgap">…</p><p id="lnext"></p></div>
+      <div class="track" id="track"></div>
+      <button class="btn" type="button" id="stop">Beigt skrējienu</button>
+    </section>
+    <script type="module" src="/src/race.ts"></script>
+  </body>
+</html>

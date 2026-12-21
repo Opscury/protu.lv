@@ -1,0 +1,27 @@
+{
+  "name": "saule",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test test/*.test.ts",
+    "stops": "node data-build/stops.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/big-shoulders-stencil": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@protomaps/basemaps": "^5.7.2",
+    "astronomy-engine": "^2.1.19",
+    "maplibre-gl": "^6.23.1",
+    "pmtiles": "^4.5.0"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@types/node": "^26.6.12",
+    "pbf": "^5.2.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.5"
+  }
+}

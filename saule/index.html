@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Saules dzirnavas: Saules sistēma Zemgalē</title>
+    <meta name="description" content="Nodegušās dzirnavas Vilcē ir Saule. Planētas riņķo pa Zemgales laukiem īstā mērogā, katra tur, kur tā šodien patiešām ir." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f3c81a" />
+    <meta property="og:title" content="Saules dzirnavas: Saules sistēma Zemgalē" />
+    <meta property="og:description" content="Nodegušās dzirnavas Vilcē ir Saule. Atrodi, kurā laukā šodien ir Marss." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://saule.protu.lv/og.png" />
+  </head>
+  <body>
+    <main>
+      <section class="sky" aria-label="Karte">
+        <div id="map"></div>
+        <header class="head">
+          <h1>Saules dzirnavas</h1>
+          <p><span>Nodegušās dzirnavas Vilcē ir Saule. Planētas riņķo pa Zemgali, un katra ir tur, kur tā šodien patiešām ir.</span></p>
+        </header>
+        <div class="rail list" id="rail"></div>
+        <div class="time">
+          <output id="date"></output>
+          <button id="play" type="button">Griezt laiku</button>
+          <input id="day" type="range" min="0" max="730" step="1" value="0" aria-label="Diena" />
+          <button id="zoom" class="ghost" type="button">Pie dzirnavām</button>
+        </div>
+      </section>
+
+      <section class="band linen home" id="majas">
+        <div class="wrap two">
+          <div>
+            <h2>Kas riņķo ap tavu māju</h2>
+            <p class="lead">Katra vieta Latvijā ir kaut kur Saules sistēmā. Atrodi savējo un uzzini, kad garām ies kāda planēta.</p>
+            <form id="homeform">
+              <label for="place">Pilsēta, ciems vai mazciems</label>
+              <input id="place" list="places" autocomplete="off" placeholder="Zaļenieki" required />
+              <datalist id="places"></datalist>
+              <button class="btn">Atrast</button>
+              <button class="btn line" type="button" id="here">Esmu šeit</button>
+            </form>
+            <p class="note" style="margin-top:.8rem">Atrašanās vieta paliek tavā telefonā, mēs to nekur nesūtām.</p>
+          </div>
+          <div class="result" id="result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="band coal">
+        <div class="wrap two">
+          <div>
+            <h2>Apsteidz gaismu</h2>
+            <p class="lead">Šajā mērogā gaisma kustas ar <span id="lightms"></span> metriem sekundē. Tas ir lēns skrējiens, un tu vari būt ātrāks.</p>
+          </div>
+          <div>
+            <p class="lead" id="racefact"></p>
+            <p style="margin-top:1.4rem"><a class="btn" href="/skrien.html">Skriet pret gaismu</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="zimogi">
+        <div class="wrap">
+          <h2>Noķertās planētas</h2>
+          <p class="lead">Aizbrauc līdz planētai, atver tās kartīti un spied «Esmu klāt». Pietiek piebraukt pa ceļu, laukā nav jākāpj.</p>
+          <div class="stamps" id="stamps"></div>
+        </div>
+      </section>
+
+      <section class="band linen">
+        <div class="wrap">
+          <h2>Cik liels ir viss</h2>
+          <div class="facts" id="facts"></div>
+          <p style="margin-top:2.2rem"><a class="btn" href="/druka.html">Izdrukāt planētas īstajā izmērā</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p><b>Dzirnavas ir drupas un privātīpašums.</b> Skaties uz tām no ceļa un neej iekšā. Nestaigā pa sējumiem un svešiem pagalmiem.</p>
+        <p style="margin-top:.8rem">Planētu vietas rēķina Astronomy Engine, un katru dienu tās pārvietojas: Merkurs ap 30 metriem, Neptūns ap 4. Karte: Protomaps, © OpenStreetMap līdzautori. Veidoja <a href="https://protu.lv">protu.lv</a>.</p>
+      </div>
+    </footer>
+    <noscript>Kartei vajag ieslēgtu JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
