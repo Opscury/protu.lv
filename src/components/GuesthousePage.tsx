@@ -124,7 +124,8 @@ function GuesthousePage() {
           </ul>
           <p className="svc-cta-note">
             Hostings un uzturēšana no €{prices.care} mēnesī. Lapai ar kalendāru tā ir vajadzīga, jo portālu kalendārus
-            nolasa mans serveris. Domēns ir uz jūsu vārda, .lv maksā aptuveni €15 gadā.
+            nolasa mans serveris. Uzturēšanā bez piemaksas būs arī <a href="https://viesi.protu.lv/">Viesu lapa</a>{' '}
+            ārzemnieku deklarācijām, tiklīdz atvēršu tās kontus. Domēns ir uz jūsu vārda, .lv maksā aptuveni €15 gadā.
           </p>
         </div>
       </section>
@@ -185,9 +186,11 @@ function GuesthousePage() {
           <details>
             <summary>Ko darīt ar ārzemnieku deklarācijām?</summary>
             <p>
-              Ārzemniekiem tās jāaizpilda arī tad, ja rezervē tieši. Tam taisu atsevišķu rīku,{' '}
-              <a href="https://viesi.protu.lv/">Viesu lapu</a>: viesis aizpilda un paraksta telefonā. Tur ir arī tukša
-              veidlapa izdrukai.
+              Ārzemniekiem tās jāaizpilda arī tad, ja rezervē tieši. Tam taisu{' '}
+              <a href="https://viesi.protu.lv/">Viesu lapu</a>: viesis ziņas aizpilda telefonā, un jūs tās salīdzināt ar
+              pasi. Uzturēšanas klientiem tā būs bez piemaksas. Konti vēl nav atvērti, jo gribu Ekonomikas ministrijas
+              atbildi par parakstu telefonā. Līdz tam tur varat izdrukāt{' '}
+              <a href="https://viesi.protu.lv/veidlapa/">veidlapu ar savas mītnes datiem</a>.
             </p>
           </details>
           <details>
