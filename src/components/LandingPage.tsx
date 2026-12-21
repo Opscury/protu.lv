@@ -32,7 +32,7 @@ function LandingPage({ page }: { page: Landing }) {
         <p className="svc-lead">{page.lead}</p>
         <p className="lnd-go">
           {/* Veidotājs ir mans.protu.lv: parasta pāreja, ne SPA navigācija. */}
-          <a className="action action-primary" href={builderTry(sample?.lookSlug)} onClick={() => track(page.slug, 'head')}>
+          <a className="action action-primary" href={builderTry(sample?.lookSlug, page.call)} onClick={() => track(page.slug, 'head')}>
             {t.tryCta.lv}
           </a>
           <span className="svc-from">Bez maksas, bez konta</span>
@@ -128,7 +128,7 @@ function LandingPage({ page }: { page: Landing }) {
         <h2 id="lnd-cta-title">{t.endTitle.lv}</h2>
         <p>Ieliec darbus vienreiz, un tev būs lapa vards.protu.lv un PDF pieteikumiem.</p>
         <p>
-          <a className="action action-primary" href={builderTry(sample?.lookSlug)} onClick={() => track(page.slug, 'end')}>
+          <a className="action action-primary" href={builderTry(sample?.lookSlug, page.call)} onClick={() => track(page.slug, 'end')}>
             {t.tryCta.lv}
           </a>
         </p>

@@ -12,6 +12,7 @@ import { builder, type Sample } from './builder'
  *    sample      (nav obligāts) piemēra lapa no builder.ts: marta, kriss, elina, toms
  *    calls       (nav obligāts) konkursu saraksta adrese, piemēram /konkursi/joma/fotografija/
  *    callsLabel  saites teksts konkursiem
+ *    call        (nav obligāts) konkursa slug no protu.lv/konkursi: izmēģinājums to atceras, un «Pieteikumi» atveras ar to
  *    hub         true tikai kopējai lapai, kas uzskaita pārējās */
 
 export type Landing = {
@@ -23,6 +24,7 @@ export type Landing = {
   updated: string
   sample?: Sample
   calls?: { href: string; label: string }
+  call?: string
   hub: boolean
   body: string
 }
@@ -67,6 +69,8 @@ export function parseLanding(file: string, raw: string): Landing {
     calls = { href: fields.calls, label: need('callsLabel') }
   }
 
+  if (fields.call && !/^[a-z0-9-]+$/.test(fields.call)) fail('call jābūt konkursa slug')
+
   return {
     slug,
     title: need('title'),
@@ -76,6 +80,7 @@ export function parseLanding(file: string, raw: string): Landing {
     updated,
     sample,
     calls,
+    call: fields.call || undefined,
     hub: fields.hub === 'true',
     body: body.trim(),
   }

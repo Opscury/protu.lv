@@ -3,8 +3,12 @@ import type { Lang } from '../types'
 /** Protu lapas (portfolio veidotājs) dzīvo mans.protu.lv; protu.lv sākumlapa ir tā vitrīna. */
 export const BUILDER_URL = 'https://mans.protu.lv'
 export const BUILDER_SIGNUP = `${BUILDER_URL}/registreties/`
-/** Izmēģinājums ar savām bildēm, bez konta (protu-lapas: sites/tryout.py). `look`: izskata slug, piem., 'papirs'. */
-export const builderTry = (look?: string) => `${BUILDER_URL}/pameginat/${look ? `?izskats=${look}` : ''}`
+/** Izmēģinājums ar savām bildēm, bez konta (protu-lapas: sites/tryout.py). `look`: izskata slug, piem., 'papirs'.
+ *  `call`: konkursa slug; pēc reģistrācijas «Pieteikumi» atveras ar šo konkursu. */
+export const builderTry = (look?: string, call?: string) => {
+  const query = [look && `izskats=${look}`, call && `konkurss=${call}`].filter(Boolean).join('&')
+  return `${BUILDER_URL}/pameginat/${query ? `?${query}` : ''}`
+}
 export const BUILDER_LOGIN = `${BUILDER_URL}/ieiet/`
 export const BUILDER_TERMS = `${BUILDER_URL}/noteikumi/`
 export const BUILDER_PRIVACY = `${BUILDER_URL}/privatums/`
