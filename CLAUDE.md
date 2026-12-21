@@ -27,3 +27,9 @@ NODE_ENV=production is set in the Windows user environment, so `npm install` ski
 - Unknown paths render `NotFound` with `noindex` (nginx still answers 200 with index.html; a real 404 status needs an nginx rule).
 - protu.lv home carries the WebSite (`https://protu.lv/#website`) and Organization (`https://protu.lv/#org`) JSON-LD that the konkursi pages (protu-admin `konkursi/seo.py`) point to. Keep the ids in step.
 - A new keyword page = one .md file in `src/content/lapas/` (fields documented in `src/data/landing.ts`); it is prerendered and added to the sitemap automatically.
+
+## karte/ (karte.protu.lv, 22 Dec 2026)
+
+- Own package: tourist route planner demo, embedded on `/interaktivas-kartes/`. Static files, no API keys, no outside services. Data rebuild and deploy: `karte/README.md`.
+- The 62 MB base map (`latgale.pmtiles`) is not in git; on the server it lives outside the releases.
+- Prices for maps are only in `src/data/maps.ts` (the text on `og-kartes.png` comes from `scripts/make-og.py`).

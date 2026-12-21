@@ -1,0 +1,1424 @@
+{
+ "updated": "2026-12-21",
+ "places": [
+  {
+   "id": "aglonas-bazilika",
+   "novads": "preili",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Aglonas bazilika",
+    "en": "Aglona Basilica"
+   },
+   "text": {
+    "lv": "Latvijas katoļu centrs un svētceļojumu vieta. Lielākie svētki ir 15. augustā. 1980. gadā pāvests Jānis Pāvils II dievnamam piešķīra mazās bazilikas titulu.",
+    "en": "The centre of Catholic Latvia and a place of pilgrimage, with the main celebration on 15 August. Pope John Paul II made it a minor basilica in 1980."
+   },
+   "lat": 56.12693,
+   "lon": 27.01544,
+   "near": "Aglona",
+   "img": {
+    "src": "/data/img/aglonas-bazilika.webp",
+    "w": 800,
+    "h": 506,
+    "by": "Dainis Matisons",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Aglona_Basilica.jpg"
+   },
+   "osm": "way/929172769"
+  },
+  {
+   "id": "kristus-karala-kalns",
+   "novads": "preili",
+   "cat": "daba",
+   "name": {
+    "lv": "Kristus Karaļa kalns",
+    "en": "Christ the King Hill"
+   },
+   "text": {
+    "lv": "Koka skulptūru parks Egles ezera krastā, aptuveni 20 hektāru platībā.",
+    "en": "A park of wooden sculptures on the shore of Lake Egle, covering about 20 hectares."
+   },
+   "lat": 56.12402,
+   "lon": 27.037,
+   "near": "Aglonas pagasts",
+   "img": {
+    "src": "/data/img/kristus-karala-kalns.webp",
+    "w": 800,
+    "h": 600,
+    "by": "Ainars Brūvelis",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Latgale._Aglona._Kristus_Kara%C4%BCa_Kalns_-_panoramio.jpg"
+   },
+   "osm": "node/832673054"
+  },
+  {
+   "id": "maizes-muzejs",
+   "novads": "preili",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Aglonas maizes muzejs",
+    "en": "Aglona Bread Museum"
+   },
+   "text": {
+    "lv": "Privāts muzejs par ceļu no grauda līdz maizes klaipam. Grupām gatavo pusdienas un rīko maizes cepšanas nodarbības.",
+    "en": "A private museum about the way from grain to loaf. Groups can book lunch and a baking workshop."
+   },
+   "lat": 56.13321,
+   "lon": 27.0016,
+   "near": "Aglona",
+   "img": {
+    "src": "/data/img/maizes-muzejs.webp",
+    "w": 800,
+    "h": 600,
+    "by": "Lidingo11 at Latvian Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Aglonas_maizes_muzejs1.JPG"
+   },
+   "osm": "node/1419851353"
+  },
+  {
+   "id": "kara-muzejs",
+   "novads": "preili",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Aglonas kara muzejs",
+    "en": "Aglona War Museum"
+   },
+   "text": {
+    "lv": "Otrā pasaules kara ieroču un karavīru mantu kolekcija.",
+    "en": "A collection of Second World War weapons and soldiers' belongings."
+   },
+   "lat": 56.13021,
+   "lon": 27.0055,
+   "near": "Aglona",
+   "tel": "+371 22484848",
+   "img": {
+    "src": "/data/img/kara-muzejs.webp",
+    "w": 800,
+    "h": 450,
+    "by": "Kikos",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:WW2_muzejs_Aglon%C4%81.jpg"
+   },
+   "osm": "node/683420263"
+  },
+  {
+   "id": "pasta-muzejs",
+   "novads": "preili",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Pasta un informācijas muzejs",
+    "en": "Post and Information Museum"
+   },
+   "text": {
+    "lv": "Neliels muzejs Aglonas centrā, Kalna ielā 12.",
+    "en": "A small museum in the centre of Aglona, at Kalna iela 12."
+   },
+   "lat": 56.12275,
+   "lon": 27.01625,
+   "near": "Aglona",
+   "www": "https://pastamuzejs.lv/",
+   "osm": "node/9824617526"
+  },
+  {
+   "id": "kamenecas-muiza",
+   "novads": "preili",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Kameņecas muiža",
+    "en": "Kameņeca Manor"
+   },
+   "text": {
+    "lv": "Muižas ansamblis Jaunaglonā ar ūdensdzirnavām un aizsargājamu parku, kurā aug liela apse ar 4,37 m apkārtmēru.",
+    "en": "A manor in Jaunaglona with a water mill and a protected park, home to a great aspen 4.37 m around."
+   },
+   "lat": 56.16166,
+   "lon": 27.0111,
+   "near": "Jaunaglona",
+   "img": {
+    "src": "/data/img/kamenecas-muiza.webp",
+    "w": 800,
+    "h": 600,
+    "by": "M.Strīķis",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Kame%C5%86ecas_mui%C5%BEa,_Aglonas_pagasts,_Aglonas_novads,_Latvia_-_panoramio.jpg"
+   },
+   "osm": "way/536007216"
+  },
+  {
+   "id": "upenite",
+   "novads": "preili",
+   "cat": "naktsmitnes",
+   "name": {
+    "lv": "Lauku māja «Upenīte»",
+    "en": "Upenīte country house"
+   },
+   "text": {
+    "lv": "Lauku māja pie Aglonas ar latgaliešu ēdieniem un pirts rituāliem.",
+    "en": "A country house near Aglona with Latgalian food and sauna rituals."
+   },
+   "lat": 56.11679,
+   "lon": 26.99171,
+   "near": "Aglonas pagasts",
+   "osm": "node/1419851369"
+  },
+  {
+   "id": "aglonas-alpi",
+   "novads": "preili",
+   "cat": "naktsmitnes",
+   "name": {
+    "lv": "Kempings «Aglonas Alpi»",
+    "en": "Aglonas Alpi campsite"
+   },
+   "text": {
+    "lv": "Kempings ar mājiņām, vietām teltīm un kemperiem, dušām un tualetēm.",
+    "en": "A campsite with cabins, pitches for tents and motorhomes, showers and toilets."
+   },
+   "lat": 56.10722,
+   "lon": 27.02593,
+   "near": "Aglonas pagasts",
+   "www": "https://www.aglonasalpi.lv/",
+   "tel": "+371 29194362",
+   "img": {
+    "src": "/data/img/aglonas-alpi.webp",
+    "w": 800,
+    "h": 600,
+    "by": "Vadik_01",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Viesu_nams_pie_Ciri%C5%A1a_%C5%ABdenskr%C4%81tuves_-_Vadik_01_-_Panoramio.jpg"
+   },
+   "osm": "node/850015888"
+  },
+  {
+   "id": "somerseta",
+   "novads": "preili",
+   "cat": "edinasana",
+   "name": {
+    "lv": "Kafejnīca «Somersēta»",
+    "en": "Somersēta café"
+   },
+   "text": {
+    "lv": "Kafejnīca Aglonā ar vietējo virtuvi. Vasarā var ēst arī ārā.",
+    "en": "A café in Aglona serving traditional food, with outdoor seating."
+   },
+   "lat": 56.13005,
+   "lon": 27.00767,
+   "near": "Aglona",
+   "www": "https://www.facebook.com/somerseeta/",
+   "tel": "+371 29119965",
+   "hours": "Mo, We-Th 11:00-19:00; Tu, Su 10:00-19:00; Fr 11:00-21:00, Sa 10:00-21:00",
+   "osm": "node/683420043"
+  },
+  {
+   "id": "preilu-pils",
+   "novads": "preili",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Preiļu pils",
+    "en": "Preiļi Palace"
+   },
+   "text": {
+    "lv": "Borhu dzimtas pils, celta 19. gadsimta sākumā un 1860.–1865. gadā pārbūvēta neogotikas stilā.",
+    "en": "The palace of the Borch family, built in the early 19th century and remodelled in Gothic Revival style in 1860–1865."
+   },
+   "lat": 56.28435,
+   "lon": 26.72705,
+   "near": "Preiļi",
+   "img": {
+    "src": "/data/img/preilu-pils.webp",
+    "w": 800,
+    "h": 450,
+    "by": "Sneader",
+    "license": "CC0",
+    "href": "https://commons.wikimedia.org/wiki/File:Prei%C4%BCi_Palace.jpg"
+   },
+   "osm": "way/349318809"
+  },
+  {
+   "id": "preilu-parks",
+   "novads": "preili",
+   "cat": "daba",
+   "name": {
+    "lv": "Preiļu parks",
+    "en": "Preiļi Park"
+   },
+   "text": {
+    "lv": "Ainavu parks ap pili, 41 hektārs ar dīķiem, kanāliem un kapelu.",
+    "en": "A landscape park around the palace: 41 hectares with ponds, canals and a chapel."
+   },
+   "lat": 56.28575,
+   "lon": 26.72513,
+   "near": "Preiļi",
+   "img": {
+    "src": "/data/img/preilu-parks.webp",
+    "w": 800,
+    "h": 530,
+    "by": "Vadik_01",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Prei%C4%BCu_pils_parka_zieme%C4%BCu_v%C4%81rti.jpg"
+   },
+   "osm": "relation/5205573"
+  },
+  {
+   "id": "plica-muzejs",
+   "novads": "preili",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Pliča senlietu un fotogrāfijas muzejs",
+    "en": "Pličs Museum of Antiques and Photography"
+   },
+   "text": {
+    "lv": "Igora Pliča senlietu kolekcija un fotogrāfijas muzejs Raiņa bulvārī, netālu no pils parka.",
+    "en": "Igors Pličs' collection of antiques and a photography museum on Raiņa bulvāris, near the palace park."
+   },
+   "lat": 56.29201,
+   "lon": 26.72667,
+   "near": "Preiļi",
+   "osm": "way/349322133"
+  },
+  {
+   "id": "cernavska-maja",
+   "novads": "preili",
+   "cat": "amatnieki",
+   "name": {
+    "lv": "Čerņavska keramikas māja",
+    "en": "Čerņavskis Ceramics House"
+   },
+   "text": {
+    "lv": "Latgales keramiķa Polikarpa Čerņavska māja. Te stāsta par podniecības vēsturi un var iegādāties māla traukus.",
+    "en": "The house of Latgalian potter Polikarps Čerņavskis: the history of local pottery, and clay ware to take home."
+   },
+   "lat": 56.2913,
+   "lon": 26.71536,
+   "near": "Preiļi",
+   "www": "http://www.preilukeramika.viss.lv/",
+   "osm": "node/12356256163"
+  },
+  {
+   "id": "lellu-galerija",
+   "novads": "preili",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Leļļu galerija un Miniatūru karaliste",
+    "en": "Doll Gallery and Miniature Kingdom"
+   },
+   "text": {
+    "lv": "Autordarba lelles un miniatūra karaliste. Apmeklētāji var pārģērbties galma tērpos.",
+    "en": "Handmade dolls and a miniature kingdom, where visitors can dress up in court costumes."
+   },
+   "lat": 56.29203,
+   "lon": 26.72482,
+   "near": "Preiļi",
+   "hours": "Mo-Su 10:00-18:00",
+   "osm": "node/11262892110"
+  },
+  {
+   "id": "nester-custom",
+   "novads": "preili",
+   "cat": "amatnieki",
+   "name": {
+    "lv": "Metāla mākslas galerija «Nester Custom»",
+    "en": "Nester Custom metal art gallery"
+   },
+   "text": {
+    "lv": "Skulptūras no auto un motociklu detaļām, turpat arī kafejnīca.",
+    "en": "Sculptures made from car and motorcycle parts, with a café."
+   },
+   "lat": 56.28035,
+   "lon": 26.71866,
+   "near": "Preiļi",
+   "www": "https://nester-custom.com",
+   "osm": "node/12356256161"
+  },
+  {
+   "id": "pampukas",
+   "novads": "preili",
+   "cat": "edinasana",
+   "name": {
+    "lv": "«Pampūkas»",
+    "en": "Pampūkas"
+   },
+   "text": {
+    "lv": "Preiļu siera «Cedar» degustācijas un siera saldējums.",
+    "en": "Tastings of Preiļi Cedar cheese, and cheese ice cream."
+   },
+   "lat": 56.28618,
+   "lon": 26.72414,
+   "near": "Preiļi",
+   "osm": "node/7796098285"
+  },
+  {
+   "id": "riebinu-muiza",
+   "novads": "preili",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Riebiņu muiža",
+    "en": "Riebiņi Manor"
+   },
+   "text": {
+    "lv": "Muižas pils Riebiņu centrā ar angļu stila ainavu parku.",
+    "en": "A manor house in the centre of Riebiņi with an English-style park."
+   },
+   "lat": 56.33652,
+   "lon": 26.80124,
+   "near": "Riebiņi",
+   "img": {
+    "src": "/data/img/riebinu-muiza.webp",
+    "w": 800,
+    "h": 600,
+    "by": "J. Sedols",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Riebi%C5%86u_mui%C5%BEas_pils_2001-04-08.jpg"
+   },
+   "osm": "way/899289699"
+  },
+  {
+   "id": "galenu-muiza",
+   "novads": "preili",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Galēnu muiža",
+    "en": "Galēni Manor"
+   },
+   "text": {
+    "lv": "Muižas ansamblis ar kungu māju, mūra klēti, parku un alejām.",
+    "en": "A manor with its main house, stone granary, park and avenues."
+   },
+   "lat": 56.47919,
+   "lon": 26.84004,
+   "near": "Galēni",
+   "img": {
+    "src": "/data/img/galenu-muiza.webp",
+    "w": 800,
+    "h": 600,
+    "by": "J. Sedols",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Gal%C4%93nu_mui%C5%BEa_(Vidsmui%C5%BEa)._2001-04-08.jpg"
+   },
+   "osm": "way/802904015"
+  },
+  {
+   "id": "salmeja-tornis",
+   "novads": "preili",
+   "cat": "daba",
+   "name": {
+    "lv": "Salmeja ezera skatu tornis",
+    "en": "Lake Salmejs viewing tower"
+   },
+   "text": {
+    "lv": "28 metrus augsts skatu tornis aizsargājamo ainavu apvidū «Kaučers».",
+    "en": "A 28-metre viewing tower in the Kaučers protected landscape area."
+   },
+   "lat": 56.29561,
+   "lon": 26.87217,
+   "near": "Rušonas pagasts",
+   "osm": "way/1180410911"
+  },
+  {
+   "id": "pelecu-taka",
+   "novads": "preili",
+   "cat": "daba",
+   "name": {
+    "lv": "Pelēču ezera purva taka",
+    "en": "Pelēči Lake bog trail"
+   },
+   "text": {
+    "lv": "Aptuveni 200 m gara koka laipa pāri purvam. Gar to aug orhidejas un purva bērzi. Pa laipu var tikt arī ar ratiņkrēslu vai bērnu ratiem.",
+    "en": "A boardwalk of about 200 m across a bog with orchids and bog birch. It suits wheelchairs and prams."
+   },
+   "lat": 56.16597,
+   "lon": 26.71878,
+   "near": "Pelēču pagasts",
+   "osm": "node/11365827278"
+  },
+  {
+   "id": "varkavas-muiza",
+   "novads": "preili",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Vārkavas muiža",
+    "en": "Vārkava Manor"
+   },
+   "text": {
+    "lv": "Muižas pils Vecvārkavā. Parks ir dabas piemineklis ar aptuveni 200 gadus veciem ozoliem.",
+    "en": "A manor house in Vecvārkava. Its park is a natural monument with oaks about 200 years old."
+   },
+   "lat": 56.19633,
+   "lon": 26.51431,
+   "near": "Vecvārkava",
+   "img": {
+    "src": "/data/img/varkavas-muiza.webp",
+    "w": 800,
+    "h": 600,
+    "by": "Līga Landsberga",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Varkavas_mui%C5%BEa_-_panoramio.jpg"
+   },
+   "osm": "way/702854264"
+  },
+  {
+   "id": "arendoles-muiza",
+   "novads": "preili",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Arendoles muiža",
+    "en": "Arendole Manor"
+   },
+   "text": {
+    "lv": "1895. gadā celta medību un atpūtas muiža Dubnas krastā.",
+    "en": "A hunting and leisure manor built in 1895 on the bank of the Dubna."
+   },
+   "lat": 56.15146,
+   "lon": 26.61123,
+   "near": "Rožkalnu pagasts",
+   "img": {
+    "src": "/data/img/arendoles-muiza.webp",
+    "w": 800,
+    "h": 600,
+    "by": "Līga Landsberga",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Arendoles_mui%C5%BEa_-_panoramio.jpg"
+   },
+   "osm": "way/794812060"
+  },
+  {
+   "id": "livanu-centrs",
+   "novads": "livani",
+   "cat": "amatnieki",
+   "name": {
+    "lv": "Līvānu stikla un amatniecības centrs",
+    "en": "Līvāni Glass and Craft Centre"
+   },
+   "text": {
+    "lv": "Līvānu stikla muzejs, stikla pūtēju un keramiķu darbnīcas un garākā josta Latvijā.",
+    "en": "The Līvāni glass museum, glass-blowing and pottery workshops, and the longest folk belt in Latvia."
+   },
+   "lat": 56.35549,
+   "lon": 26.16325,
+   "near": "Līvāni",
+   "www": "https://www.livanustikls.lv/",
+   "tel": "+371 65381855",
+   "img": {
+    "src": "/data/img/livanu-centrs.webp",
+    "w": 800,
+    "h": 510,
+    "by": "Modris Putns",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Livani_glass_factory_museum_-_panoramio.jpg"
+   },
+   "osm": "way/304067570"
+  },
+  {
+   "id": "livanu-luteranu",
+   "novads": "livani",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Līvānu luterāņu baznīca",
+    "en": "Līvāni Lutheran Church"
+   },
+   "text": {
+    "lv": "Celta 1929.–1932. gadā. No torņa logiem paveras skats uz visu pilsētu.",
+    "en": "Built in 1929–1932. The tower windows look out over the whole town."
+   },
+   "lat": 56.35067,
+   "lon": 26.17996,
+   "near": "Līvāni",
+   "img": {
+    "src": "/data/img/livanu-luteranu.webp",
+    "w": 800,
+    "h": 535,
+    "by": "Laima Gūtmane",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:L%C4%ABv%C4%81ni_church_-_panoramio.jpg"
+   },
+   "osm": "way/303901784"
+  },
+  {
+   "id": "livanu-katolu",
+   "novads": "livani",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Līvānu katoļu baznīca",
+    "en": "Līvāni Catholic Church"
+   },
+   "text": {
+    "lv": "Svētā Erceņģeļa Miķeļa baznīca, celta 1937.–1939. gadā par draudzes ziedojumiem.",
+    "en": "The Church of St Michael the Archangel, built in 1937–1939 with donations from the congregation."
+   },
+   "lat": 56.36444,
+   "lon": 26.16504,
+   "near": "Līvāni",
+   "img": {
+    "src": "/data/img/livanu-katolu.webp",
+    "w": 800,
+    "h": 533,
+    "by": "Laima Gūtmane",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:L%C4%ABv%C4%81ni_church_-_panoramio_(1).jpg"
+   },
+   "osm": "way/303864629"
+  },
+  {
+   "id": "jersikas-pilskalns",
+   "novads": "livani",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Jersikas pilskalns",
+    "en": "Jersika Hillfort"
+   },
+   "text": {
+    "lv": "Pilskalns 18 m augstā Daugavas krastā. 13. gadsimta sākumā te bija ķēniņa Visvalža valsts centrs.",
+    "en": "A hillfort on an 18 m bank of the Daugava. In the early 13th century it was the seat of King Visvaldis."
+   },
+   "lat": 56.27588,
+   "lon": 26.20193,
+   "near": "Jersikas pagasts",
+   "img": {
+    "src": "/data/img/jersikas-pilskalns.webp",
+    "w": 800,
+    "h": 450,
+    "by": "Gatis Kalniņš",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Jersikas_pilskalns_3.jpg"
+   },
+   "osm": "node/6430859993"
+  },
+  {
+   "id": "jersikas-baznica",
+   "novads": "livani",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Jersikas pareizticīgo baznīca",
+    "en": "Jersika Orthodox Church"
+   },
+   "text": {
+    "lv": "Vietējie to sauc par dzelzs baznīcu: sienas, logu rāmji, jumts un kupols ir no dzelzs un čuguna.",
+    "en": "Locals call it the iron church: its walls, window frames, roof and dome are iron and cast iron."
+   },
+   "lat": 56.25888,
+   "lon": 26.20626,
+   "near": "Jersika",
+   "img": {
+    "src": "/data/img/jersikas-baznica.webp",
+    "w": 800,
+    "h": 600,
+    "by": "Aleksandrs Timofejevs",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Jersikas_bazn%C4%ABca_-_panoramio.jpg"
+   },
+   "osm": "way/306156232"
+  },
+  {
+   "id": "dzenes-kalns",
+   "novads": "livani",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Dzenes kalns",
+    "en": "Dzenes Hillfort"
+   },
+   "text": {
+    "lv": "Pilskalns Jersikas pagastā, 11 km pa ceļu no Jersikas pilskalna.",
+    "en": "A hillfort in Jersika parish, 11 km by road from the Jersika hillfort."
+   },
+   "lat": 56.20945,
+   "lon": 26.2677,
+   "near": "Jersikas pagasts",
+   "osm": "node/6430714435"
+  },
+  {
+   "id": "rudzatu-baznica",
+   "novads": "livani",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Rudzātu katoļu baznīca",
+    "en": "Rudzāti Catholic Church"
+   },
+   "text": {
+    "lv": "Pabeigta 1913. gadā. Altārgleznā Dievmāte pasniedz rožukroni svētajam Dominikam.",
+    "en": "Completed in 1913. The altarpiece shows the Virgin Mary giving the rosary to St Dominic."
+   },
+   "lat": 56.41846,
+   "lon": 26.44847,
+   "near": "Rudzāti",
+   "img": {
+    "src": "/data/img/rudzatu-baznica.webp",
+    "w": 800,
+    "h": 600,
+    "by": "J. Sedols",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Rudz%C4%81tu_bazn%C4%ABca_2001-08-11.jpg"
+   },
+   "osm": "way/867729059"
+  },
+  {
+   "id": "steku-sils",
+   "novads": "livani",
+   "cat": "daba",
+   "name": {
+    "lv": "Atpūtas vieta Steķu silā",
+    "en": "Steķu sils picnic site"
+   },
+   "text": {
+    "lv": "«Latvijas valsts mežu» iekārtota atpūtas vieta mežā, Turku pagastā.",
+    "en": "A forest picnic site kept by Latvia's State Forests in Turki parish."
+   },
+   "lat": 56.40178,
+   "lon": 26.22162,
+   "near": "Turku pagasts",
+   "osm": "node/4187245830"
+  },
+  {
+   "id": "burger-house",
+   "novads": "livani",
+   "cat": "edinasana",
+   "name": {
+    "lv": "«Burger House»",
+    "en": "Burger House"
+   },
+   "text": {
+    "lv": "Burgeri, kafija un saldējums Līvānu centrā, Dzelzceļa ielā 1.",
+    "en": "Burgers, coffee and ice cream in the centre of Līvāni, at Dzelzceļa iela 1."
+   },
+   "lat": 56.35318,
+   "lon": 26.17876,
+   "near": "Līvāni",
+   "www": "https://m.facebook.com/Burger-HOUSE-1963660447297420/",
+   "tel": "+371 25961633",
+   "hours": "Tu-Sa 11:00-22:00, Su 12:00-20:00",
+   "osm": "node/5778929254"
+  },
+  {
+   "id": "pizza-express",
+   "novads": "livani",
+   "cat": "edinasana",
+   "name": {
+    "lv": "«Pizza Express»",
+    "en": "Pizza Express"
+   },
+   "text": {
+    "lv": "Picērija Līvānos, Rīgas ielā.",
+    "en": "A pizzeria on Rīgas iela in Līvāni."
+   },
+   "lat": 56.36136,
+   "lon": 26.17223,
+   "near": "Līvāni",
+   "www": "https://www.facebook.com/PizzaexpressLivani-259417320873972/",
+   "tel": "+371 29742634",
+   "hours": "Th-Su 10:00-22:00",
+   "osm": "node/4741312427"
+  },
+  {
+   "id": "slutiski",
+   "novads": "augsdaugava",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Slutišķu vecticībnieku sēta",
+    "en": "Slutišķi Old Believers' farmstead"
+   },
+   "text": {
+    "lv": "Apdzīvots ciems Daugavas lokos. Muzeja sētā redzama Latgales vecticībnieku sadzīve.",
+    "en": "A lived-in village in the bends of the Daugava. The museum farmstead shows how Latgale's Old Believers lived."
+   },
+   "lat": 55.91376,
+   "lon": 26.88559,
+   "near": "Slutiški",
+   "tel": "+371 65471321",
+   "img": {
+    "src": "/data/img/slutiski.webp",
+    "w": 800,
+    "h": 530,
+    "by": "BirdsEyeLV",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Vesticibnieku_s%C4%93ta_-_panoramio.jpg"
+   },
+   "osm": "node/460022660"
+  },
+  {
+   "id": "slutisku-krauja",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Slutišķu krauja",
+    "en": "Slutišķi Cliff"
+   },
+   "text": {
+    "lv": "Skatu vieta Daugavas stāvkrastā pie Slutišķu ciema.",
+    "en": "A viewpoint on the steep bank of the Daugava by Slutišķi village."
+   },
+   "lat": 55.90246,
+   "lon": 26.8731,
+   "near": "Rudāni",
+   "img": {
+    "src": "/data/img/slutisku-krauja.webp",
+    "w": 800,
+    "h": 530,
+    "by": "BirdsEyeLV",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Naujene_Parish,_Latvia_-_panoramio_(44).jpg"
+   },
+   "osm": "node/2503147626"
+  },
+  {
+   "id": "vasargeliski",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Vasarģelišķu skatu tornis",
+    "en": "Vasarģelišķi viewing tower"
+   },
+   "text": {
+    "lv": "21 metru augsts tornis ar skatu uz Daugavas lokiem.",
+    "en": "A 21-metre tower overlooking the bends of the Daugava."
+   },
+   "lat": 55.91488,
+   "lon": 26.81526,
+   "near": "Vasargeliški",
+   "img": {
+    "src": "/data/img/vasargeliski.webp",
+    "w": 800,
+    "h": 533,
+    "by": "Sirujs Enobs",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Vasargeli%C5%A1%C4%B7i_-_panoramio.jpg"
+   },
+   "osm": "node/1846075981"
+  },
+  {
+   "id": "dinaburga",
+   "novads": "augsdaugava",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Dinaburgas pilsdrupas",
+    "en": "Dinaburg Castle ruins"
+   },
+   "text": {
+    "lv": "Aptuveni kilometru gara taka ved uz ordeņa pils drupām un pils maketu.",
+    "en": "A trail of about a kilometre leads to the ruins of the Order's castle and a model of it."
+   },
+   "lat": 55.91238,
+   "lon": 26.72489,
+   "near": "Vecpils",
+   "img": {
+    "src": "/data/img/dinaburga.webp",
+    "w": 800,
+    "h": 530,
+    "by": "Vadik_01",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D0%B5%D1%82_%D0%94%D0%B8%D0%BD%D0%B0%D0%B1%D1%83%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BC%D0%BA%D0%B0_-_panoramio.jpg"
+   },
+   "osm": "node/460022646"
+  },
+  {
+   "id": "naujenes-muzejs",
+   "novads": "augsdaugava",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Naujenes novadpētniecības muzejs",
+    "en": "Naujene Local History Museum"
+   },
+   "text": {
+    "lv": "Daugavas loku daba, vēsture un etnogrāfija, arī tēlnieces Valentīnas Zeiles darbi.",
+    "en": "Nature, history and folk life of the Daugava bends, and works by sculptor Valentīna Zeile."
+   },
+   "lat": 55.93141,
+   "lon": 26.71614,
+   "near": "Naujene",
+   "www": "https://www.naujenesmuzejs.lv/",
+   "tel": "+371 65471321",
+   "hours": "Mo-Fr 08:00-17:00",
+   "osm": "node/883956994"
+  },
+  {
+   "id": "juzefovas-parks",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Juzefovas parks",
+    "en": "Juzefova Park"
+   },
+   "text": {
+    "lv": "19. gadsimta muižas parks. Saglabājusies neliela daļa, bet tajā aug vairāk nekā 100 augu sugu.",
+    "en": "A 19th-century manor park. Only a small part survives, with more than 100 plant species."
+   },
+   "lat": 55.92955,
+   "lon": 26.71388,
+   "near": "Juzefova",
+   "img": {
+    "src": "/data/img/juzefovas-parks.webp",
+    "w": 800,
+    "h": 600,
+    "by": "alinco_fan",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D1%83%D0%B4%D0%B8%D0%BA_%D0%B2_%D0%9D%D0%B0%D1%83%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5_-_panoramio.jpg"
+   },
+   "osm": "way/74848223"
+  },
+  {
+   "id": "jurita-zoo",
+   "novads": "augsdaugava",
+   "cat": "amatnieki",
+   "name": {
+    "lv": "«JuRita mini Zoo»",
+    "en": "JuRita mini Zoo"
+   },
+   "text": {
+    "lv": "Alpakas, lamas, ķenguri, kamielis, poniji un citi dzīvnieki, kurus drīkst barot ar turpat nopērkamu barību.",
+    "en": "Alpacas, llamas, kangaroos, a camel, ponies and more. You can feed them with feed sold on site."
+   },
+   "lat": 55.95375,
+   "lon": 26.61963,
+   "near": "Kašatniki",
+   "tel": "+371 20269999",
+   "hours": "Tu-Su 11:00-18:00",
+   "osm": "way/1303781927"
+  },
+  {
+   "id": "daugavas-lokos",
+   "novads": "augsdaugava",
+   "cat": "naktsmitnes",
+   "name": {
+    "lv": "Kempings «Daugavas lokos»",
+    "en": "Daugavas lokos campsite"
+   },
+   "text": {
+    "lv": "Kempings pie Slutišķiem ar virtuvi, dušām un vietu grilam. Blakus ir arī glempings.",
+    "en": "A campsite near Slutišķi with a kitchen, showers and barbecue, plus glamping next door."
+   },
+   "lat": 55.91044,
+   "lon": 26.88,
+   "near": "Slutiški",
+   "www": "https://daugavaslokos.lv/",
+   "tel": "+371 24662655",
+   "osm": "node/8960185761"
+  },
+  {
+   "id": "oi-gords",
+   "novads": "augsdaugava",
+   "cat": "edinasana",
+   "name": {
+    "lv": "«Oi Gords»",
+    "en": "Oi Gords"
+   },
+   "text": {
+    "lv": "Burgeri, uzkodas un saldējums Daugavas krastā pie Slutišķiem.",
+    "en": "Burgers, snacks and ice cream on the bank of the Daugava by Slutišķi."
+   },
+   "lat": 55.91016,
+   "lon": 26.88036,
+   "near": "Slutiški",
+   "www": "https://www.facebook.com/Oigords/",
+   "tel": "+371 24662655",
+   "hours": "Mo-Su 09:00-22:00",
+   "osm": "node/9939519357"
+  },
+  {
+   "id": "berkenele",
+   "novads": "augsdaugava",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Raiņa māja Berķenelē",
+    "en": "Rainis' House in Berķenele"
+   },
+   "text": {
+    "lv": "Dzejnieka Raiņa bērnības mājas ar izstādēm un amatu darbnīcu klētī.",
+    "en": "The childhood home of the poet Rainis, with exhibitions and a craft workshop in the granary."
+   },
+   "lat": 55.81591,
+   "lon": 26.45697,
+   "near": "Kalkūnes pagasts",
+   "www": "https://www.rainamaja.lv/",
+   "tel": "+371 65474368",
+   "img": {
+    "src": "/data/img/berkenele.webp",
+    "w": 800,
+    "h": 503,
+    "by": "Dāvis Kļaviņš",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Birkine%C4%BCu_mui%C5%BEa,_06.09.2014.jpg"
+   },
+   "osm": "node/5829485395"
+  },
+  {
+   "id": "liksnas-baznica",
+   "novads": "augsdaugava",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Līksnas baznīca",
+    "en": "Līksna Church"
+   },
+   "text": {
+    "lv": "Vissvētās Jēzus Sirds Romas katoļu baznīca Līksnas ciemā Daugavas krastā.",
+    "en": "The Catholic Church of the Sacred Heart of Jesus in Līksna, by the Daugava."
+   },
+   "lat": 55.99865,
+   "lon": 26.39649,
+   "near": "Līksna",
+   "www": "http://paxvobis.lv/liksna/",
+   "img": {
+    "src": "/data/img/liksnas-baznica.webp",
+    "w": 800,
+    "h": 530,
+    "by": "Dāvis Kļaviņš",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:L%C4%ABksnas_Sv%C4%93t%C4%81s_sirds_Romas_kato%C4%BCu_bazn%C4%ABca,_04.08.2018.jpg"
+   },
+   "osm": "way/168052190"
+  },
+  {
+   "id": "nicgales-akmens",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Nīcgales lielais akmens",
+    "en": "Great Stone of Nīcgale"
+   },
+   "text": {
+    "lv": "Lielākais zināmais laukakmens Latvijā: 10,5 m garš, 10,4 m plats un 3,5 m augsts.",
+    "en": "The largest known boulder in Latvia: 10.5 m long, 10.4 m wide and 3.5 m high."
+   },
+   "lat": 56.15223,
+   "lon": 26.46181,
+   "near": "Nīcgales pagasts",
+   "img": {
+    "src": "/data/img/nicgales-akmens.webp",
+    "w": 800,
+    "h": 561,
+    "by": "Sirujs Enobs",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:N%C4%ABcgales_akmens_-_panoramio.jpg"
+   },
+   "osm": "node/1410564236"
+  },
+  {
+   "id": "visku-tornis",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Putnu vērošanas tornis Ostrovā",
+    "en": "Ostrova birdwatching tower"
+   },
+   "text": {
+    "lv": "15 metru augsts koka tornis Višķu ezera krastā, līdz augšai ir 82 pakāpieni.",
+    "en": "A 15-metre wooden tower by Lake Višķi, with 82 steps to the top."
+   },
+   "lat": 56.05956,
+   "lon": 26.81201,
+   "near": "Višķu pagasts",
+   "img": {
+    "src": "/data/img/visku-tornis.webp",
+    "w": 800,
+    "h": 530,
+    "by": "BirdsEyeLV",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%92%D0%B8%D1%88%D0%BA%D0%B8_%D1%81_%D0%B2%D1%8B%D1%88%D0%BA%D0%B8_-_panoramio.jpg"
+   },
+   "osm": "node/835749052"
+  },
+  {
+   "id": "sventes-muiza",
+   "novads": "augsdaugava",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Sventes muiža",
+    "en": "Svente Manor"
+   },
+   "text": {
+    "lv": "Plāteru-Zībergu muiža, kurā tagad ir viesnīca un restorāns. Parkā aug 27 koku sugas.",
+    "en": "A manor of the Plater-Zyberg family, now a hotel and restaurant. Its park has 27 species of trees."
+   },
+   "lat": 55.90334,
+   "lon": 26.37624,
+   "near": "Svente",
+   "www": "http://www.sventehotel.lv/",
+   "tel": "+371 65427822",
+   "img": {
+    "src": "/data/img/sventes-muiza.webp",
+    "w": 800,
+    "h": 533,
+    "by": "Sirujs Enobs",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Jaunsvente_manor_2011.jpg"
+   },
+   "osm": "way/127755683"
+  },
+  {
+   "id": "tanku-muzejs",
+   "novads": "augsdaugava",
+   "cat": "muzeji",
+   "name": {
+    "lv": "Sventes tanku muzejs",
+    "en": "Svente Tank Museum"
+   },
+   "text": {
+    "lv": "Padomju armijas tanki, izlūkmašīnas un lielgabali. Tehnika ir atjaunota un darbojas.",
+    "en": "Soviet Army tanks, scout cars and guns, restored to working order."
+   },
+   "lat": 55.90357,
+   "lon": 26.37534,
+   "near": "Svente",
+   "www": "http://www.sventehotel.lv/lat/museum/",
+   "img": {
+    "src": "/data/img/tanku-muzejs.webp",
+    "w": 800,
+    "h": 600,
+    "by": "Aleksandrs Timofejevs",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B8_(2)_-_panoramio.jpg"
+   },
+   "osm": "way/127755684"
+  },
+  {
+   "id": "eglukalns",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Egļukalns",
+    "en": "Egļukalns"
+   },
+   "text": {
+    "lv": "Augšzemes augstienes augstākā vieta, 220 m virs jūras. Vasarā te ir 4 km meža taka, ziemā slēpošanas trases.",
+    "en": "The highest point of the Augšzeme Upland, 220 m above sea level: a 4 km forest trail in summer, ski runs in winter."
+   },
+   "lat": 55.87328,
+   "lon": 26.33028,
+   "near": "Sventes pagasts",
+   "www": "http://eglukalns.lv/",
+   "tel": "+371 22034430",
+   "img": {
+    "src": "/data/img/eglukalns.webp",
+    "w": 800,
+    "h": 600,
+    "by": "mikroskops",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Sventes_ezers_no_Eglu_kalna_-_mikroskops_-_Panoramio.jpg"
+   },
+   "osm": "relation/13823957"
+  },
+  {
+   "id": "rudzupukes",
+   "novads": "augsdaugava",
+   "cat": "edinasana",
+   "name": {
+    "lv": "«Rudzupuķes»",
+    "en": "Rudzupuķes"
+   },
+   "text": {
+    "lv": "Kafejnīca Sventē ar kūkām un tējām, turpat ir arī viesu nams.",
+    "en": "A café in Svente with cakes and teas, and a guest house on site."
+   },
+   "lat": 55.90252,
+   "lon": 26.38495,
+   "near": "Svente",
+   "www": "http://www.rudzupukes.lv",
+   "tel": "+371 20003188",
+   "osm": "node/4352194992"
+  },
+  {
+   "id": "ilukstes-baznica",
+   "novads": "augsdaugava",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Ilūkstes luterāņu baznīca",
+    "en": "Ilūkste Lutheran Church"
+   },
+   "text": {
+    "lv": "Luterāņu baznīca Ilūkstes centrā, Vienības laukumā.",
+    "en": "A Lutheran church on Vienības laukums in the centre of Ilūkste."
+   },
+   "lat": 55.97795,
+   "lon": 26.29599,
+   "near": "Ilūkste",
+   "hours": "Su 08:00-10:00",
+   "osm": "way/878853624"
+  },
+  {
+   "id": "pilskalnes-siguldina",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Pilskalnes Siguldiņa",
+    "en": "Pilskalnes Siguldiņa"
+   },
+   "text": {
+    "lv": "Ledāja ūdeņu izgrauzta gravu ieleja ar lapu koku mežu un vairākām izziņas takām.",
+    "en": "A valley carved by glacial meltwater, with broad-leaved forest and several nature trails."
+   },
+   "lat": 55.97728,
+   "lon": 26.26618,
+   "near": "Pilskalnes pagasts",
+   "img": {
+    "src": "/data/img/pilskalnes-siguldina.webp",
+    "w": 800,
+    "h": 600,
+    "by": "alinco_fan",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Tartaka_ezers,_Pilskalne.jpg"
+   },
+   "osm": "node/459215190"
+  },
+  {
+   "id": "bebrenes-parks",
+   "novads": "augsdaugava",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Bebrenes muiža un parks",
+    "en": "Bebrene Manor and Park"
+   },
+   "text": {
+    "lv": "19. gadsimta muiža, kurā saglabājusies pils, saimniecības ēkas, parka vārti un žogs. Parks ir 7,9 ha liels.",
+    "en": "A 19th-century manor with its palace, outbuildings, park gates and fence intact. The park covers 7.9 ha."
+   },
+   "lat": 56.06917,
+   "lon": 26.13204,
+   "near": "Bebrene",
+   "img": {
+    "src": "/data/img/bebrenes-parks.webp",
+    "w": 800,
+    "h": 443,
+    "by": "Bontrager",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0_le_manoir_de_Bebrene_Bebrenes_mui%C5%BEa_(4)_-_Bontrager_-_Panoramio.jpg"
+   },
+   "osm": "way/223901879"
+  },
+  {
+   "id": "alpaku-sala",
+   "novads": "augsdaugava",
+   "cat": "amatnieki",
+   "name": {
+    "lv": "«Alpaku sala»",
+    "en": "Alpaku sala"
+   },
+   "text": {
+    "lv": "Alpaku saimniecība, kurā var iepazīt dzīvniekus un nopirkt alpaku vilnas dziju un adījumus.",
+    "en": "An alpaca farm where you can meet the animals and buy alpaca yarn and knitwear."
+   },
+   "lat": 56.09512,
+   "lon": 26.16064,
+   "near": "Bebrenes pagasts",
+   "www": "https://www.alpakusala.com",
+   "tel": "+371 29555547",
+   "osm": "node/7903096564"
+  },
+  {
+   "id": "dvietes-paliene",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Dvietes paliene",
+    "en": "Dviete Floodplain"
+   },
+   "text": {
+    "lv": "Viena no lielākajām dabiskajām upju palienēm Latvijā. Pavasara palus vietējie sauc par piekto gadalaiku. Kartē atzīmēts Dvietes tilts.",
+    "en": "One of Latvia's largest natural river floodplains. Locals call the spring flood the fifth season. The pin marks the Dviete bridge."
+   },
+   "lat": 56.05298,
+   "lon": 26.28303,
+   "near": "Dvietes pagasts",
+   "img": {
+    "src": "/data/img/dvietes-paliene.webp",
+    "w": 800,
+    "h": 533,
+    "by": "alinco_fan",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Dvietes_upe_pie_Dvietes_ciema.jpg"
+   },
+   "osm": "way/1274256761"
+  },
+  {
+   "id": "apsites",
+   "novads": "augsdaugava",
+   "cat": "amatnieki",
+   "name": {
+    "lv": "Paula Sukatnieka «Apsītes»",
+    "en": "Apsītes, home of Pauls Sukatnieks"
+   },
+   "text": {
+    "lv": "Vīnogu selekcionāra Paula Sukatnieka māja un dārzs ar viņa izveidotajām vīnogu šķirnēm.",
+    "en": "The house and garden of grape breeder Pauls Sukatnieks, with the varieties he created."
+   },
+   "lat": 56.06607,
+   "lon": 26.27757,
+   "near": "Dvietes pagasts",
+   "tel": "+371 26369215",
+   "img": {
+    "src": "/data/img/apsites.webp",
+    "w": 800,
+    "h": 600,
+    "by": "GuntaDo",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Paula_Sukatnieka_piemi%C5%86as_piemineklis.jpg"
+   },
+   "osm": "node/8592972795"
+  },
+  {
+   "id": "subates-baznica",
+   "novads": "augsdaugava",
+   "cat": "baznicas",
+   "name": {
+    "lv": "Subates luterāņu baznīca",
+    "en": "Subate Lutheran Church"
+   },
+   "text": {
+    "lv": "Luterāņu baznīca Subates centrā, celta 1686. gadā.",
+    "en": "A Lutheran church in Subate, dating from 1686."
+   },
+   "lat": 56.00107,
+   "lon": 25.91394,
+   "near": "Subate",
+   "img": {
+    "src": "/data/img/subates-baznica.webp",
+    "w": 800,
+    "h": 536,
+    "by": "Modris Putns",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Subates_luter%C4%81%C5%86u_bazn%C4%ABca_-Church_-_panoramio.jpg"
+   },
+   "osm": "way/502304408"
+  },
+  {
+   "id": "vecsalienas-muiza",
+   "novads": "augsdaugava",
+   "cat": "mantojums",
+   "name": {
+    "lv": "Vecsalienas muiža",
+    "en": "Vecsaliena Manor"
+   },
+   "text": {
+    "lv": "Sarkano ķieģeļu neogotikas pils, celta 1870. gadā, ar 3 ha parku. Saukta arī par Červonkas pili.",
+    "en": "A red-brick Gothic Revival palace from 1870 with a 3 ha park, also known as Červonka Palace."
+   },
+   "lat": 55.8261,
+   "lon": 26.77161,
+   "near": "Červonka",
+   "www": "http://vecsaliena.lv/",
+   "tel": "+371 65475870",
+   "img": {
+    "src": "/data/img/vecsalienas-muiza.webp",
+    "w": 800,
+    "h": 600,
+    "by": "balticestate",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Latvia,_%C4%8Cervonka_manor_house_WMID3111581.jpg"
+   },
+   "osm": "way/617901109"
+  },
+  {
+   "id": "lazdukalna-tornis",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Lazdukalna skatu tornis",
+    "en": "Lazdukalns viewing tower"
+   },
+   "text": {
+    "lv": "20 metrus augsts skatu tornis Vecsalienas pagastā.",
+    "en": "A 20-metre viewing tower in Vecsaliena parish."
+   },
+   "lat": 55.87164,
+   "lon": 26.86298,
+   "near": "Vecsalienas pagasts",
+   "osm": "node/3914655383"
+  },
+  {
+   "id": "ricu-ezers",
+   "novads": "augsdaugava",
+   "cat": "daba",
+   "name": {
+    "lv": "Atpūtas vieta pie Riču ezera",
+    "en": "Lake Riču picnic site"
+   },
+   "text": {
+    "lv": "Atpūtas vietas ezera krastā dabas parkā «Silene».",
+    "en": "Picnic spots by the lake in Silene Nature Park."
+   },
+   "lat": 55.69231,
+   "lon": 26.74388,
+   "near": "Demenes pagasts",
+   "osm": "node/10243990445"
+  },
+  {
+   "id": "silene-resort",
+   "novads": "augsdaugava",
+   "cat": "naktsmitnes",
+   "name": {
+    "lv": "«Silene Resort & SPA»",
+    "en": "Silene Resort & SPA"
+   },
+   "text": {
+    "lv": "Viesnīca pie ezera ar SPA, velosipēdu nomu un šķēršļu trasi kokos.",
+    "en": "A lakeside hotel with a spa, bike hire and a treetop rope course."
+   },
+   "lat": 55.72139,
+   "lon": 26.78668,
+   "near": "Skrudalienas pagasts",
+   "www": "https://www.silene.lv/",
+   "tel": "+371 28692048",
+   "osm": "way/1481336414"
+  }
+ ],
+ "ready": [
+  {
+   "id": "daugavas-loki",
+   "mode": "car",
+   "loop": false,
+   "name": {
+    "lv": "Daugavas loki vienā dienā",
+    "en": "The Daugava bends in a day"
+   },
+   "text": {
+    "lv": "Skatu tornis, pilsdrupas un vecticībnieku ciems.",
+    "en": "A viewing tower, castle ruins and an Old Believers' village."
+   },
+   "stops": [
+    "naujenes-muzejs",
+    "dinaburga",
+    "vasargeliski",
+    "oi-gords",
+    "slutiski",
+    "slutisku-krauja"
+   ]
+  },
+  {
+   "id": "aglona-preili",
+   "mode": "car",
+   "loop": false,
+   "name": {
+    "lv": "No Preiļiem uz Aglonu",
+    "en": "From Preiļi to Aglona"
+   },
+   "text": {
+    "lv": "Pils, māla trauki, maize un bazilika.",
+    "en": "A palace, pottery, bread and the basilica."
+   },
+   "stops": [
+    "preilu-pils",
+    "lellu-galerija",
+    "cernavska-maja",
+    "kamenecas-muiza",
+    "maizes-muzejs",
+    "aglonas-bazilika",
+    "kristus-karala-kalns"
+   ]
+  },
+  {
+   "id": "livani-jersika",
+   "mode": "bike",
+   "loop": true,
+   "name": {
+    "lv": "Līvāni un Jersika ar velosipēdu",
+    "en": "Līvāni and Jersika by bike"
+   },
+   "text": {
+    "lv": "Stikls, dzelzs baznīca un ķēniņa Visvalža pilskalns.",
+    "en": "Glass, an iron church and King Visvaldis' hillfort."
+   },
+   "stops": [
+    "livanu-centrs",
+    "jersikas-baznica",
+    "jersikas-pilskalns",
+    "livanu-luteranu"
+   ]
+  }
+ ]
+}

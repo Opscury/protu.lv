@@ -14,6 +14,7 @@ import { landingHref, landingRoute, landings, type Landing } from './data/landin
 import { isVisibilityPath, page as visibilityPage, prices as visibilityPrices, VISIBILITY_PATH } from './data/visibility'
 import { GUESTHOUSE_PATH, isGuesthousePath, page as guesthousePage, prices as guesthousePrices } from './data/guesthouse'
 import { isMuseumPath, MUSEUM_PATH, page as museumPage, prices as museumPrices } from './data/museumGame'
+import { isMapsPath, MAPS_PATH, page as mapsPage, prices as mapsPrices } from './data/maps'
 import type { Lang } from './types'
 
 /** Virsraksts, apraksts, kanoniskā adrese un JSON-LD katrai lapai.
@@ -340,7 +341,41 @@ function museumJsonLd() {
   ]
 }
 
+function mapsJsonLd() {
+  const url = pageUrl(MAPS_PATH, 'lv')
+  const from = (name: string, minPrice: number) => ({
+    '@type': 'Offer',
+    name,
+    priceCurrency: 'EUR',
+    priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice },
+  })
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: mapsPage.title,
+      description: mapsPage.description,
+      serviceType: 'Interactive tourist map and route planner',
+      url,
+      provider,
+      areaServed,
+      offers: [from('Interaktīva karte', mapsPrices.map), from('Karte ar maršrutu plānotāju', mapsPrices.planner)],
+    },
+  ]
+}
+
 export function pageMeta(path: string, lang: Lang): PageMeta {
+  if (!isPersonal && isMapsPath(path)) {
+    return {
+      title: `${mapsPage.title} · protu.lv`,
+      description: mapsPage.description,
+      path: MAPS_PATH,
+      jsonLd: mapsJsonLd(),
+      lvOnly: true,
+      image: mapsPage.image,
+    }
+  }
   if (!isPersonal && isGuesthousePath(path)) {
     return {
       title: `${guesthousePage.title} · protu.lv`,
@@ -572,6 +607,7 @@ export const prerenderPaths = isPersonal
       VISIBILITY_PATH,
       GUESTHOUSE_PATH,
       MUSEUM_PATH,
+      MAPS_PATH,
     ]
 
 /** Gadījuma izpētes nav iepriekšrenderētas (tās lasa ekrāna platumu jau pirmajā renderī), bet tām ir
@@ -615,6 +651,7 @@ export function sitemapXml() {
         { path: VISIBILITY_PATH, lastmod: undefined },
         { path: GUESTHOUSE_PATH, lastmod: undefined },
         { path: MUSEUM_PATH, lastmod: undefined },
+        { path: MAPS_PATH, lastmod: undefined },
       ]
   const blogEntries = blogPaths.map(
     ({ path, lastmod }) => `  <url>

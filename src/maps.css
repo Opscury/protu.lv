@@ -1,0 +1,38 @@
+/* ── /interaktivas-kartes/: karte ir vienīgā gaišā lieta tumšajā telpā ── */
+
+.map-head { padding: clamp(1rem, 3vw, 2rem) 0 clamp(1.5rem, 3vw, 2.25rem); }
+.map-head h1 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.map-head p { max-width: 56ch; margin: 1.25rem 0 0; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+
+.map-frame { padding: 0.4rem; border: 1px solid var(--glass); border-radius: 0.9rem; background: rgb(255 255 255 / 0.04); }
+.map-frame :is(iframe, img) { display: block; width: 100%; border: 0; border-radius: 0.55rem; background: #eff3ec; }
+.map-frame img { height: auto; }
+.map-under { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.25rem 0 clamp(1.5rem, 3vw, 2.5rem); }
+.map-under span { font-size: 0.9375rem; color: var(--muted); }
+
+.map-embed { min-width: 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.55; }
+.map-embed p { margin: 0; }
+.map-embed pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--glass);
+  border-radius: 0.9rem;
+  background: var(--frame);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.map-embed a { text-underline-offset: 0.2em; }
+
+@media (min-width: 60rem) {
+  .map-frame iframe, .map-frame img { height: min(46rem, 82svh); object-fit: cover; object-position: left top; }
+}

@@ -1,0 +1,4 @@
+node_modules
+dist
+# 62 MB, tikai serverī un lokāli; kā iegūt: README.md
+public/map/latgale.pmtiles

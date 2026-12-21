@@ -26,6 +26,8 @@ import GuesthousePage from './components/GuesthousePage'
 import { isGuesthousePath } from './data/guesthouse'
 import MuseumGamePage from './components/MuseumGamePage'
 import { isMuseumPath } from './data/museumGame'
+import MapsPage from './components/MapsPage'
+import { isMapsPath } from './data/maps'
 import { landingHref, landingHub, landingRoute } from './data/landing'
 import WorkRow from './components/WorkRow'
 import { BLOG_PATH, blogRoute } from './data/blog'
@@ -94,15 +96,17 @@ function App() {
   const guesthouse = !isPersonal && isGuesthousePath(path)
   // Spēles muzejiem (/speles-muzejiem/): tikai protu.lv, tikai latviski.
   const museum = !isPersonal && isMuseumPath(path)
+  // Interaktīva karte (/interaktivas-kartes/): tikai protu.lv, tikai latviski.
+  const maps = !isPersonal && isMapsPath(path)
   // Nezināma adrese: sava lapa ar noindex, nevis sākumlapa ar 200 (meklētājiem tas ir "soft 404").
-  const notFound = path !== '/' && !caseId && !route && !blog && !landing && !visibility && !guesthouse && !museum
+  const notFound = path !== '/' && !caseId && !route && !blog && !landing && !visibility && !guesthouse && !museum && !maps
   // Kuru plānu lasītājs piesaka; der tikai tajā lapā, kur to izvēlējās.
   const [picked, setPicked] = useState<{ path: string; plan: string } | null>(null)
   const plan = picked?.path === path ? service?.plans.find((p) => p.id === picked.plan) : undefined
-  const request = service ? (plan ? (plan.requestName ?? plan.name) : service.name) : visibility ? { lv: 'MI redzamības pārbaude', en: 'AI visibility check' } : guesthouse ? { lv: 'Mājaslapa viesu namam', en: 'Guest house website' } : museum ? { lv: 'Spēle muzejam', en: 'Museum game' } : undefined
-  const subPage = Boolean(caseId || route || blog || landing || visibility || guesthouse || museum || notFound)
+  const request = service ? (plan ? (plan.requestName ?? plan.name) : service.name) : visibility ? { lv: 'MI redzamības pārbaude', en: 'AI visibility check' } : guesthouse ? { lv: 'Mājaslapa viesu namam', en: 'Guest house website' } : maps ? { lv: 'Interaktīva karte', en: 'Interactive map' } : museum ? { lv: 'Spēle muzejam', en: 'Museum game' } : undefined
+  const subPage = Boolean(caseId || route || blog || landing || visibility || guesthouse || museum || maps || notFound)
   // Blogs ir tikai latviski: tur lapa vienmēr ir LV, bet izvēlētā valoda paliek atmiņā.
-  const pageLang: Lang = blog || landing || visibility || guesthouse || museum ? 'lv' : lang
+  const pageLang: Lang = blog || landing || visibility || guesthouse || museum || maps ? 'lv' : lang
 
   const t = ui[pageLang]
 
@@ -128,7 +132,7 @@ function App() {
   // Blogā angļu versijas nav: EN ved uz angļu sākumlapu, nevis uz tukšu lapu.
   const changeLang = (next: Lang) => {
     setLang(next)
-    if ((blog || landing || visibility || guesthouse || museum) && next === 'en') navigate('/')
+    if ((blog || landing || visibility || guesthouse || museum || maps) && next === 'en') navigate('/')
   }
 
   // Lapas maiņa: atpakaļ uz to pašu vietu, uz #enkuru vai uz augšu.
@@ -188,7 +192,7 @@ function App() {
   )
   // protu.lv sākumlapa ir veidotāja vitrīna: kontaktforma tur, kur kāds nolīgst Valdi.
   // Pakalpojumu pārskatam ir sava skices forma (SketchForm); šī ir pakalpojumu un darbu lapās.
-  const showContact = isPersonal || Boolean(service || caseId || visibility || guesthouse || museum)
+  const showContact = isPersonal || Boolean(service || caseId || visibility || guesthouse || museum || maps)
 
   return (
     <>
@@ -283,6 +287,10 @@ function App() {
         ) : museum ? (
           <main className="case-page" id="main">
             <MuseumGamePage />
+          </main>
+        ) : maps ? (
+          <main className="case-page" id="main">
+            <MapsPage />
           </main>
         ) : guesthouse ? (
           <main className="case-page" id="main">
