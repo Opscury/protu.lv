@@ -1,0 +1,74 @@
+/* ── /mi-redzamiba/: virsraksts ir pats jautājums, un gaisma ir uz tā ── */
+
+.vis-head { padding: clamp(1rem, 3vw, 2rem) 0 clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--rule); }
+
+.vis-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.vis-lead,
+.vis-text,
+.vis-result { max-width: 58ch; margin: 0.9rem 0 0; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
+.vis-text { margin: 0 0 1.25rem; }
+.vis-text p { margin: 0 0 1rem; }
+.vis-lead { color: var(--muted); }
+
+.vis-ask {
+  margin: clamp(2rem, 5vw, 3.75rem) 0 0;
+  font-size: clamp(2.25rem, 6.4vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.vis-ask select {
+  appearance: none;
+  max-width: 100%;
+  field-sizing: content;
+  padding: 0 0.62em 0 0;
+  border: 0;
+  border-bottom: 0.045em solid var(--accent);
+  border-radius: 0;
+  background: linear-gradient(45deg, transparent 50%, var(--accent) 50%) right 0.2em top 56% / 0.16em 0.16em no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--accent) 50%) right 0.04em top 56% / 0.16em 0.16em no-repeat;
+  color: var(--accent);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.vis-ask select:focus-visible { outline: 2px solid var(--accent); outline-offset: 0.12em; }
+.vis-ask option { background: var(--frame); color: var(--ink); font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; }
+
+.vis-result { margin-top: clamp(1.5rem, 3vw, 2.25rem); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+.vis-result strong { font-weight: 650; color: #fff; }
+
+.vis-open { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
+.vis-cta { margin: 1.75rem 0 0; }
+
+.vis-prices { display: grid; margin: 0; }
+.vis-prices > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(6.5rem, 2fr) minmax(0, 6fr);
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+.vis-prices > div:first-child { padding-top: 0; border-top: 0; }
+.vis-prices dt { font-size: 1.125rem; font-weight: 650; letter-spacing: -0.02em; }
+.vis-prices dd { margin: 0; line-height: 1.5; color: var(--muted); }
+.vis-prices .vis-amount { font-family: var(--mono); font-size: 1.25rem; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+.vis-prices small { font-size: 0.75em; }
+
+@media (max-width: 40rem) {
+  .vis-prices > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .vis-prices dd:last-child { grid-column: 1 / -1; }
+}
+
+/* Divas saites uz pašu jautājumu: klusākas par galveno pogu, bet redzamas kā pogas. */
+.site-protu .vis-open .action { border: 1.5px solid rgb(255 255 255 / 0.22); }
+.site-protu .vis-open .action:hover { border-color: rgb(var(--light) / 0.9); color: var(--accent-ink); }

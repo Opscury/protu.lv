@@ -11,6 +11,7 @@ import { allPosts, BLOG_PATH, blogPage, blogRoute, postHref, publishedPosts, typ
 import { ui } from './data/ui'
 import { caseFromPath, caseIds, works } from './data/works'
 import { landingHref, landingRoute, landings, type Landing } from './data/landing'
+import { isVisibilityPath, page as visibilityPage, prices as visibilityPrices, VISIBILITY_PATH } from './data/visibility'
 import type { Lang } from './types'
 
 /** Virsraksts, apraksts, kanoniskā adrese un JSON-LD katrai lapai.
@@ -261,7 +262,50 @@ function blogJsonLd() {
   ]
 }
 
+function visibilityJsonLd() {
+  const url = pageUrl(VISIBILITY_PATH, 'lv')
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: 'MI redzamības pārbaude un sakārtošana',
+      description: visibilityPage.description,
+      serviceType: 'AI search visibility audit and setup',
+      url,
+      provider,
+      areaServed,
+      offers: [
+        { '@type': 'Offer', name: 'Pārbaude', price: 0, priceCurrency: 'EUR' },
+        { '@type': 'Offer', name: 'Sakārtošana', price: visibilityPrices.setup, priceCurrency: 'EUR' },
+        {
+          '@type': 'Offer',
+          name: 'Mērījums katru mēnesi',
+          priceCurrency: 'EUR',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: visibilityPrices.monthly,
+            priceCurrency: 'EUR',
+            unitCode: 'MON',
+            unitText: 'month',
+          },
+        },
+      ],
+    },
+  ]
+}
+
 export function pageMeta(path: string, lang: Lang): PageMeta {
+  if (!isPersonal && isVisibilityPath(path)) {
+    return {
+      title: `${visibilityPage.title} · protu.lv`,
+      description: visibilityPage.description,
+      path: VISIBILITY_PATH,
+      jsonLd: visibilityJsonLd(),
+      lvOnly: true,
+      image: servicesImage,
+    }
+  }
   const landing = isPersonal ? null : landingRoute(path)
   if (landing) {
     return {
@@ -460,6 +504,7 @@ export const prerenderPaths = isPersonal
       BLOG_PATH,
       ...allPosts.map((p) => postHref(p.slug)),
       ...landings.map((l) => landingHref(l.slug)),
+      VISIBILITY_PATH,
     ]
 
 /** Gadījuma izpētes nav iepriekšrenderētas (tās lasa ekrāna platumu jau pirmajā renderī), bet tām ir
@@ -500,6 +545,7 @@ export function sitemapXml() {
         { path: BLOG_PATH, lastmod: newest },
         ...publishedPosts.map((p) => ({ path: postHref(p.slug), lastmod: p.updated ?? p.date })),
         ...landings.map((l) => ({ path: landingHref(l.slug), lastmod: l.updated })),
+        { path: VISIBILITY_PATH, lastmod: undefined },
       ]
   const blogEntries = blogPaths.map(
     ({ path, lastmod }) => `  <url>
