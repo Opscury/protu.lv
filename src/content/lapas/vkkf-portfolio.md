@@ -6,9 +6,9 @@ h1: Portfolio VKKF pieteikumam
 lead: Vizuālajā mākslā VKKF pieteikumam jāpievieno portfolio vai saite uz mājaslapu, un sociālo tīklu profils neder. 2027. gada 1. konkurss ir atvērts no 4. līdz 22. janvārim.
 updated: 2026-12-22
 sample: marta
-call: valsts-kulturkapitala-1-kulturas-projektu-konkurss-2027
-calls: /konkursi/latvija/
-callsLabel: Konkursi Latvijā
+call: valsts-kulturkapitala-vkkf-1-kulturas-2027
+calls: /konkursi/valsts-kulturkapitala-vkkf-1-kulturas-2027/
+callsLabel: VKKF 1. konkurss 2027
 ---
 
 ## Ko prasa nolikums

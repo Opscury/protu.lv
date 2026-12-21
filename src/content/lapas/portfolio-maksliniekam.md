@@ -4,7 +4,7 @@ title: Portfolio māksliniekam: lapa un PDF pieteikumiem
 description: Mākslinieka portfolio mājaslapa bez maksas: darbi ar tehniku, izmēru un gadu, un PDF izstāžu, konkursu un rezidenču pieteikumiem.
 h1: Portfolio māksliniekam
 lead: Glezniecībai, grafikai, tēlniecībai un keramikai. Darbi ar pareiziem parakstiem un PDF, ko var pievienot izstādes vai rezidences pieteikumam.
-updated: 2026-12-05
+updated: 2026-12-22
 sample: marta
 calls: /konkursi/joma/vizuala-maksla/
 callsLabel: Konkursi vizuālās mākslas jomā
@@ -21,6 +21,8 @@ Glezniecības un grafikas darbiem paraksts veidojas no tehnikas, izmēra un gada
 ## Viena izlase, vairāki pieteikumi
 
 Izstādei var vajadzēt jaunākos darbus, rezidencei darbus, kas saistīti ar tās tēmu, bet stipendijai darbus, kas parāda, ko plāno darīt tālāk. Katram pieteikumam saliec savu komplektu un secību. Lapa paliek tāda pati, mainās tikai PDF.
+
+Ja piesakies VKKF, izlasi arī [ko VKKF nolikums prasa portfolio](/vkkf-portfolio/).
 
 ## Mākslinieka apraksts
 
