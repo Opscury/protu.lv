@@ -28,3 +28,4 @@ dist-viesunams
 
 # Impeccable design tooling (mockups, review captures, build state)
 .impeccable/
+__pycache__
