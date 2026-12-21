@@ -391,13 +391,6 @@
 .svo-metrics td { color: var(--muted); }
 .svo-metrics td:last-child { color: var(--ink); font-weight: 600; }
 
-.svo-case-images {
-  margin: 0.75rem 0 0;
-  font-size: 0.9375rem;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
 .svo-case-note {
   margin: 1.5rem 0 0;
   font-size: 0.9375rem;
@@ -531,8 +524,6 @@
   text-wrap: pretty;
 }
 
-.svo-close .svo-close-note { margin-top: 0.25rem; font-size: 1rem; }
-
 /* Kā es strādāju */
 
 .svo-ways { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
@@ -562,15 +553,16 @@
   text-wrap: pretty;
 }
 
-/* Beigas: viens skaidrs ceļš, e-pasts. */
+/* Beigas: bezmaksas skices pieteikums; blakus adrese tiem, kas labāk raksta paši. */
 .svo-close {
   position: relative;
   display: grid;
-  justify-items: center;
-  gap: 1rem;
-  margin-top: clamp(5rem, 10vw, 8rem);
-  padding: clamp(4rem, 8vw, 6rem) 0 clamp(3.5rem, 7vw, 5.5rem);
-  text-align: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  scroll-margin-top: var(--bar-h);
 }
 
 .svo-close::before {
@@ -590,30 +582,175 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-}
-
-.svo-close p {
-  max-width: 40ch;
-  margin: 0;
-  font-size: 1.0625rem;
-  color: var(--muted);
   text-wrap: balance;
 }
 
+.svo-close-text > p {
+  max-width: 40ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.svo-direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.svo-direct > span { flex-basis: 100%; font-size: 0.9375rem; color: var(--muted); }
+
 .svo-email {
-  margin-top: 0.75rem;
-  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: rgb(var(--light) / 0.6);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
   transition: color 220ms var(--ease-out), text-decoration-color 220ms var(--ease-out);
 }
 
 .svo-email:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+
+.svo-copy,
+.svo-choice button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.svo-copy:hover,
+.svo-choice button:hover { color: var(--light-hover-ink, #ffd7a8); }
+
+.svo-form .action { justify-self: start; }
+.svo-form small { font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+
+/* Lamatas robotiem: cilvēks šo lauku neredz. */
+.svo-form .svo-trap { position: absolute; left: -100vw; width: 1px; height: 1px; padding: 0; }
+
+.svo-choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border: 1px solid rgb(var(--light) / 0.35);
+  border-radius: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+.svo-choice p { margin: 0; padding: 0.4rem 0; color: var(--ink-soft); }
+.svo-choice strong { font-weight: 600; color: var(--ink); }
+.svo-choice button { flex: none; padding: 0 0.75rem; }
+
+.svo-hero-cta { margin: 1.75rem 0 0; }
+
+/* Pirmā gada tāme: pa kreisi izvēle, pa labi cenrādis, kas to saskaita. */
+.svo-est { margin-top: clamp(4.5rem, 9vw, 7rem); scroll-margin-top: calc(var(--bar-h) + 1rem); }
+
+.svo-est-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.svo-est-pick { display: grid; gap: 2rem; }
+.svo-est fieldset { display: grid; gap: 0; min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.svo-est legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.svo-opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0.75rem 0.85rem 2.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.svo-opt input {
+  appearance: none;
+  position: absolute;
+  top: 1.05rem;
+  left: 0.75rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.svo-opt input:checked { border-color: var(--accent-ink); box-shadow: inset 0 0 0 0.2rem var(--ground), inset 0 0 0 1rem var(--accent-ink); }
+.svo-opt:hover input { border-color: var(--accent-ink); }
+.svo-opt input:focus-visible { outline: none; }
+.svo-opt:has(input:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+.svo-opt-name { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-dim); transition: color 220ms var(--ease-out); }
+.svo-opt:has(input:checked) .svo-opt-name { color: var(--ink); }
+.svo-opt-price { font-family: var(--mono); font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.svo-opt-hint { grid-column: 1 / -1; font-size: 0.9375rem; color: var(--muted); }
+
+.svo-bill {
+  position: sticky;
+  top: calc(var(--bar-h) + 1.5rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid var(--glass);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.03);
+}
+
+.svo-bill dl { margin: 0; }
+
+.svo-bill dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+}
+
+.svo-bill dt { color: var(--ink-soft); }
+.svo-bill dt small { display: block; font-size: 0.875rem; color: var(--muted); }
+.svo-bill dd { margin: 0; font-family: var(--mono); font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--accent-ink); }
+.svo-bill dd span { color: var(--muted); white-space: pre; }
+
+.svo-bill .svo-bill-total { margin-top: 0.6rem; padding-top: 1.1rem; border-top: 1px dotted rgb(243 238 230 / 0.4); }
+.svo-bill-total dt { font-size: 1.125rem; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); }
+.svo-bill-total dd { font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
+.svo-bill-total dd span { font-size: 0.9375rem; }
+.svo-bill .svo-bill-later { padding-top: 0; }
+.svo-bill-later dt,
+.svo-bill-later dd { color: var(--muted); }
+
+.svo-bill .action { margin-top: 1.25rem; }
+.svo-bill-note { margin: 1rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 
 .svo a:focus-visible {
   outline: 2px solid var(--accent-ink);
@@ -623,15 +760,24 @@
 
 @media (max-width: 56rem) {
   .svo-sec-head,
+  .svo-est-grid,
+  .svo-close,
   .svo-case { grid-template-columns: minmax(0, 1fr); }
 
   .svo-sec-head p { grid-column: auto; }
+  .svo-bill { position: static; }
   .svo-ways ul { grid-template-columns: minmax(0, 1fr); }
   .svo-reply ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 34rem) {
-  .svo-reply ol { grid-template-columns: minmax(0, 1fr); }
+  .svo-reply ol { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .svo-reply li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: baseline; }
+  .svo-reply h3 { margin: 0; }
+  .svo-reply li p { grid-column: 2; margin-top: 0.25rem; }
+  /* Telefonā garu lapu saīsina: komandas darbam pietiek ar tekstu, salīdzinājumam ar mazāku ekrānu. */
+  .svo-case-before .svo-case-media { display: none; }
+  .svo-case-media[data-device='mobile'] .compare { width: min(100%, 14rem); }
 }
 
 /* Šaurā ekrānā cena zem apraksta, punktotās līnijas nav. */
@@ -654,5 +800,7 @@
   .svo-row::after,
   .svo-problem,
   .svo-price-num,
+  .svo-opt input,
+  .svo-opt-name,
   .svo-go { transition: none; }
 }

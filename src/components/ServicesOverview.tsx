@@ -1,14 +1,17 @@
 import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import BeforeAfter from './BeforeAfter'
+import CostEstimate from './CostEstimate'
+import SketchForm from './SketchForm'
 import { FOLLOW_ON, serviceHref, services, servicesPage, type Price, type Service } from '../data/services'
 import { metrics, shot, silva } from '../data/silva'
 import { meijuWork, works } from '../data/works'
-import { formalLv, ui } from '../data/ui'
+import { ui } from '../data/ui'
 import { onLinkClick } from '../router'
 import { VALDIS_URL } from '../site'
+import { track } from '../track'
 import { LAMP_DEFAULTS, loadLampTuning } from '../serviceLampSettings'
 import type { LampSettings } from '../serviceLampSettings'
-import type { Lang } from '../types'
+import type { Lang, Localized } from '../types'
 import '../services.css'
 import '../silva-case.css'
 import '../services-overview.css'
@@ -54,6 +57,8 @@ function ServicesOverview({ lang }: { lang: Lang }) {
   const [workNear, setWorkNear] = useState(false)
   const work = useRef<HTMLElement>(null)
   const pointerIn = useRef(false)
+  // The estimate the visitor chose to send along with the request, already in words.
+  const [choice, setChoice] = useState<Localized | null>(null)
 
   const light = (i: number | null) => {
     litEl.current = i === null ? null : rowEls.current[i]
@@ -136,6 +141,11 @@ function ServicesOverview({ lang }: { lang: Lang }) {
           <span className="svo-hello-name">{t.heroName[lang]}</span> <span className="svo-hello-does">{t.heroDoes[lang]}</span>
         </h1>
         <p className="svo-lead">{t.lead[lang]}</p>
+        <p className="svo-hero-cta">
+          <a className="action action-primary" href="#contact" onClick={() => track('sketch-cta', { where: 'hero' })}>
+            {t.heroCta[lang]}
+          </a>
+        </p>
         <p className="svo-facts">
           {t.heroFacts.map((f) => (
             <span key={f.en}>{f[lang]}</span>
@@ -205,6 +215,14 @@ function ServicesOverview({ lang }: { lang: Lang }) {
         </ul>
       </div>
 
+      <CostEstimate
+        lang={lang}
+        onChoose={(chosen) => {
+          setChoice(chosen)
+          track('sketch-cta', { where: 'estimate' })
+        }}
+      />
+
       <section ref={work} className="svo-work" id="darbi" aria-labelledby="svo-work-title">
         <div className="svo-sec-head">
           <h2 id="svo-work-title">{u.works}</h2>
@@ -215,8 +233,10 @@ function ServicesOverview({ lang }: { lang: Lang }) {
           <div className="svo-case svo-case-second svo-case-first">
             <div className="svo-case-text">
               <h3>{meiju.title}</h3>
-              <p className="svo-case-meta">{meiju.label[lang]}</p>
-              <p className="svo-case-summary">{meiju.blurb[lang]}</p>
+              <p className="svo-case-meta">
+                {t.meiju.label[lang]} · <time dateTime="2026">2026</time>
+              </p>
+              <p className="svo-case-summary">{t.meiju.summary[lang]}</p>
               <ul className="svo-case-links">
                 <li>
                   <a href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
@@ -248,7 +268,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
             <p className="svo-case-meta">
               {silva.label[lang]} · {silva.place.split(' · ')[0]} · <time dateTime="2026">2026</time>
             </p>
-            <p className="svo-case-summary">{silva.summary[lang]}</p>
+            <p className="svo-case-summary">{t.silvaSummary[lang]}</p>
             <table className="svo-metrics">
               <caption>{metrics.title[lang]}</caption>
               <thead>
@@ -262,7 +282,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
               </thead>
               <tbody>
                 {metrics.rows
-                  .filter((r) => r.label.en !== 'Accessibility' && r.label.en !== 'All images')
+                  .filter((r) => r.label.en === 'Page weight' || r.label.en === 'All images')
                   .map((r) => (
                     <tr key={r.label.en}>
                       <th scope="row">{r.label[lang]}</th>
@@ -272,7 +292,6 @@ function ServicesOverview({ lang }: { lang: Lang }) {
                   ))}
               </tbody>
             </table>
-            <p className="svo-case-images">{metrics.imagesLine[lang]}</p>
             <p className="svo-case-note">{silva.status[lang]}</p>
             <ul className="svo-case-links">
               {silvaWork && (
@@ -319,7 +338,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
           <div className="svo-case svo-case-second">
             <div className="svo-case-text">
               <h3>{anda.title}</h3>
-              <p className="svo-case-meta">{anda.label[lang]}</p>
+              <p className="svo-case-meta">{t.andaLabel[lang]}</p>
               <p className="svo-case-summary">{anda.blurb[lang]}</p>
               <ul className="svo-case-links">
                 <li>
@@ -409,14 +428,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
         </ul>
       </section>
 
-      <section className="svo-close" id="contact" aria-labelledby="svo-close-title">
-        <h2 id="svo-close-title">{u.contactTitle}</h2>
-        <p>{lang === 'lv' ? formalLv.contactLead : u.contactLead}</p>
-        <a className="svo-email" href={`mailto:${EMAIL}`}>
-          {EMAIL}
-        </a>
-        <p className="svo-close-note">{t.closeNote[lang]}</p>
-      </section>
+      <SketchForm lang={lang} choice={choice} onDrop={() => setChoice(null)} />
 
       {LampTuner && lamp === 'on' && (
         <Suspense fallback={null}>

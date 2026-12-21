@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { formalLv, ui } from '../data/ui'
+import { CONTACT_EMAIL, sendForm } from '../contact'
 import { isPersonal } from '../site'
 import type { Lang, Localized } from '../types'
 
@@ -8,9 +9,6 @@ type Props = {
   /** Pakalpojums vai plāns, ko lasītājs piesaka (no pakalpojuma lapas pogas). */
   request?: Localized
 }
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaeogwv'
-// Pašhostēts pasts (Stalwart uz netcup VPS, mail.protu.lv).
-const CONTACT_EMAIL = 'valdis@protu.lv'
 
 function ContactForm({ lang, request }: Props) {
   const t = !isPersonal && lang === 'lv' ? { ...ui.lv, ...formalLv } : ui[lang]
@@ -31,13 +29,7 @@ function ContactForm({ lang, request }: Props) {
     setStatus('submitting')
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      })
-
-      if (!response.ok) throw new Error('Form submission failed')
+      await sendForm(new FormData(form))
       form.reset()
       setTopic(null)
       setStatus('succeeded')
@@ -72,6 +64,8 @@ function ContactForm({ lang, request }: Props) {
             {t.contactRequest}: <strong>{request[lang]}</strong>
           </p>
         )}
+        {/* Pakalpojuma lapā tēma jau ir zināma, tāpēc par to vairs nejautā. */}
+        {!request && (
         <fieldset className="contact-topic">
           <legend>{t.contactTopic}</legend>
           {(Object.keys(t.topics) as (keyof typeof t.topics)[])
@@ -91,6 +85,7 @@ function ContactForm({ lang, request }: Props) {
             </label>
           ))}
         </fieldset>
+        )}
         {topic && (
           <input
             type="hidden"

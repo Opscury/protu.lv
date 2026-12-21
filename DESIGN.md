@@ -302,7 +302,7 @@ Only on `/pakalpojumi/` (`src/services-overview.css`). Inter Tight unless it say
 | Case title | `clamp(1.5rem, 2.2vw, 1.75rem)` | 700 | line-height 1, -0.035em |
 | Principle title | `clamp(1.125rem, 1.6vw, 1.25rem)` | 650 | -0.02em |
 | Close heading | `clamp(2rem, 4.5vw, 3.5rem)` | 700 | 1, -0.04em (same as Home's close) |
-| Email | `clamp(1.75rem, 5vw, 3.5rem)` | 600 | -0.03em, amber underline |
+| Email | `clamp(1.25rem, 2vw, 1.625rem)` | 600 | -0.03em, amber underline |
 
 ## Layout
 
@@ -409,6 +409,15 @@ The archive is the same board with one Joma select and closed cards ("noslēdzā
 - **Tuning.** In dev, `LampTuner.tsx` gives live sliders and keeps the values in localStorage (`protu-lamp-tuner-v1`). Production always uses `LAMP_DEFAULTS` in `src/serviceLampSettings.ts`; paste tuned values there.
 - **Check.** `scripts/check-service-lamp.mjs` runs normal, reduced-motion and no-WebGL, each at desktop and phone size, with hover, focus and phone scroll. It reports which row is lit and whether the shader runs, and saves screenshots to `.impeccable/review/lamp`.
 
+### The first-year estimate
+- `CostEstimate.tsx`, between the price list and Darbi. Radio rows on the left (site, then care), one bill on the right that adds up the first year and every year after. Amounts come from the plans in `services.ts` and `DOMAIN_YEAR`; never type a price in the component.
+- The bill is the only glass panel in the upper page. The total is mono amber at `clamp(1.5rem, 2.4vw, 1.875rem)` over a dotted line. It sticks beside the choices on wide screens and stacks under 56rem.
+- Its button carries the choice into the request form, where it can be removed.
+
+### The request form (close)
+- `SketchForm.tsx`, `#contact`. Three fields (email, link, optional message). The address with a copy button sits beside it, because `mailto:` does nothing for webmail users.
+- Umami events: `sketch-cta` (hero, estimate), `sketch-sent`, `sketch-failed`, `email-copied`.
+
 ### Proof: Darbi
 - **Section head** works like Home's: the heading in column 1 and the body in columns 2–3 of three, over a 1px `--rule`. It stacks under 56rem.
 - **Silva case** on a 4/8 grid. The text is on the left: title, muted meta with a mono year, summary in `--ink-soft`, the measured table, a status note, links. The comparison is on the right.
@@ -421,7 +430,7 @@ The archive is the same board with one Joma select and closed cards ("noslēdzā
 Three columns under the section head (Inter Tight 650 titles, body in `--ink-soft`, max 36ch), one column under 56rem. It sits between the proof and the email because it answers who owns the site and who runs it.
 
 ### Close
-**Email only on the overview.** First a 1px amber gradient line (like the head line, max 48rem), then the close heading and a muted lead, then `valdis@protu.lv` large in ink with a 1px amber underline (`--light` at 60%) that turns amber on hover. There's no form and no button here. The single service pages keep their contact form.
+The overview ends with the request form described above, under a 1px amber gradient line (like the head line, max 48rem). Until 21 Dec 2026 it was email only; that changed because `mailto:` opens nothing for people who read mail in a browser.
 
 ### Pakalpojumi rules
 - **The lamp is the only light.** No blurred CSS shapes, and the static fallback uses gradients only. The old blurred cone on the Pakalpojumi cards (`services.css`) was removed in this build (7 Nov 2026), along with the cards.

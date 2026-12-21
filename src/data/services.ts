@@ -55,6 +55,9 @@ export type Service = {
 /** Pārskatā šis nāk pēc projektiem, klusākā rindā: to ņem kopā ar kādu no tiem. */
 export const FOLLOW_ON = 'hostings'
 
+/** Aptuvena .lv domēna cena gadā; to maksā klients pats. */
+export const DOMAIN_YEAR = 15
+
 export const SERVICES_PATH = '/pakalpojumi/'
 export const serviceHref = (slug: string) => `${SERVICES_PATH}${slug}/`
 
@@ -149,8 +152,8 @@ export const services: Service[] = [
           },
           { lv: 'Darba laiks, karte un kontakti', en: 'Opening hours, a map and contacts' },
           {
-            lv: 'Google draudzīga: jūs atrod pēc nosaukuma un vietas',
-            en: 'Google-friendly: people find you by name and place',
+            lv: 'Iestatīta Google meklēšanai: jūs atrod pēc nosaukuma un vietas',
+            en: 'Set up for Google: people find you by name and place',
           },
         ],
         cta: { lv: 'Pieteikt vienas lapas mājaslapu', en: 'Request a one-page website' },
@@ -236,8 +239,8 @@ export const services: Service[] = [
             'Cena ir atkarīga no satura un funkcijām. Pēc bezmaksas skices nosaucu precīzu ' +
             'summu, un tikai tad sāku darbu.',
           en:
-            'The price depends on the content and features. After our first talk I give you ' +
-            'an exact figure, and only then do I start.',
+            'The price depends on the content and features. After the free sketch I give ' +
+            'you an exact figure, and only then do I start.',
         },
       },
       {
@@ -379,7 +382,7 @@ export const services: Service[] = [
         },
       },
       {
-        title: { lv: 'Atsakies no platformas', en: 'You cancel the platform' },
+        title: { lv: 'Atsakāties no platformas', en: 'You cancel the platform' },
         body: {
           lv: 'Kad jaunā lapa strādā, varat atteikt Wix vai Tilda abonementu.',
           en: 'Once the new site is running, you can cancel your Wix or Tilda subscription.',
@@ -771,7 +774,7 @@ export const services: Service[] = [
         },
       },
       {
-        title: { lv: 'Atjauno reizi ceturksnī', en: 'Refresh it each quarter' },
+        title: { lv: 'Atjaunojam reizi ceturksnī', en: 'Refresh it each quarter' },
         body: {
           lv: 'Atsūtiet jaunus darbus, un es tos ielieku.',
           en: 'Send new work, and I add it.',
@@ -834,16 +837,16 @@ export const portfolioExample = {
 export const servicesPage = {
   title: { lv: 'Pakalpojumi', en: 'Services' },
   seoTitle: {
-    lv: 'Mājaslapas, hostings un portfolio Jelgavā · Pakalpojumi',
-    en: 'Websites, hosting and portfolios in Jelgava, Latvia · Services',
+    lv: 'Mājaslapu izstrāde Jelgavā un visā Latvijā · no €400',
+    en: 'Websites for small businesses in Latvia · from €400',
   },
   seoDescription: {
     lv:
-      'Mājaslapu izstrāde, pārcelšana no Wix un Tilda, hostings un portfolio lapas Jelgavā ' +
-      'un Zemgalē. Skaidras cenas: mājaslapa no €400, hostings no €15/mēn.',
+      'Mājaslapas maziem uzņēmumiem Jelgavā, Zemgalē un visā Latvijā. Skice bez maksas, mājaslapa ' +
+      'no €400, hostings no €15/mēn. Pirmā gada izmaksas varat saskaitīt uzreiz.',
     en:
-      'Website design, moving off Wix and Tilda, hosting and portfolio sites in Jelgava and ' +
-      'Zemgale, Latvia. Clear prices: a website from €400, hosting from €15/month.',
+      'Websites for small businesses in Jelgava, Zemgale and across Latvia. A free sketch, a website ' +
+      'from €400, hosting from €15/month. Add up the first-year cost on the page.',
   },
   lead: {
     lv:
@@ -857,9 +860,91 @@ export const servicesPage = {
   heroName: { lv: 'Esmu Valdis Viška.', en: 'I’m Valdis Viška.' },
   heroDoes: { lv: 'Taisu mājaslapas Jelgavā.', en: 'I build websites in Jelgava, Latvia.' },
   heroFacts: [
-    { lv: 'skice bez maksas', en: 'free sketch' },
+    { lv: 'gatava 2–4 nedēļās', en: 'ready in 2–4 weeks' },
     { lv: 'cena pirms darba', en: 'price before any work' },
   ] as Localized[],
+  heroCta: { lv: 'Pieteikt bezmaksas skici', en: 'Ask for a free sketch' },
+  /** Pakalpojuma lapas galvā, kur bezmaksas skice neder (hostings, portfolio, pārcelšana). */
+  writeCta: { lv: 'Uzrakstīt par šo', en: 'Write to me about this' },
+  /** Pirmā gada tāme: summas nāk no plāniem augstāk, te ir tikai teksti. */
+  estimate: {
+    title: { lv: 'Cik tas maksā gadā', en: 'What a year costs' },
+    lead: {
+      lv: 'Lapa, hostings un domēns kopā, lai pēc palaišanas nav pārsteigumu.',
+      en: 'The site, hosting and domain together, so nothing surprises you after launch.',
+    },
+    what: { lv: 'Ko vajag?', en: 'What do you need?' },
+    care: { lv: 'Kā lapu uzturēt?', en: 'How should it be looked after?' },
+    hints: {
+      'vienas-lapas': { lv: 'Pakalpojumi, cenas, darba laiks, karte', en: 'Services, prices, hours, a map' },
+      uznemuma: { lv: 'Līdz ~5 lapām, tekstus maināt paši', en: 'Up to ~5 pages, you edit the texts' },
+      parcelsana: { lv: 'Tas pats saturs uz jūsu domēna', en: 'The same content on your domain' },
+      pamata: { lv: 'Serveris, rezerves kopijas, uzraudzība', en: 'Server, backups, monitoring' },
+      plus: { lv: 'Arī 2 labojumi mēnesī un Google profils', en: 'Plus 2 edits a month and your Google profile' },
+    } as Record<string, Localized>,
+    once: { lv: 'vienreiz', en: 'once' },
+    withPlus: { lv: 'ar Plus uz 12 mēnešiem', en: 'with 12 months of Plus' },
+    domain: { lv: 'Domēns .lv', en: 'A .lv domain' },
+    domainNote: { lv: 'gadā, uz jūsu vārda', en: 'a year, in your name' },
+    firstYear: { lv: 'Pirmajā gadā', en: 'First year' },
+    later: { lv: 'Katru nākamo gadu', en: 'Every year after' },
+    note: {
+      lv: 'Precīzu cenu nosaucu pēc skices, pirms sāku darbu.',
+      en: 'I name the exact price after the sketch, before I start any work.',
+    },
+    cta: { lv: 'Pieteikt skici ar šo izvēli', en: 'Ask for a sketch with this choice' },
+  },
+  /** Pieteikuma forma lapas beigās: trīs lauki, atbilde e-pastā. */
+  form: {
+    title: { lv: 'Pieteikt bezmaksas skici', en: 'Ask for a free sketch' },
+    lead: {
+      lv: 'Pietiek ar e-pastu un saiti. Uzskicēšu sākumlapu un atsūtīšu uz e-pastu.',
+      en: 'An email address and a link are enough. I’ll sketch the home page and email it to you.',
+    },
+    chosen: { lv: 'Jūsu izvēle', en: 'Your choice' },
+    drop: { lv: 'Noņemt', en: 'Remove' },
+    email: { lv: 'Jūsu e-pasts', en: 'Your email' },
+    link: { lv: 'Tagadējā lapa vai Facebook', en: 'Your current site or Facebook' },
+    linkHint: {
+      lv: 'Ja nav nevienas, uzrakstiet uzņēmuma nosaukumu.',
+      en: 'If you have neither, write the name of the business.',
+    },
+    message: { lv: 'Kas vajadzīgs?', en: 'What do you need?' },
+    optional: { lv: 'nav obligāti', en: 'optional' },
+    send: { lv: 'Pieteikt skici', en: 'Ask for the sketch' },
+    sending: { lv: 'Sūta…', en: 'Sending…' },
+    sent: { lv: 'Paldies, pieteikums ir nosūtīts. Atbildēšu uz', en: 'Thanks, your request has been sent. I’ll reply to' },
+    failed: {
+      lv: 'Pieteikumu neizdevās nosūtīt. Mēģiniet vēlreiz vai rakstiet uz valdis@protu.lv.',
+      en: 'The request could not be sent. Try again or write to valdis@protu.lv.',
+    },
+    direct: { lv: 'Vai rakstiet tieši', en: 'Or write directly' },
+    copy: { lv: 'Kopēt adresi', en: 'Copy address' },
+    copied: { lv: 'Nokopēts', en: 'Copied' },
+  },
+  /** Darbu apraksti uzņēmējam, bez tehniskiem vārdiem. Gadījumu izpētēs un valdis.protu.lv ir savi teksti. */
+  meiju: {
+    label: { lv: 'Mājaslapa · Jelgava', en: 'Website · Jelgava' },
+    summary: {
+      lv:
+        'Viena lapa ģimenes autoservisam. Pakalpojumi, tālrunis un darba laiks ir redzami uzreiz, ' +
+        'un lapa pati parāda, vai serviss šobrīd strādā. Klients var atstāt numuru, lai viņam atzvana. ' +
+        'Mehāniķa logotipu uzzīmēju no jauna.',
+      en:
+        'One page for a family car service. Services, phone number and hours are visible at once, ' +
+        'and the page itself shows whether the workshop is open right now. Customers can leave a number ' +
+        'to be called back. I redrew the mechanic logo.',
+    },
+  },
+  silvaSummary: {
+    lv:
+      'Pārbūvēju ģimenes bistro, konditorejas un banketu zāles mājaslapu. Tā ielādējas ātrāk, ' +
+      'un ēdienkarti darbinieki nomaina paši, bez instrukcijas.',
+    en:
+      'I rebuilt the website of a family bistro, bakery and banquet venue. It loads faster, ' +
+      'and the staff change the menu themselves, no manual needed.',
+  },
+  andaLabel: { lv: 'Portfolio · spēļu māksliniece', en: 'Portfolio · game artist' },
   /** Zem «Darbi»: skeptisks lasītājs pārbauda pats, tāpēc te ir tikai tas, ko var pārbaudīt. */
   worksLead: {
     lv: 'Katru var atvērt un pārbaudīt pašam. Kur darbs vēl ir koncepts vai tapis komandā, tas ir pateikts.',
@@ -917,10 +1002,6 @@ export const servicesPage = {
     cta: { lv: 'Vairāk par mani', en: 'More about me' },
     image: '/work/vizium/vizium-10.webp',
   },
-  closeNote: {
-    lv: 'Sākumlapas skice ir bez maksas un bez saistībām.',
-    en: 'The home page sketch is free and comes with no obligation.',
-  },
   principlesTitle: { lv: 'Kā es strādāju', en: 'How I work' },
   principles: [
     {
@@ -954,8 +1035,8 @@ export const servicesPage = {
   stepsTitle: { lv: 'Kā tas notiek', en: 'How it works' },
   faqTitle: { lv: 'Biežāk uzdotie jautājumi', en: 'Questions' },
   ctaNote: {
-    lv: 'Pieteikums atver ziņas formu lapas apakšā. Atbildu pats.',
-    en: 'The request opens the message form at the bottom of the page. I answer myself.',
+    lv: 'Poga aizved uz ziņas formu lapas apakšā. Atbildu e-pastā, zvanīt nevajag.',
+    en: 'The button takes you to the message form at the bottom of the page. I answer by email, no call needed.',
   },
   /** Sākumlapas teaser zem pirmā skata — bez cenām. */
   teaserTitle: { lv: 'Vajag mājaslapu?', en: 'Need a website?' },

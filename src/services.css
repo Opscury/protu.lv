@@ -36,6 +36,9 @@
   color: var(--muted);
 }
 
+/* Galvas poga nav primāra cena, tāpēc tā nāk pēc tās. */
+.svc-head-cta { margin-top: 1.5rem; }
+
 /* Sadaļa: virsraksts pa kreisi, saturs pa labi; šaurā ekrānā viens zem otra. */
 .svc-section {
   display: grid;

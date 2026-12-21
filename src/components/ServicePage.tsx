@@ -54,21 +54,16 @@ function ServicePage({ service, lang, onRequest }: Props) {
         <h1 className="svc-title">{service.name[lang]}</h1>
         <p className="svc-lead">{service.lead[lang]}</p>
         <p className="svc-from">{formatPrice(service.cardPrice, lang)}</p>
+        <button
+          type="button"
+          className="action action-primary svc-head-cta"
+          onClick={goToForm}
+          data-umami-event={`cta-${service.slug}`}
+          data-umami-event-plan="head"
+        >
+          {(service.slug === 'majaslapa' ? t.heroCta : t.writeCta)[lang]}
+        </button>
       </header>
-
-      <section className="svc-section" aria-labelledby={id('for')}>
-        <h2 id={id('for')}>{t.audienceTitle[lang]}</h2>
-        <ul className="svc-list">
-          {service.audience.map((item) => <li key={item.en}>{item[lang]}</li>)}
-        </ul>
-      </section>
-
-      <section className="svc-section" aria-labelledby={id('includes')}>
-        <h2 id={id('includes')}>{t.includesTitle[lang]}</h2>
-        <ul className="svc-checks">
-          {service.includes.map((item) => <li key={item.en}>{item[lang]}</li>)}
-        </ul>
-      </section>
 
       {service.honest && (
         <section className="svc-section" aria-labelledby={id('honest')}>
@@ -109,6 +104,20 @@ function ServicePage({ service, lang, onRequest }: Props) {
           </ul>
           <p className="svc-cta-note">{t.ctaNote[lang]}</p>
         </div>
+      </section>
+
+      <section className="svc-section" aria-labelledby={id('includes')}>
+        <h2 id={id('includes')}>{t.includesTitle[lang]}</h2>
+        <ul className="svc-checks">
+          {service.includes.map((item) => <li key={item.en}>{item[lang]}</li>)}
+        </ul>
+      </section>
+
+      <section className="svc-section" aria-labelledby={id('for')}>
+        <h2 id={id('for')}>{t.audienceTitle[lang]}</h2>
+        <ul className="svc-list">
+          {service.audience.map((item) => <li key={item.en}>{item[lang]}</li>)}
+        </ul>
       </section>
 
       {service.slug === 'portfolio' && (

@@ -140,6 +140,9 @@
     <!-- Umami: protu.lv and valdis.protu.lv share this file but count separately (admin.protu.lv shows both). -->
     <script>
       (function () {
+        // A bot network opens /pakalpojumi/ about 150 times a day as MSIE, Arora, BonEcho and other old
+        // browsers. None of those can run this app, so only engines that can are counted.
+        if (!/AppleWebKit\/(537\.36|[6-9]\d\d)|Firefox\/\d{2,}/.test(navigator.userAgent)) return
         var s = document.createElement('script')
         s.defer = true
         s.src = 'https://stats.protu.lv/script.js'

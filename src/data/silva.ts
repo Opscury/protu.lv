@@ -42,7 +42,7 @@ export const silva = {
       'which is under way as a brand design master’s project.',
   },
   compareHint: {
-    lv: 'Velc robežu: pa kreisi pašreizējā bistro.lv, pa labi jaunā versija.',
+    lv: 'Pavelkot robežu, redzat abas: pa kreisi pašreizējā bistro.lv, pa labi jaunā versija.',
     en: 'Drag the divider: current bistro.lv on the left, the rebuild on the right.',
   },
   before: { lv: 'Pirms · bistro.lv', en: 'Before · bistro.lv' },
