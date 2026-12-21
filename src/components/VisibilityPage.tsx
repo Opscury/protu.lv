@@ -6,7 +6,6 @@ import '../services.css'
 import '../visibility.css'
 
 const places = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'vietu' : 'vietas'}`
-const date = (iso: string) => iso.split('-').reverse().map(Number).join('.') + '.'
 
 function goToForm() {
   document.querySelector('#contact form')?.scrollIntoView({ block: 'start' })
@@ -53,7 +52,7 @@ function VisibilityPage() {
         <p className="vis-result" aria-live="polite">
           {check ? (
             <>
-              Es to pajautāju {date(check.date)} ChatGPT nosauca <strong>{places(check.chatgpt)}</strong>, Google MI{' '}
+              To divreiz pajautāju katram rīkam {check.when}. ChatGPT nosauca <strong>{places(check.chatgpt)}</strong>, Google MI{' '}
               <strong>{places(check.google)}</strong>. Abi nosauca <strong>{check.both}</strong>. Pārējos klients
               šajās atbildēs neredzēja.
             </>

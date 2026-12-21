@@ -1,1 +1,14 @@
-[]
+[
+  {"trade": "zobarsts", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 5, "google": 8, "both": 5},
+  {"trade": "frizieris", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 7, "google": 8, "both": 4},
+  {"trade": "gramatvedis", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 4, "google": 10, "both": 4},
+  {"trade": "santehnikis", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 4, "google": 5, "both": 2},
+  {"trade": "elektrikis", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 4, "google": 8, "both": 1},
+  {"trade": "fizioterapeits", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 3, "google": 9, "both": 3},
+  {"trade": "autoskola", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 5, "google": 10, "both": 4},
+  {"trade": "veterinars", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 5, "google": 7, "both": 5},
+  {"trade": "buvfirma", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 6, "google": 10, "both": 4},
+  {"trade": "mebeles", "town": "jelgava", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 5, "google": 8, "both": 5},
+  {"trade": "viesunams", "town": "dobele", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 5, "google": 7, "both": 2},
+  {"trade": "viesunams", "town": "bauska", "when": "naktī uz 2026. gada 22. decembri", "runs": 2, "chatgpt": 6, "google": 12, "both": 3}
+]

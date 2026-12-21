@@ -21,6 +21,9 @@ export const trades = [
   { id: 'kafejnica', acc: 'kafejnīcu' },
   { id: 'viesunams', acc: 'viesu namu' },
   { id: 'fizioterapeits', acc: 'fizioterapeitu' },
+  { id: 'autoskola', acc: 'autoskolu' },
+  { id: 'buvfirma', acc: 'būvfirmu' },
+  { id: 'mebeles', acc: 'mēbeļu izgatavotāju' },
 ]
 
 /** Lokatīvs. */
@@ -39,7 +42,7 @@ export const chatgptUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComp
 export const googleAiUrl = (q: string) => `https://www.google.com/search?udm=50&hl=lv&gl=lv&q=${encodeURIComponent(q)}`
 
 /** Mans mērījums: cik dažādu vietu katrs rīks nosauca (abās reizēs kopā) un cik nosauca abi. Bez uzņēmumu vārdiem. */
-export type Check = { trade: string; town: string; date: string; runs: number; chatgpt: number; google: number; both: number }
+export type Check = { trade: string; town: string; when: string; runs: number; chatgpt: number; google: number; both: number }
 export const findCheck = (trade: string, town: string) =>
   (checks as Check[]).find((c) => c.trade === trade && c.town === town)
 
