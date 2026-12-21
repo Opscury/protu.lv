@@ -33,7 +33,3 @@ NODE_ENV=production is set in the Windows user environment, so `npm install` ski
 - Own package: tourist route planner demo, embedded on `/interaktivas-kartes/`. Static files, no API keys, no outside services. Data rebuild and deploy: `karte/README.md`.
 - The 62 MB base map (`latgale.pmtiles`) is not in git; on the server it lives outside the releases.
 - Prices for maps are only in `src/data/maps.ts` (the text on `og-kartes.png` comes from `scripts/make-og.py`).
-
-## debesis/ (debesis.protu.lv, Dec 2026)
-
-- Own package, no framework: named houses of Latvia as a star map you write sentences with. Data rebuild and rules: `debesis/README.md`. Static files, nothing outside.
