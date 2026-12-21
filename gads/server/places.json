@@ -37,7 +37,7 @@
 ["londona", "Londona (Hītrova)", "London (Heathrow)", "W", ["UKE00107650"]],
 ["losandzelosa", "Losandželosa", "Los Angeles", "W", ["USW00093134"]],
 ["madride", "Madride", "Madrid", "W", ["SP000003195"]],
-["melburna", "Melburna", "Melbourne", "W", ["ASN00086038"]],
+["melburna", "Melburna", "Melbourne", "W", ["ASN00086038", "ASN00087031"]],
 ["mineapolisa", "Mineapolisa", "Minneapolis", "W", ["USW00014922"]],
 ["minhene", "Minhene", "Munich", "W", ["GM000004199"]],
 ["nujorka", "Ņujorka", "New York", "W", ["USW00094728"]],
@@ -50,7 +50,7 @@
 ["sietla", "Sietla", "Seattle", "W", ["USW00024233"]],
 ["stokholma", "Stokholma", "Stockholm", "W", ["SWM00002485"]],
 ["tallina", "Tallina", "Tallinn", "W", ["ENE00175051"]],
-["vankuvera", "Vankūvera", "Vancouver", "W", ["CAN01108395"]],
+["vankuvera", "Vankūvera", "Vancouver", "W", ["CAN01108446", "CAN01108395"]],
 ["vine", "Vīne", "Vienna", "W", ["AU000005901"]],
 ["cirihe", "Cīrihe", "Zurich", "W", ["SZ000003700"]]
 ]

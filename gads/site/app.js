@@ -181,6 +181,13 @@ async function render(animate) {
   if (S.start < p.start) { early = S.start; S.start = `${+p.start.slice(0, 4) + (S.start.slice(5) < p.start.slice(5) ? 1 : 0)}${S.start.slice(4)}` }
   if (S.start > latestStart) S.start = latestStart.slice(0, 4) + '-01-01'
   if (S.start > latestStart) S.start = +latestStart.slice(0, 4) - 1 + '-01-01'
+  // A year with hardly any readings can't be knitted: take the nearest one that can. This year is always allowed.
+  let empty = false
+  const measured = (at) => { const i = daysBetween(p.start, at); return p.t.slice(i, i + 365).filter((t) => t != null).length }
+  if (shift(1) <= last && measured(S.start) < 180) {
+    empty = true
+    for (let k = 1; k < 90; k++) { const at = [shift(k), shift(-k)].find((x) => x >= p.start && shift(1, x) <= last && measured(x) >= 300); if (at) { S.start = at; break } }
+  }
   $('start').value = S.start
   $('prev').disabled = shift(-1) < p.start; $('next').disabled = shift(1) > latestStart
   S.rows = yearRows(p, S.start); dye()
@@ -192,6 +199,7 @@ async function render(animate) {
   if (done.length === n) $('mean').textContent = deg(done.reduce((a, r) => a + r.t, 0) / n)
   const a = daysBetween(p.start, S.start), lent = p.borrowed.map(([i, k, id]) => [Math.min(i + k, a + n) - Math.max(i, a), id]).filter(([k]) => k > 0)
   const notes = []
+  if (empty) notes.push(T.empty)
   if (early) notes.push(T.early.replace('{d}', p.start.slice(0, 4)))
   if (lent.length) notes.push(T.borrowed.replace('{n}', lent.reduce((s, [k]) => s + k, 0)).replace('{p}', [...new Set(lent.map(([, id]) => nameOf(id)))].join(', ')))
   if (done.length < upto) notes.push(T.hole.replace('{n}', upto - done.length))
@@ -220,7 +228,7 @@ async function render(animate) {
   } else { S.full = garment(tex, S.rows, col); read() }
   signsArt()
 }
-function shift(y) { const d = toDate(S.start); d.setUTCFullYear(d.getUTCFullYear() + y); return iso(d) }
+function shift(y, from = S.start) { const d = toDate(from); d.setUTCFullYear(d.getUTCFullYear() + y); return iso(d) }
 
 // ---- downloads --------------------------------------------------------------
 const save = (cv, name) => cv.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3) }, 'image/png')
