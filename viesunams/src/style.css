@@ -1,0 +1,209 @@
+/* Krāsas nāk no house.mjs (theme). Brygada 1918 virsrakstiem un cenām, Schibsted Grotesk pārējam. */
+@font-face { font-family: Brygada; src: url(fonts/brygada-1918-latin-wght-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: Brygada; src: url(fonts/brygada-1918-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: Schibsted; src: url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: Schibsted; src: url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02FF, U+1E00-1EFF; }
+
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 Schibsted, system-ui, sans-serif; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3, .mark { font-family: Brygada, Georgia, serif; font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: 0.6rem 1rem; background: var(--card); }
+.skip:focus { top: 1rem; }
+.big { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+.mid { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+
+.demo-bar { padding: 0.6rem 1.25rem; background: var(--ink); color: #fff; font-size: 0.9375rem; text-align: center; }
+.demo-bar a { display: inline-block; font-weight: 600; }
+
+.top { display: flex; align-items: center; gap: 1rem 2rem; min-height: 4.5rem; }
+.mark { font-size: 1.6rem; text-decoration: none; }
+.top nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.top nav a, .lang { padding-block: 0.7rem; text-decoration: none; }
+.top nav a:hover, .lang:hover { text-decoration: underline; }
+.lang { color: var(--soft); }
+
+/* Pirmais skats: fotogrāfija, un uz tās malas uzreiz brīvie datumi. */
+.hero { display: grid; }
+.hero-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 0.5rem; }
+.hero-photos img { height: clamp(16rem, 40svh, 30rem); object-fit: cover; }
+.hero-text { padding-block: clamp(1.5rem, 3vw, 2.25rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1rem 3rem; align-items: end; }
+.hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 0.98; letter-spacing: -0.025em; }
+.hero-text p { max-width: 44ch; font-size: 1.125rem; }
+
+.weekends { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--tint); }
+.weekends h2 { max-width: 9ch; font-size: 1.375rem; }
+.weekend-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; min-height: 4.6rem; }
+.weekend-list button { display: grid; gap: 0.1rem; padding: 0.8rem 1.1rem; border: 0; border-radius: 0.6rem; background: var(--card); text-align: left; transition: background 0.15s, color 0.15s; }
+.weekend-list b { font: 600 1.375rem/1.15 Brygada, serif; }
+.weekend-list span { color: var(--soft); font-size: 0.9375rem; }
+.weekend-list button:hover { background: var(--accent); color: #fff; }
+.weekend-list button:hover span { color: inherit; }
+.weekend-all { padding-block: 0.6rem; font-weight: 600; }
+
+.rooms { padding-block: clamp(4rem, 9vw, 7rem) clamp(3.5rem, 8vw, 6rem); }
+.rooms ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); margin-top: 2rem; }
+.room { display: flex; flex-direction: column; }
+.room-photo img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.75rem; }
+.room-text { display: grid; gap: 0.4rem; padding-top: 1.1rem; }
+.room h3 { font-size: 1.75rem; }
+.room-facts { color: var(--soft); font-size: 0.9375rem; }
+.prices { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: 0.6rem; }
+.prices div { display: grid; }
+.prices dt { order: 2; color: var(--soft); font-size: 0.875rem; }
+.prices dd { font: 600 1.5rem/1.2 Brygada, serif; font-variant-numeric: lining-nums tabular-nums; }
+.link { justify-self: start; padding-block: 0.6rem; color: var(--accent-deep); font-weight: 600; }
+
+/* Rezervēšana */
+.book { padding-block: clamp(3.5rem, 7vw, 5.5rem); background: var(--card); scroll-margin-top: 0; }
+.book-lead { max-width: 60ch; margin-top: 1rem; }
+.book-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: 2rem; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.tabs label { position: relative; display: grid; cursor: pointer; }
+.tabs input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tabs span { display: grid; align-content: start; gap: 0.15rem; padding: 0.7rem 0.85rem; border: 1px solid var(--line); border-radius: 0.6rem; line-height: 1.25; }
+.tabs small { color: var(--soft); font-size: 0.8125rem; }
+.tabs label:hover span { border-color: var(--accent); }
+.tabs input:checked + span { border-color: var(--accent-deep); background: var(--accent-deep); color: #fff; }
+.tabs input:checked + span small { color: #e6dcf2; }
+.tabs input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 1.5rem 0.75rem; }
+.cal-head p { min-height: 1.55em; font-weight: 600; text-align: center; }
+.cal-head button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: none; }
+.cal-head button::before { content: ''; width: 0.6rem; height: 0.6rem; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateX(2px) rotate(-45deg); }
+.cal-head [data-next]::before { transform: translateX(-2px) rotate(135deg); }
+.cal-head button:hover:not(:disabled) { border-color: var(--accent); }
+.cal-head button:disabled { opacity: 0.3; cursor: default; }
+
+.months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; min-height: 21rem; align-items: start; }
+.month h3 { margin-bottom: 0.6rem; font-size: 1.25rem; text-align: center; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px 0; }
+.wd { padding-bottom: 0.3rem; color: var(--soft); font-size: 0.8125rem; text-align: center; }
+
+/* Diena dalās pa diagonāli: kreisā puse ir rīts (kāds izbrauc), labā ir vakars (kāds ierodas). */
+.day { --am: transparent; --pm: transparent; aspect-ratio: 1; min-height: 2.6rem; width: 100%; padding: 0; border: 0; border-radius: 0; background: linear-gradient(135deg, var(--am) 50%, var(--pm) 50%); font-weight: 600; font-variant-numeric: tabular-nums; }
+.day:disabled { cursor: default; }
+.day.am { --am: var(--busy, #dedae5); }
+.day.pm { --pm: var(--busy, #dedae5); }
+.day.full { color: #8a8297; font-weight: 400; }
+.day.past { color: #a9a3b3; font-weight: 400; }
+.day.pm:not(.full):disabled { color: var(--soft); font-weight: 400; }
+.day:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 0.4rem; }
+.day:focus-visible { position: relative; z-index: 1; border-radius: 0.4rem; }
+.day.maybe { --am: var(--tint); --pm: var(--tint); }
+.day.in { --am: var(--accent); --pm: var(--accent); color: #fff; }
+.day.sel { background: var(--accent-deep); color: #fff; font-weight: 800; }
+.day.start { border-radius: 0.4rem 0 0 0.4rem; }
+.day.end { border-radius: 0 0.4rem 0.4rem 0; }
+.show-src .am-booking { --am: #9dbce8; } .show-src .pm-booking { --pm: #9dbce8; }
+.show-src .am-airbnb { --am: #f3a9a4; } .show-src .pm-airbnb { --pm: #f3a9a4; }
+.show-src .am-tiesi { --am: #a8cfb1; } .show-src .pm-tiesi { --pm: #a8cfb1; }
+.show-src .full { color: var(--ink); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 1rem; color: var(--soft); font-size: 0.875rem; }
+.k { display: inline-flex; align-items: center; gap: 0.45rem; }
+.k::before { content: ''; flex: none; width: 1rem; height: 1rem; border: 1px solid var(--line); }
+.k.taken::before { background: #dedae5; }
+.k.half::before { background: linear-gradient(135deg, #dedae5 50%, transparent 50%); }
+.k.src-booking::before { background: #9dbce8; }
+.k.src-airbnb::before { background: #f3a9a4; }
+.k.src-tiesi::before { background: #a8cfb1; }
+.owner { display: flex; gap: 0.7rem; align-items: center; margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 0.6rem; background: var(--tint); cursor: pointer; }
+.owner-legend { margin-top: 0.6rem; color: var(--ink); }
+input[type='checkbox'] { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent-deep); }
+
+.ask { display: grid; gap: 1rem; }
+.summary { padding: 1.1rem 1.25rem; border-radius: 0.75rem; background: var(--paper); }
+.sum-room { font: 600 1.375rem/1.2 Brygada, serif; }
+.summary ul { margin-top: 0.7rem; }
+.summary li, .sum-total { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+.summary li span:last-child, .sum-total span:last-child { white-space: nowrap; }
+.sum-total { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--line); font-size: 1.25rem; font-weight: 700; }
+.field { display: grid; gap: 0.3rem; font-size: 0.9375rem; font-weight: 600; }
+.field input, .field select, .field textarea { width: 100%; min-height: 2.85rem; padding: 0.6rem 0.8rem; border: 1px solid #a79fb5; border-radius: 0.5rem; background: var(--card); font-size: 1rem; font-weight: 400; }
+.field textarea { resize: vertical; }
+.field [aria-invalid] { border-color: #b3261e; }
+.narrow select { max-width: 6rem; }
+.extras legend { margin-bottom: 0.3rem; font-size: 0.9375rem; font-weight: 600; }
+.extras label { display: flex; align-items: center; gap: 0.7rem; padding-block: 0.45rem; cursor: pointer; }
+.extras span { line-height: 1.25; }
+.extras small { display: block; color: var(--soft); }
+.error { color: #b3261e; font-weight: 600; }
+.error:empty { display: none; }
+.send { justify-self: start; padding: 0.85rem 1.6rem; border: 0; border-radius: 0.6rem; background: var(--accent-deep); color: #fff; font-weight: 700; transition: background 0.15s; }
+.send:hover { background: var(--ink); }
+.sent { display: grid; gap: 1.1rem; max-width: 44rem; margin-top: 2rem; outline: none; }
+.sent h3 { font-size: 1.75rem; }
+.mail { border: 1px solid var(--line); border-radius: 0.75rem; background: var(--paper); overflow-wrap: anywhere; }
+.mail-subject { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); font-weight: 700; }
+.mail pre { margin: 0; padding: 1.1rem 1.25rem; font: inherit; white-space: pre-wrap; }
+
+.place { padding-block: clamp(4rem, 9vw, 7rem); }
+.place-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem); margin-block: 2rem 4rem; }
+.place figure:first-child { grid-row: span 2; }
+.place figure img { aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.75rem; }
+.place figure:first-child img { aspect-ratio: 5 / 6; }
+.place figcaption { padding-top: 0.9rem; }
+.place h3 { margin-bottom: 0.3rem; font-size: 1.5rem; }
+.place figcaption p { max-width: 52ch; }
+.facts { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+.facts dt { font-weight: 700; }
+
+.owners { padding-block: clamp(3.5rem, 7vw, 5.5rem); background: var(--ink); color: #fff; }
+.owner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.5rem); margin-block: 2rem 2.5rem; }
+.owner-grid h3 { margin-bottom: 0.6rem; font-size: 1.375rem; line-height: 1.15; }
+.owner-grid p { color: #ddd5e8; }
+.owner-cta { display: inline-block; padding: 0.85rem 1.6rem; border-radius: 0.6rem; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+.owner-cta:hover { background: var(--tint); }
+.owners :focus-visible, .foot :focus-visible, .demo-bar :focus-visible { outline-color: #fff; }
+
+.foot { padding-block: 2.5rem; background: var(--leaf); color: var(--leaf-ink); }
+.foot .wrap { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 1.5rem 2rem; }
+.foot summary { padding-block: 0.2rem; cursor: pointer; }
+.foot details ul { padding-top: 0.5rem; font-size: 0.875rem; }
+
+@media (max-width: 960px) {
+  .weekends { grid-template-columns: minmax(0, 1fr) auto; }
+  .weekends h2 { max-width: none; }
+  .weekend-list { grid-column: 1 / -1; order: 3; }
+  .book-grid { grid-template-columns: minmax(0, 1fr); }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; gap: 0 1rem; padding-block: 0.4rem; }
+  .top nav { order: 3; width: 100%; margin: 0; justify-content: space-between; }
+  .lang { margin-left: auto; }
+  .hero-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .hero-photos img { height: 36svh; }
+  .hero-text { grid-template-columns: minmax(0, 1fr); }
+  .rooms ul, .place-grid, .owner-grid, .foot .wrap { grid-template-columns: minmax(0, 1fr); }
+  .place figure:first-child { grid-row: auto; }
+  .place figure:first-child img { aspect-ratio: 3 / 2; }
+  .facts div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .weekends { width: 100%; border-radius: 0; padding-inline: 1.25rem; }
+  .weekend-list { grid-template-columns: minmax(0, 1fr); min-height: 11.5rem; }
+  .weekend-list button { grid-template-columns: 1fr auto; align-items: baseline; }
+  .months { grid-template-columns: minmax(0, 1fr); }
+  .month + .month { display: none; }
+  .send { justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

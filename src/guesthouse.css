@@ -1,0 +1,60 @@
+/* ── /majaslapa-viesu-namam/: pirmajā skatā saimnieka paša rēķins, gaisma ir uz skaitļiem ── */
+
+.gst-head { padding: clamp(1rem, 3vw, 2rem) 0 clamp(2.5rem, 5vw, 4rem); }
+
+.gst-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.gst-sum p { margin: 0; }
+.gst-sum > p:first-child {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.gst-field { white-space: nowrap; color: var(--accent); border-bottom: 0.045em solid var(--accent); }
+.gst-field:focus-within { outline: 2px solid var(--accent); outline-offset: 0.08em; }
+.gst-field input {
+  field-sizing: content;
+  min-width: 1ch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+}
+
+.gst-sum .gst-result { max-width: 40ch; margin-top: clamp(1.25rem, 2.5vw, 2rem); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
+.gst-result strong { font-weight: 650; color: #fff; }
+.gst-note { max-width: 68ch; margin: 1.5rem 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
+.gst-note a { color: var(--ink); text-underline-offset: 0.2em; }
+.gst-note a:hover { color: var(--accent-ink); }
+
+.gst-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 3.6fr);
+  gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) 0;
+  border-block: 1px solid var(--rule);
+}
+.gst-sample-text { grid-column: 1 / -1; }
+.gst-sample h2 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.gst-sample p { max-width: 60ch; margin: 1rem 0 0; font-size: 1.0625rem; line-height: 1.55; }
+.gst-shot { display: block; padding: 0.4rem; border: 1px solid var(--glass); border-radius: 0.9rem; background: rgb(255 255 255 / 0.03); box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 0.8); }
+.gst-shot img { display: block; width: 100%; height: auto; border-radius: 0.55rem; }
+
+@media (max-width: 40rem) {
+  .gst-sample { grid-template-columns: minmax(0, 1fr); }
+}

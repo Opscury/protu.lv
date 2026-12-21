@@ -12,6 +12,7 @@ dist
 dist-ssr
 dist-valdis
 dist-valdis-ssr
+dist-viesunams
 *.local
 
 # Editor directories and files

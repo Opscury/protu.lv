@@ -12,6 +12,7 @@ import { ui } from './data/ui'
 import { caseFromPath, caseIds, works } from './data/works'
 import { landingHref, landingRoute, landings, type Landing } from './data/landing'
 import { isVisibilityPath, page as visibilityPage, prices as visibilityPrices, VISIBILITY_PATH } from './data/visibility'
+import { GUESTHOUSE_PATH, isGuesthousePath, page as guesthousePage, prices as guesthousePrices } from './data/guesthouse'
 import type { Lang } from './types'
 
 /** Virsraksts, apraksts, kanoniskā adrese un JSON-LD katrai lapai.
@@ -295,7 +296,38 @@ function visibilityJsonLd() {
   ]
 }
 
+function guesthouseJsonLd() {
+  const url = pageUrl(GUESTHOUSE_PATH, 'lv')
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: guesthousePage.title,
+      description: guesthousePage.description,
+      serviceType: 'Guest house website with direct booking requests',
+      url,
+      provider,
+      areaServed,
+      offers: [
+        { '@type': 'Offer', name: 'Lapa ar pieprasījumu', price: guesthousePrices.request, priceCurrency: 'EUR' },
+        { '@type': 'Offer', name: 'Lapa ar kalendāru', price: guesthousePrices.sync, priceCurrency: 'EUR' },
+      ],
+    },
+  ]
+}
+
 export function pageMeta(path: string, lang: Lang): PageMeta {
+  if (!isPersonal && isGuesthousePath(path)) {
+    return {
+      title: `${guesthousePage.title} · protu.lv`,
+      description: guesthousePage.description,
+      path: GUESTHOUSE_PATH,
+      jsonLd: guesthouseJsonLd(),
+      lvOnly: true,
+      image: guesthousePage.image,
+    }
+  }
   if (!isPersonal && isVisibilityPath(path)) {
     return {
       title: `${visibilityPage.title} · protu.lv`,
@@ -505,6 +537,7 @@ export const prerenderPaths = isPersonal
       ...allPosts.map((p) => postHref(p.slug)),
       ...landings.map((l) => landingHref(l.slug)),
       VISIBILITY_PATH,
+      GUESTHOUSE_PATH,
     ]
 
 /** Gadījuma izpētes nav iepriekšrenderētas (tās lasa ekrāna platumu jau pirmajā renderī), bet tām ir
@@ -546,6 +579,7 @@ export function sitemapXml() {
         ...publishedPosts.map((p) => ({ path: postHref(p.slug), lastmod: p.updated ?? p.date })),
         ...landings.map((l) => ({ path: landingHref(l.slug), lastmod: l.updated })),
         { path: VISIBILITY_PATH, lastmod: undefined },
+        { path: GUESTHOUSE_PATH, lastmod: undefined },
       ]
   const blogEntries = blogPaths.map(
     ({ path, lastmod }) => `  <url>
