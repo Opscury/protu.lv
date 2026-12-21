@@ -198,16 +198,19 @@ function animal(g, c, f) {
 
 const CALM = { mood: 'calm', look: [0, 0], blink: false };
 
-/** The customer in world units (1000 wide). `sway(i)` bends strand i sideways. */
-export function drawCustomer(g, c, H, cut, face = CALM, sway = null) {
-  const width = c.hairWidth ?? 5.2;
+export const HAIR_WIDTH = 5.2;
+
+/** The customer in world units (1000 wide). `sway(i)` bends strand i sideways.
+ *  `paint(front)` replaces the hair drawing (the page does it on the graphics card). */
+export function drawCustomer(g, c, H, cut, face = CALM, sway = null, paint = null) {
+  const width = HAIR_WIDTH;
   chair(g); cape(g, c);
-  hairLayer(g, c, H, cut, 0, sway, width);
+  if (paint) paint(false); else hairLayer(g, c, H, cut, 0, sway, width);
   neck(g, c);
   g.save();
   if (face.dy) g.translate(0, face.dy);
   (c.species ? animal : person)(g, c, face);
-  for (let l = 1; l < LAYERS; l++) hairLayer(g, c, H, cut, l, sway, width);
+  if (paint) paint(true); else for (let l = 1; l < LAYERS; l++) hairLayer(g, c, H, cut, l, sway, width);
   if (face.mood === 'nervous') {
     g.fillStyle = '#58b7e8'; const x = CX + c.head.rx * 0.78, y = CY - c.head.ry * 0.3;
     g.beginPath(); g.moveTo(x, y - 24); g.quadraticCurveTo(x + 17, y + 4, x, y + 8); g.quadraticCurveTo(x - 17, y + 4, x, y - 24); g.fill();

@@ -149,7 +149,7 @@ const wall = () => (wallCache ??= fs.readdirSync(DATA).filter((f) => f.endsWith(
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
 const page = fs.readFileSync(path.join(ROOT, 'site/index.html'), 'utf8');
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const BUILD = crypto.createHash('sha256').update(['site/app.js', 'site/style.css', 'shared/hair.js', 'shared/draw.js', 'shared/cast.js', 'shared/text.js'].map((f) => fs.readFileSync(path.join(ROOT, f))).join('')).digest('hex').slice(0, 10);
+const BUILD = crypto.createHash('sha256').update(['site/app.js', 'site/strands.js', 'site/style.css', 'shared/hair.js', 'shared/draw.js', 'shared/cast.js', 'shared/text.js'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('')).digest('hex').slice(0, 10);
 
 function html(lang, day, n) {
   const T = TEXT[lang];

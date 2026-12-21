@@ -1,6 +1,7 @@
 import { CAST, lineFor } from '../shared/cast.js';
 import { K, CX, CY, MAX_BLADE, growHair, freshCut, applySnip, preview, balance, lengthLeft, unpackCut, cleanSnip } from '../shared/hair.js';
-import { drawCustomer, drawRoom, drawPortrait, INK, PAPER } from '../shared/draw.js';
+import { drawCustomer, drawRoom, drawPortrait, INK, PAPER, HAIR_WIDTH } from '../shared/draw.js';
+import { makeStrands } from './strands.js';
 import { TEXT } from '../shared/text.js';
 
 const lang = document.documentElement.lang === 'lv' ? 'lv' : 'en', T = TEXT[lang];
@@ -17,7 +18,7 @@ $('share').textContent = T.share; $('save').textContent = T.save; canvas.setAttr
 $('lang').textContent = lang === 'lv' ? 'EN' : 'LV'; $('lang').href = lang === 'lv' ? '/en/' : '/lv/'; $('lang').hreflang = lang === 'lv' ? 'en' : 'lv';
 
 // ---- State ----
-let S = null, C, H, cut, off, vel;
+let S = null, C, H, cut, off, vel, strands = null;
 let mode = 'wait'; // wait | aim | placed | cutting | done
 let aim = null, doomed = [], result = null;
 let queue = [], ghost = null, pieces = [], flash = 0, pointer = null, hold = 0, jump = 0, jumpV = 0;
@@ -31,7 +32,7 @@ async function load(why = '?poll') {
   S = await r.json();
   S.end = Date.now() + S.left * 1000;
   C = CAST[S.id];
-  if (!H || H.id !== S.id) { H = growHair(S.id, C); H.id = S.id; off = new Float32Array(H.n); vel = new Float32Array(H.n); }
+  if (!H || H.id !== S.id) { H = growHair(S.id, C); H.id = S.id; off = new Float32Array(H.n); vel = new Float32Array(H.n); strands = makeStrands(H, C); }
   cut = unpackCut(Uint8Array.from(atob(S.cut), (c) => c.charCodeAt(0)));
   queue = queue.filter((q) => q.n > S.n);
 }
@@ -210,7 +211,7 @@ function land(q, mine) {
   if (mine) setTimeout(showDone, 900);
 }
 function dropHair(before, hits) {
-  const every = Math.ceil(hits.length / 240);
+  const every = Math.ceil(hits.length / 170);
   hits.forEach(([i, f], h) => {
     if (h % every) return;
     const pts = slice(i, f, before[i]);
@@ -244,14 +245,13 @@ function scissors(s, open, alpha = 1) {
 }
 
 // ---- Every frame ----
-let last = 0, blinkAt = 2, blink = 0, idle = [0, 0], idleAt = 0, slow = 0, skip = false;
+let last = 0, blinkAt = 2, blink = 0, idle = [0, 0], idleAt = 0, skip = false;
 function frame(now) {
   requestAnimationFrame(frame);
   if (!S || document.hidden || $('wall').open) { last = now; return; }
-  // Weak phones draw every second frame when nothing much happens.
-  if (slow > 14 && !ghost && !pieces.length && !anchor && (skip = !skip)) return;
+  // Without a graphics card drawing the hair is slow, so every second frame when nothing much happens.
+  if (!strands && !ghost && !pieces.length && !anchor && (skip = !skip)) return;
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016), t = now / 1000; last = now;
-  const began = performance.now();
   if (dirtyLayout) layout();
   if (!anchor) for (const k of ['s', 'x', 'y']) view[k] += (aimView[k] - view[k]) * Math.min(1, dt * 9);
   nextSnip(now);
@@ -284,13 +284,17 @@ function frame(now) {
   drawRoom(g, view.w, view.h, view.y + 700 * view.s);
   g.translate(view.x, view.y); g.scale(view.s, view.s);
   const wind = still.matches ? 0 : FEEL.wind * (1 - hold);
+  const mark = S.id === 'santa' || S.id === 'maija' || S.id === 'ojars' ? INK : PAPER;
+  if (strands?.lost()) strands = makeStrands(H, C);
+  strands?.begin({ cut, off, doomed: aim ? doomed : [], mark, w: canvas.width, h: canvas.height, x: view.x * view.dpr, y: view.y * view.dpr, s: view.s * view.dpr, wind, phase: t * FEEL.windSpeed, loose: 1 - hold * 0.9, width: HAIR_WIDTH });
   drawCustomer(g, C, H, cut, { mood, look, blink: blink > 0 && flash <= 0, dy: jump },
-    (i) => off[i] * (1 - hold * 0.9) + (wind ? wind * Math.sin(t * FEEL.windSpeed + H.px[i * K] * 0.012 + (i % 7) * 0.12) : 0));
+    (i) => off[i] * (1 - hold * 0.9) + (wind ? wind * Math.sin(t * FEEL.windSpeed + H.px[i * K] * 0.012 + (i % 7) * 0.12) : 0),
+    strands && ((front) => { const c = strands.paint(front, front ? jump : 0); g.save(); g.resetTransform(); g.drawImage(c, 0, 0); g.restore(); }));
 
-  if (aim && doomed.length) {
+  if (!strands && aim && doomed.length) {
     g.beginPath();
     for (const [i, f] of doomed) { const p = slice(i, f, cut[i]); g.moveTo(p[0][0], p[0][1]); for (let k = 1; k < p.length; k++) g.lineTo(p[k][0], p[k][1]); }
-    g.globalAlpha = 0.5; g.lineWidth = 5; g.strokeStyle = S.id === 'santa' || S.id === 'maija' || S.id === 'ojars' ? INK : PAPER; g.stroke(); g.globalAlpha = 1;
+    g.globalAlpha = 0.5; g.lineWidth = 5; g.strokeStyle = mark; g.stroke(); g.globalAlpha = 1;
   }
   g.lineWidth = 5; g.lineCap = 'round';
   for (const p of pieces) {
@@ -307,7 +311,6 @@ function frame(now) {
     const u = (now - ghost.t) / (ghost.mine ? 260 : 620);
     scissors(ghost.q, u < 1 ? 0.34 * (1 - Math.max(0, u - 0.5) * 2) : 0, u < 1 ? Math.min(1, u * 3) : Math.max(0, 1 - (u - 1) / 0.7));
   }
-  slow += (performance.now() - began - slow) * 0.05;
 }
 
 // ---- Sound: two blades and a click, made on the spot ----
