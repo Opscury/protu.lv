@@ -183,6 +183,14 @@ function GuesthousePage() {
             <p>Sezonas cenas ieliekam uzreiz visam gadam. Kad kaut kas mainās, atrakstiet man: neliels labojums maksā €{prices.edit}.</p>
           </details>
           <details>
+            <summary>Ko darīt ar ārzemnieku deklarācijām?</summary>
+            <p>
+              Ārzemniekiem tās jāaizpilda arī tad, ja rezervē tieši. Tam taisu atsevišķu rīku,{' '}
+              <a href="https://viesi.protu.lv/">Viesu lapu</a>: viesis aizpilda un paraksta telefonā. Tur ir arī tukša
+              veidlapa izdrukai.
+            </p>
+          </details>
+          <details>
             <summary>Vai esat jau taisījis lapu viesu namam?</summary>
             <p>Vēl ne. Tāpēc uztaisīju strādājošu paraugu, ko varat izmēģināt pirms rakstāt. Citi mani darbi ir pakalpojumu lapā.</p>
           </details>
