@@ -29,3 +29,6 @@ dist-viesunams
 # Impeccable design tooling (mockups, review captures, build state)
 .impeccable/
 __pycache__
+
+# spele/ (muzeju spēles): uzbūvētais
+spele/dist

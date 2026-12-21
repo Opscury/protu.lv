@@ -1,0 +1,4 @@
+@font-face{font-family:Grenze;src:url(fonts/grenze-gotisch-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Grenze;src:url(fonts/grenze-gotisch-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+02BB-02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+02BB-02DC,U+2000-206F,U+20AC,U+2122}

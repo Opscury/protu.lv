@@ -1,0 +1,41 @@
+/* ── /speles-muzejiem/: pirmajā skatā divi telefoni ar pašu spēli un QR, ar ko to atver ── */
+
+.mus-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1rem, 3vw, 2rem) 0 clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--rule);
+}
+.mus-title { margin: 0; font-size: clamp(2.25rem, 4.6vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+.mus-lead { max-width: 46ch; margin: 1.5rem 0 0; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.45; text-wrap: pretty; }
+.mus-p { max-width: 62ch; margin: 0 0 1.5rem; font-size: 1.0625rem; line-height: 1.55; }
+
+.mus-try { display: flex; gap: 1.25rem; align-items: center; margin-top: 2rem; }
+.mus-try img { flex: none; border-radius: 0.6rem; }
+.mus-try p { max-width: 32ch; margin: 0 0 0.9rem; line-height: 1.45; }
+
+.mus-phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.75rem, 1.5vw, 1.25rem); align-items: start; }
+.mus-phones img { display: block; width: 100%; height: auto; border: 0.35rem solid #26272e; border-radius: 1.5rem; }
+.mus-phones img + img { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+
+.mus-types { display: grid; margin: 0; }
+.mus-types > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0.25rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.mus-types > div:first-child { padding-top: 0; border-top: 0; }
+.mus-types dt { font-size: 1.125rem; font-weight: 650; letter-spacing: -0.02em; }
+.mus-types dd { max-width: 48ch; margin: 0; line-height: 1.5; color: var(--muted); }
+
+.site-protu .mus-second { border: 1.5px solid rgb(255 255 255 / 0.22); }
+.site-protu .mus-second:hover { border-color: rgb(var(--light) / 0.9); color: var(--accent-ink); }
+.mus-shot img { display: block; width: 100%; height: auto; margin-top: 1.75rem; border-radius: 0.6rem; }
+.mus-from { font-size: 1.125rem; }
+.mus .svc-price { margin: 0 0 1.5rem; }
+.mus .svc-cta-note { max-width: 62ch; margin: 1.5rem 0; }
+
+@media (max-width: 52rem) {
+  .mus-head { grid-template-columns: minmax(0, 1fr); }
+  /* Telefonā QR ar to pašu telefonu nenoskenēs: paliek poga. */
+  .mus-try img, .mus-desk { display: none; }
+  .mus-types > div { grid-template-columns: minmax(0, 1fr); }
+}
