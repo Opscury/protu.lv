@@ -71,7 +71,7 @@ export function tile(month, days) {
   return rank
 }
 
-const DAY = 864e5
+const DAY = 864e5, MAX_GAP = 10
 export const toDate = (iso) => new Date(iso + 'T00:00:00Z')
 export const iso = (d) => d.toISOString().slice(0, 10)
 export const addDays = (s, n) => iso(new Date(+toDate(s) + n * DAY))
@@ -87,9 +87,10 @@ export function yearRows(place, start) {
   }
   let last = n - 1
   while (last >= 0 && rows[last].t == null) last--
-  // A day without a reading gets the straight line between its neighbours, and is marked.
+  // A short hole gets the straight line between its neighbours, and is marked. A longer one stays a hole.
   for (let i = 0; i <= last; i++) if (rows[i].t == null) {
     let b = i; while (rows[b].t == null) b++
+    if (b - i > MAX_GAP) { i = b; continue }
     const A = i ? rows[i - 1].t : rows[b].t, B = rows[b].t
     for (let k = i; k < b; k++) { rows[k].t = A + ((B - A) * (k - i + 1)) / (b - i + 1); rows[k].filled = true }
     i = b

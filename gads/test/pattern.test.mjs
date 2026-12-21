@@ -16,6 +16,8 @@ test('a hole is filled between its neighbours and marked, the future stays empty
   const p = place(300, () => 0); p.t[10] = null; p.t[9] = 0; p.t[11] = 40
   const r = P.yearRows(p, '2023-01-01')
   assert.equal(r[10].t, 2); assert.ok(r[10].filled); assert.ok(!r[9].filled)
+  for (let i = 100; i < 120; i++) p.t[i] = null
+  assert.equal(P.yearRows(p, '2023-01-01')[110].v, null)
   assert.equal(r[300].v, null); assert.equal(P.stitch(r[300], 0), -1)
 })
 test('warmer days never use a colder yarn', () => {

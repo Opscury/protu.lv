@@ -38,6 +38,7 @@ function knit(rows, colors) {
   return c
 }
 
+const reach = (rows) => { let i = rows.length; while (i && rows[i - 1].v == null) i--; return i } // rows up to the needle, holes included
 const mirror = (x, s) => CX + s * x
 function bodyPath(H) {
   const p = new Path2D(), b = TOP + H
@@ -65,7 +66,7 @@ function ribs(x, x0, y0, w, h, color, step = 9) {
 
 /** The whole garment. `upto`: how many rows are on the needles so far. */
 function garment(tex, rows, colors, upto = rows.length) {
-  const n = rows.length, H = 1095, sy = H / (n * CH), done = Math.min(upto, rows.filter((r) => r.v != null).length)
+  const n = rows.length, H = 1095, sy = H / (n * CH), done = Math.min(upto, reach(rows))
   const c = canvas(VW, VH), x = c.getContext('2d'), trim = colors[0], ink = getComputedStyle(document.documentElement).getPropertyValue('--ink')
   const top = H * (1 - done / n), L = 905, whole = done === n
   const ghost = (path) => { x.save(); x.setLineDash([3, 9]); x.lineWidth = 3; x.lineCap = 'round'; x.strokeStyle = ink; x.globalAlpha = .5; x.stroke(path); x.restore() }
@@ -116,7 +117,7 @@ function show() {
   main.width = Math.min(w, VW); main.height = Math.round((main.width * VH) / VW)
   const x = main.getContext('2d'), k = main.width / VW
   x.imageSmoothingQuality = 'high'; x.drawImage(S.full, 0, 0, main.width, main.height)
-  const r = S.rows[S.row]; if (!r || r.v == null || anim) return
+  const r = S.rows[S.row]; if (!r || anim) return
   const y = TOP + 1095 * (1 - (S.row + .5) / S.rows.length)
   x.scale(k, k); x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink')
   // A stitch marker on each side of the row.
@@ -139,7 +140,7 @@ function stitches(cv, cols, rowsN, at, cw, ch) { // big stitches; at(col, rowFro
 function read() {
   const r = S.rows[S.row]; if (!r) return
   const col = yarns(), i = daysBetween(S.place.start, r.date), b = S.place.borrowed.find(([a, n]) => i >= a && i < a + n)
-  $('read').textContent = `${day(r.date)}: ${deg(r.t)}`
+  $('read').textContent = `${day(r.date)}: ${r.t == null ? T.none : deg(r.t)}`
   if (r.filled) $('read').textContent += ` (${T.gap})`
   else if (b) $('read').textContent += ` (${T.from} ${nameOf(b[2])})`
   $('row').value = S.row; $('row').setAttribute('aria-valuetext', $('read').textContent)
@@ -183,7 +184,7 @@ async function render(animate) {
   $('start').value = S.start
   $('prev').disabled = shift(-1) < p.start; $('next').disabled = shift(1) > latestStart
   S.rows = yearRows(p, S.start); dye()
-  const done = S.rows.filter((r) => r.v != null), n = S.rows.length
+  const done = S.rows.filter((r) => r.v != null), n = S.rows.length, upto = reach(S.rows)
   const real = done.filter((r) => !r.filled)
   const cold = real.reduce((a, r) => (r.t < a.t ? r : a)), hot = real.reduce((a, r) => (r.t > a.t ? r : a))
   for (const [id, r] of [['cold', cold], ['hot', hot]]) { $(id).textContent = `${day(r.date)}, ${deg(r.t)}`; $(id).onclick = () => { S.row = S.rows.indexOf(r); read() } }
@@ -193,7 +194,8 @@ async function render(animate) {
   const notes = []
   if (early) notes.push(T.early.replace('{d}', p.start.slice(0, 4)))
   if (lent.length) notes.push(T.borrowed.replace('{n}', lent.reduce((s, [k]) => s + k, 0)).replace('{p}', [...new Set(lent.map(([, id]) => nameOf(id)))].join(', ')))
-  if (done.length < n) notes.push(T.unfinished.replace('{a}', done.length).replace('{b}', n))
+  if (done.length < upto) notes.push(T.hole.replace('{n}', upto - done.length))
+  if (upto < n) notes.push(T.unfinished.replace('{a}', upto).replace('{b}', n))
   $('note').textContent = notes.join(' ')
   if (early) {
     const near = [places.find((x) => x.id === S.id)?.near, 'riga'].find((id) => id && id !== S.id && places.find((x) => x.id === id && x.from <= early))
@@ -203,7 +205,7 @@ async function render(animate) {
       $('note').append(b)
     }
   }
-  $('row').max = done.length - 1; S.row = S.rows.indexOf(hot)
+  $('row').max = upto - 1; S.row = S.rows.indexOf(hot)
   history.replaceState(null, '', query())
   const tex = knit(S.rows, yarns()), col = yarns()
   cancelAnimationFrame(anim); anim = 0
@@ -211,7 +213,7 @@ async function render(animate) {
     const t0 = performance.now(), ms = 1500
     const tick = (now) => {
       const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3
-      S.full = garment(tex, S.rows, col, Math.round(e * done.length)); anim = k < 1 ? requestAnimationFrame(tick) : 0
+      S.full = garment(tex, S.rows, col, Math.round(e * upto)); anim = k < 1 ? requestAnimationFrame(tick) : 0
       if (anim) show(); else read()
     }
     S.full = garment(tex, S.rows, col, 0); anim = requestAnimationFrame(tick)
