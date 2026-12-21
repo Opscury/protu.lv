@@ -49,7 +49,7 @@ function pickSize(list, W, H, dpr) {
     const cell = Math.floor(Math.min(W / w, H / h))
     if (cell / dpr < 1.3 && s !== '0') continue
     const area = cell * cell * w * h
-    if (area >= top * 1.02) { top = area; best = s }
+    if (area >= top * 0.85) { top = Math.max(top, area); best = s } // finer grain wins unless the picture gets much smaller
   }
   return best
 }
