@@ -1,4 +1,5 @@
 import type { Lang, Localized } from '../types'
+import { GUESTHOUSE_PATH, prices as guesthousePrices } from './guesthouse'
 import { prices as visibilityPrices, VISIBILITY_PATH } from './visibility'
 
 /** Pakalpojumi: /pakalpojumi/ un /pakalpojumi/<slug>/. Dati vienuviet, komponentes tikai attēlo. */
@@ -71,6 +72,17 @@ export type PriceRow = Pick<Service, 'slug' | 'problem' | 'scope' | 'cardPrice'>
 
 /** Piedāvājumi ar savu lapu ārpus /pakalpojumi/. Pievieno tikai tad, kad lapa ir tiešsaistē. */
 export const offers: PriceRow[] = [
+  {
+    slug: 'viesu-namam',
+    href: GUESTHOUSE_PATH,
+    lvOnly: true,
+    problem: { lv: 'Viesi rezervē caur Booking, ne pie jums', en: 'Guests book through Booking, not with you' },
+    scope: {
+      lv: 'Viesu nama mājaslapa ar cenām, brīvajiem datumiem un rezervācijas pieprasījumu',
+      en: 'A guest house website with prices, free dates and a booking request',
+    },
+    cardPrice: { from: true, parts: [{ amount: guesthousePrices.request }] },
+  },
   {
     slug: 'mi-redzamiba',
     href: VISIBILITY_PATH,

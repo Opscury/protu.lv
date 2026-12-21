@@ -183,7 +183,7 @@ function App() {
     </section>
   )
   // protu.lv sākumlapa ir veidotāja vitrīna: kontaktforma tur, kur kāds nolīgst Valdi.
-  // Pakalpojumu pārskats beidzas ar e-pastu (viens skaidrs ceļš); forma ir pakalpojumu un darbu lapās.
+  // Pakalpojumu pārskatam ir sava skices forma (SketchForm); šī ir pakalpojumu un darbu lapās.
   const showContact = isPersonal || Boolean(service || caseId || visibility || guesthouse)
 
   return (
