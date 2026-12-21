@@ -2,7 +2,7 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import BeforeAfter from './BeforeAfter'
 import CostEstimate from './CostEstimate'
 import SketchForm from './SketchForm'
-import { FOLLOW_ON, serviceHref, services, servicesPage, type Price, type Service } from '../data/services'
+import { FOLLOW_ON, offers, serviceHref, services, servicesPage, type Price, type PriceRow } from '../data/services'
 import { metrics, shot, silva } from '../data/silva'
 import { meijuWork, works } from '../data/works'
 import { ui } from '../data/ui'
@@ -20,9 +20,9 @@ const ServiceLamp = lazy(() => import('./ServiceLamp'))
 const LampTuner = import.meta.env.MODE === 'development' ? lazy(() => import('./LampTuner')) : null
 
 const EMAIL = 'valdis@protu.lv'
-const projects = services.filter((s) => s.slug !== FOLLOW_ON)
-const followOn = services.find((s) => s.slug === FOLLOW_ON)
-const rows: Service[] = followOn ? [...projects, followOn] : projects
+const own: PriceRow[] = services.map((s) => ({ ...s, href: serviceHref(s.slug) }))
+/** Projects, then offers with their own page, then hosting, which goes with any of them. */
+const allRows = [...own.filter((r) => r.slug !== FOLLOW_ON), ...offers, ...own.filter((r) => r.slug === FOLLOW_ON)]
 
 /** "no €79 + €5/mēn": the words step back, the numbers carry the amber. */
 function Price({ price, lang, id }: { price: Price; lang: Lang; id: string }) {
@@ -46,6 +46,7 @@ type LampState = 'off' | 'on' | 'failed'
 function ServicesOverview({ lang }: { lang: Lang }) {
   const t = servicesPage
   const u = ui[lang]
+  const rows = allRows.filter((r) => lang === 'lv' || !r.lvOnly)
   const board = useRef<HTMLDivElement>(null)
   const litEl = useRef<HTMLElement | null>(null)
   const rowEls = useRef<(HTMLLIElement | null)[]>([])
@@ -196,7 +197,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
               >
                 <h2 className="svo-problem">
                   <a
-                    href={serviceHref(service.slug)}
+                    href={service.href}
                     onClick={onLinkClick}
                     aria-describedby={`${id}-scope ${id}-price`}
                   >

@@ -1,4 +1,5 @@
 import type { Lang, Localized } from '../types'
+import { prices as visibilityPrices, VISIBILITY_PATH } from './visibility'
 
 /** Pakalpojumi: /pakalpojumi/ un /pakalpojumi/<slug>/. Dati vienuviet, komponentes tikai attēlo. */
 
@@ -60,6 +61,28 @@ export const DOMAIN_YEAR = 15
 
 export const SERVICES_PATH = '/pakalpojumi/'
 export const serviceHref = (slug: string) => `${SERVICES_PATH}${slug}/`
+
+/** Rinda pārskata cenrādī: pakalpojums vai atsevišķa piedāvājuma lapa. */
+export type PriceRow = Pick<Service, 'slug' | 'problem' | 'scope' | 'cardPrice'> & {
+  href: string
+  /** Lapa ir tikai latviski: angļu pārskatā rindas nav. */
+  lvOnly?: boolean
+}
+
+/** Piedāvājumi ar savu lapu ārpus /pakalpojumi/. Pievieno tikai tad, kad lapa ir tiešsaistē. */
+export const offers: PriceRow[] = [
+  {
+    slug: 'mi-redzamiba',
+    href: VISIBILITY_PATH,
+    lvOnly: true,
+    problem: { lv: 'ChatGPT iesaka citus, ne jūs', en: 'ChatGPT recommends others, not you' },
+    scope: {
+      lv: 'Bez maksas pārbaudu, vai MI rīki jūs nosauc, un tad sakārtoju, ko var',
+      en: 'I check for free whether AI tools name you, then fix what can be fixed',
+    },
+    cardPrice: { parts: [{ amount: visibilityPrices.setup }] },
+  },
+]
 
 export const services: Service[] = [
   {
