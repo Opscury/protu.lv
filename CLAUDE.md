@@ -37,8 +37,3 @@ NODE_ENV=production is set in the Windows user environment, so `npm install` ski
 ## debesis/ (debesis.protu.lv, Dec 2026)
 
 - Own package, no framework: named houses of Latvia as a star map you write sentences with. Data rebuild and rules: `debesis/README.md`. Static files, nothing outside.
-
-## saule/ (saule.protu.lv, 22 Dec 2026)
-
-- Own package: true-scale solar system over Zemgale with the burned mill in Vilce as the Sun. Static, no keys, unlisted (noindex). One choice in `saule/src/sky.ts` (Earth on the Vilce hillfort on 24 June) sets scale and rotation; never tune planet spots by hand.
-- `saule/public/data/stops.json` covers up to 31 Dec 2027; rebuild before then (`saule/README.md`). The 26 MB base map is not in git.
