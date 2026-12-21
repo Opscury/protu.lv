@@ -21,6 +21,8 @@ const LIMIT: maplibregl.LngLatBoundsLike = [[25.2, 55.45], [27.9, 56.75]]
 type Props = {
   lang: Lang
   places: Place[]
+  /** Izvēlētie novadi, ar komatu: kad tie mainās, karte pietuvina to vietas. */
+  area: string
   stops: Place[]
   selected: Place | null
   line: [number, number][]
@@ -108,7 +110,7 @@ function picture(map: GlMap, stops: Place[]) {
   return canvas.toDataURL('image/jpeg', 0.9)
 }
 
-const MapView = forwardRef<MapHandle, Props>(function MapView({ lang, places, stops, selected, line, onSelect }, ref) {
+const MapView = forwardRef<MapHandle, Props>(function MapView({ lang, places, area, stops, selected, line, onSelect }, ref) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<GlMap | null>(null)
   const [ready, setReady] = useState(0)
@@ -221,6 +223,23 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ lang, places, st
       line.length ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } } : empty,
     )
   }, [line, ready])
+
+  // Novada izvēle: pietuvina tā vietas (arī iegulšanai ar ?novads=). Gatavu maršrutu neaiztiek.
+  const shownArea = useRef('')
+  const around = useRef({ places, stops })
+  useEffect(() => {
+    around.current = { places, stops }
+  })
+  useEffect(() => {
+    const map = mapRef.current
+    const now = around.current
+    if (!map || !ready || area === shownArea.current) return
+    shownArea.current = area
+    if (now.stops.length > 1 || !now.places.length) return
+    const b = new maplibregl.LngLatBounds()
+    now.places.forEach((p) => b.extend([p.lon, p.lat]))
+    map.fitBounds(area ? b : START, { padding: area ? 48 : 24, maxZoom: 12, animate: !calm(), duration: 700 })
+  }, [area, ready])
 
   // Maršruts mainījās: parāda to visu.
   useEffect(() => {

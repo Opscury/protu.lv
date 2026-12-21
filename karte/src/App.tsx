@@ -166,7 +166,7 @@ function Planner({ data }: { data: Data }) {
   return (
     <>
       <div className="app" data-big={bigMap || undefined}>
-        <MapView ref={mapRef} lang={lang} places={shown} stops={stopPlaces} selected={selected} line={points} onSelect={open} />
+        <MapView ref={mapRef} lang={lang} places={shown} area={s.novadi.join()} stops={stopPlaces} selected={selected} line={points} onSelect={open} />
 
         <main className="side">
           <header className="head">
