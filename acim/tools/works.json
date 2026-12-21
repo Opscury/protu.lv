@@ -1,9 +1,0 @@
-[
- {"id": "nave", "file": "nave.jpg", "crop": [0.03, 0.08, 0.74, 0.95], "local": 0.35, "gamma": 1.15},
- {"id": "cirks", "file": "cirks.jpg", "crop": [0.01, 0.01, 0.99, 0.99], "local": 0.2, "gamma": 1.5},
- {"id": "suns", "file": "suns.jpg", "crop": [0.03, 0.08, 0.97, 0.93], "local": 0.2, "gamma": 1.7},
- {"id": "smiekli", "file": "smiekli.jpg", "crop": [0.03, 0.02, 0.96, 0.8], "local": 0.0, "gamma": 2.0, "soft": 0.004, "invert": true},
- {"id": "princese", "file": "princese.jpg", "crop": [0.0, 0.0, 1, 0.99], "local": 0.0, "gamma": 2.6, "soft": 0.002},
- {"id": "strelnieks", "file": "strelnieks.jpg", "crop": [0.02, 0.04, 0.98, 0.96], "local": 0.0, "gamma": 2.0, "soft": 0.002, "invert": true},
- {"id": "udeni", "file": "udeni.jpg", "crop": [0.0, 0.0, 1, 1], "local": 0.0, "gamma": 1.5, "invert": true}
-]
