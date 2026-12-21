@@ -275,13 +275,26 @@
   background: linear-gradient(var(--rule), var(--rule)) top / 100% 1px no-repeat;
 }
 
-.svo-row-after .svo-problem {
+.svo-row-after .svo-problem,
+.svo-row-small .svo-problem {
   font-size: clamp(1.125rem, 1.7vw, 1.375rem);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
-.svo-row-after .svo-price { font-size: 0.9375rem; }
+.svo-row-after .svo-price,
+.svo-row-small .svo-price { font-size: 0.9375rem; }
+
+/* Grupas nosaukums: citam lasītājam domātas rindas zem mazo uzņēmumu cenrāža. */
+.svo-group {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem) 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.svo-row-small { padding-block: clamp(1.1rem, 2vw, 1.4rem); }
 
 /* Sadaļu galva: virsraksts pirmajā kolonnā, teksts otrajā un trešajā (kā sākumlapā). */
 .svo-sec-head {
@@ -791,6 +804,7 @@
     padding: 1.35rem 0.75rem;
   }
 
+  .svo-group { padding-inline: 0.75rem; }
   .svo-leader { display: none; }
   .svo-price { margin-top: 0.35rem; }
 }

@@ -397,6 +397,7 @@ The archive is the same board with one Joma select and closed cards ("noslēdzā
 - **Name each service by the problem**, in the visitor's words ("Uzņēmums ir tikai Facebook"), from `problem` in `src/data/services.ts`. The `scope` field says what I actually do, in one line. Prices come only from `services.ts` (`cardPrice`) and always read "no €X" plus that one-line scope.
 - **Price.** "no"/"from", "+" and "/mēn" are `--muted`. Each number is `--accent-ink`, tabular, and never wraps.
 - **Hosting is a follow-on**, not a fourth tier (`FOLLOW_ON = 'hostings'`). It comes last, after a gap and a 1px `--rule` line, at the smaller follow-on size, with its price at 0.9375rem.
+- **Museums and tourism** are a labelled group after hosting (`institutionOffers`), at the follow-on size, because a different reader needs them.
 - Under 40rem the leader goes away and the price drops under the scope line, with the chevron on its right.
 
 ### The lamp (signature)

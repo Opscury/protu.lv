@@ -1,5 +1,7 @@
 import type { Lang, Localized } from '../types'
 import { GUESTHOUSE_PATH, prices as guesthousePrices } from './guesthouse'
+import { MAPS_PATH, prices as mapsPrices } from './maps'
+import { MUSEUM_PATH, prices as museumPrices } from './museumGame'
 import { prices as visibilityPrices, VISIBILITY_PATH } from './visibility'
 
 /** Pakalpojumi: /pakalpojumi/ un /pakalpojumi/<slug>/. Dati vienuviet, komponentes tikai attēlo. */
@@ -93,6 +95,29 @@ export const offers: PriceRow[] = [
       en: 'I check for free whether AI tools name you, then fix what can be fixed',
     },
     cardPrice: { parts: [{ amount: visibilityPrices.setup }] },
+  },
+]
+
+/** Muzejiem un tūrisma iestādēm: cits lasītājs, tāpēc sava grupa cenrāža beigās. */
+export const institutionOffers: PriceRow[] = [
+  {
+    slug: 'interaktivas-kartes',
+    href: MAPS_PATH,
+    lvOnly: true,
+    problem: { lv: 'Apskates vietas ir sarakstā, ne kartē', en: 'Your sights are in a list, not on a map' },
+    scope: {
+      lv: 'Interaktīva karte jūsu lapā, ar maršrutu plānotāju, ja vajag',
+      en: 'An interactive map on your site, with a route planner if you need one',
+    },
+    cardPrice: { from: true, parts: [{ amount: mapsPrices.map }] },
+  },
+  {
+    slug: 'speles-muzejiem',
+    href: MUSEUM_PATH,
+    lvOnly: true,
+    problem: { lv: 'Muzeja darba lapa ir uz papīra', en: 'The museum worksheet is on paper' },
+    scope: { lv: 'Pārtaisu to par spēli telefonā', en: 'I turn it into a game on the phone' },
+    cardPrice: { from: true, parts: [{ amount: museumPrices.game }] },
   },
 ]
 
@@ -1061,6 +1086,7 @@ export const servicesPage = {
       },
     },
   ],
+  institutionsTitle: { lv: 'Muzejiem un tūrismam', en: 'For museums and tourism' },
   see: { lv: 'Skatīt', en: 'See' },
   all: { lv: 'Visi pakalpojumi', en: 'All services' },
   next: { lv: 'Nākamais pakalpojums', en: 'Next service' },

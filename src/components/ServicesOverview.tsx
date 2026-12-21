@@ -2,7 +2,7 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import BeforeAfter from './BeforeAfter'
 import CostEstimate from './CostEstimate'
 import SketchForm from './SketchForm'
-import { FOLLOW_ON, offers, serviceHref, services, servicesPage, type Price, type PriceRow } from '../data/services'
+import { FOLLOW_ON, institutionOffers, offers, serviceHref, services, servicesPage, type Price, type PriceRow } from '../data/services'
 import { metrics, shot, silva } from '../data/silva'
 import { meijuWork, works } from '../data/works'
 import { ui } from '../data/ui'
@@ -21,8 +21,15 @@ const LampTuner = import.meta.env.MODE === 'development' ? lazy(() => import('./
 
 const EMAIL = 'valdis@protu.lv'
 const own: PriceRow[] = services.map((s) => ({ ...s, href: serviceHref(s.slug) }))
-/** Projects, then offers with their own page, then hosting, which goes with any of them. */
-const allRows = [...own.filter((r) => r.slug !== FOLLOW_ON), ...offers, ...own.filter((r) => r.slug === FOLLOW_ON)]
+/** Projects, then offers with their own page, then hosting, which goes with any of them; institutions last. */
+const allRows = [
+  ...own.filter((r) => r.slug !== FOLLOW_ON),
+  ...offers,
+  ...own.filter((r) => r.slug === FOLLOW_ON),
+  ...institutionOffers,
+]
+const rowClass = (r: PriceRow) =>
+  r.slug === FOLLOW_ON ? 'svo-row svo-row-after' : institutionOffers.includes(r) ? 'svo-row svo-row-small' : 'svo-row'
 
 /** "no €79 + €5/mēn": the words step back, the numbers carry the amber. */
 function Price({ price, lang, id }: { price: Price; lang: Lang; id: string }) {
@@ -185,32 +192,34 @@ function ServicesOverview({ lang }: { lang: Lang }) {
           {rows.map((service, i) => {
             const id = `svo-${service.slug}`
             return (
-              <li
-                key={service.slug}
-                ref={(el) => {
-                  rowEls.current[i] = el
-                }}
-                className={service.slug === FOLLOW_ON ? 'svo-row svo-row-after' : 'svo-row'}
-                data-lit={lit === i || undefined}
-                onPointerEnter={(e) => e.pointerType === 'mouse' && light(i)}
-                onFocus={() => light(i)}
-              >
-                <h2 className="svo-problem">
-                  <a
-                    href={service.href}
-                    onClick={onLinkClick}
-                    aria-describedby={`${id}-scope ${id}-price`}
-                  >
-                    {service.problem[lang]}
-                  </a>
-                </h2>
-                <span className="svo-leader" aria-hidden="true" />
-                <Price price={service.cardPrice} lang={lang} id={`${id}-price`} />
-                <p className="svo-scope" id={`${id}-scope`}>
-                  {service.scope[lang]}
-                </p>
-                <span className="svo-go" aria-hidden="true" />
-              </li>
+              <Fragment key={service.slug}>
+                {service === institutionOffers[0] && <li className="svo-group">{t.institutionsTitle[lang]}</li>}
+                <li
+                  ref={(el) => {
+                    rowEls.current[i] = el
+                  }}
+                  className={rowClass(service)}
+                  data-lit={lit === i || undefined}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && light(i)}
+                  onFocus={() => light(i)}
+                >
+                  <h2 className="svo-problem">
+                    <a
+                      href={service.href}
+                      onClick={onLinkClick}
+                      aria-describedby={`${id}-scope ${id}-price`}
+                    >
+                      {service.problem[lang]}
+                    </a>
+                  </h2>
+                  <span className="svo-leader" aria-hidden="true" />
+                  <Price price={service.cardPrice} lang={lang} id={`${id}-price`} />
+                  <p className="svo-scope" id={`${id}-scope`}>
+                    {service.scope[lang]}
+                  </p>
+                  <span className="svo-go" aria-hidden="true" />
+                </li>
+              </Fragment>
             )
           })}
         </ul>
