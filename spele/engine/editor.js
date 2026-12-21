@@ -212,7 +212,8 @@ function download() {
 const frame = h('iframe', { title: 'Spēles priekšskatījums' })
 function refresh() {
   const t = quest.tasks.find((x) => x.id === open)
-  frame.src = `./?melnraksts=${Date.now()}#${t ? t.id : open === 'karte' ? 'karte' : ''}`
+  const at = t ? t.id : open === 'karte' ? 'karte' : ''
+  frame.src = `./?melnraksts=${Date.now()}${at && `#${at}`}` // tukšs «#» patītu visu redaktoru uz leju
 }
 const st = h('p', { class: 'state', role: 'status' })
 function status() { st.textContent = dirty ? 'Labojumi saglabāti šajā pārlūkā.' : 'Redzat to pašu, ko apmeklētāji.' }

@@ -53,7 +53,7 @@ function show(...nodes) {
   cleanup(); cleanup = () => {}
   app.replaceChildren(...nodes.flat().filter(Boolean))
   scrollTo(0, 0)
-  app.querySelector('h1')?.focus({ preventScroll: true })
+  if (!PREVIEW) app.querySelector('h1')?.focus({ preventScroll: true }) // redaktorā fokuss paliek laukā, ko raksta
 }
 const title = (text, cls) => h('h1', { tabindex: '-1', class: cls }, text)
 const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash }
