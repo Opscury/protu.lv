@@ -32,6 +32,3 @@ __pycache__
 
 # spele/ (muzeju spēles): uzbūvētais
 spele/dist
-
-# gads/ (gads.protu.lv): uzbūvētais
-gads/dist
