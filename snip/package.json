@@ -1,0 +1,11 @@
+{
+  "name": "onesnip",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "SNIP_DATA=.data node server/server.js",
+    "test": "node --test test/hair.test.js test/server.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "@napi-rs/canvas": "^0.1.65" }
+}
