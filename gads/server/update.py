@@ -154,7 +154,7 @@ def main():
         if p[0] not in record: continue
         try:
             a, b, note = build(p, out, record)
-            old[p[0]] = {"id": p[0], "lv": p[1], "en": p[2], "group": p[3], "from": a, "to": b}
+            old[p[0]] = {"id": p[0], "lv": p[1], "en": p[2], "group": p[3], "from": a, "to": b, "near": p[6][0] if len(p) > 6 else None}
             print(p[0], a, b, note, flush=True)
         except Exception as e: bad += 1; print(p[0], "FAILED", repr(e), flush=True)
     write(os.path.join(out, "places.json"), [old[q[0]] for q in places if q[0] in old])

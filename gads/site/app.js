@@ -175,7 +175,9 @@ async function render(animate) {
   S.place = p
   const last = addDays(p.start, p.t.length - 1), latestStart = addDays(last, -30)
   $('start').min = p.start; $('start').max = latestStart
-  if (S.start < p.start) S.start = `${+p.start.slice(0, 4) + (S.start.slice(5) < p.start.slice(5) ? 1 : 0)}${S.start.slice(4)}`
+  // Asked for a time before this station's record: say so and offer the neighbour that did measure then.
+  let early = null
+  if (S.start < p.start) { early = S.start; S.start = `${+p.start.slice(0, 4) + (S.start.slice(5) < p.start.slice(5) ? 1 : 0)}${S.start.slice(4)}` }
   if (S.start > latestStart) S.start = latestStart.slice(0, 4) + '-01-01'
   if (S.start > latestStart) S.start = +latestStart.slice(0, 4) - 1 + '-01-01'
   $('start').value = S.start
@@ -189,9 +191,18 @@ async function render(animate) {
   if (done.length === n) $('mean').textContent = deg(done.reduce((a, r) => a + r.t, 0) / n)
   const a = daysBetween(p.start, S.start), lent = p.borrowed.map(([i, k, id]) => [Math.min(i + k, a + n) - Math.max(i, a), id]).filter(([k]) => k > 0)
   const notes = []
+  if (early) notes.push(T.early.replace('{d}', p.start.slice(0, 4)))
   if (lent.length) notes.push(T.borrowed.replace('{n}', lent.reduce((s, [k]) => s + k, 0)).replace('{p}', [...new Set(lent.map(([, id]) => nameOf(id)))].join(', ')))
   if (done.length < n) notes.push(T.unfinished.replace('{a}', done.length).replace('{b}', n))
   $('note').textContent = notes.join(' ')
+  if (early) {
+    const near = [places.find((x) => x.id === S.id)?.near, 'riga'].find((id) => id && id !== S.id && places.find((x) => x.id === id && x.from <= early))
+    if (near) {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: T.earlier.replace('{p}', nameOf(near)).replace('{d}', day(early)) })
+      b.onclick = () => { S.id = near; S.start = early; $('place').value = near; render(true) }
+      $('note').append(b)
+    }
+  }
   $('row').max = done.length - 1; S.row = S.rows.indexOf(hot)
   history.replaceState(null, '', query())
   const tex = knit(S.rows, yarns()), col = yarns()
@@ -268,7 +279,7 @@ document.querySelector('.lang').addEventListener('click', (e) => { e.currentTarg
 
 fetch('/dati/places.json').then((r) => r.json()).then((list) => {
   places = list
-  const by = (g) => list.filter((p) => p.group === g).sort((a, b) => nameOf(a.id).localeCompare(nameOf(b.id), T.locale)).map((p) => `<option value="${p.id}">${nameOf(p.id)}</option>`).join('')
+  const by = (g) => list.filter((p) => p.group === g).sort((a, b) => nameOf(a.id).localeCompare(nameOf(b.id), T.locale)).map((p) => `<option value="${p.id}">${nameOf(p.id)} (${T.since.replace('{y}', p.from.slice(0, 4))})</option>`).join('')
   $('place').innerHTML = `<optgroup label="${T.lvGroup}">${by('LV')}</optgroup><optgroup label="${T.wGroup}">${by('W')}</optgroup>`
   const q = new URLSearchParams(location.search)
   if (list.some((p) => p.id === q.get('v'))) S.id = q.get('v')

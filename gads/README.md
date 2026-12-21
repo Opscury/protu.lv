@@ -12,7 +12,7 @@ One knitted row = one day. The day's temperature picks between two neighbouring 
 - Build `node gads/build.mjs`, preview `node gads/test/serve.mjs <data folder>`, tests `node --test gads/test/pattern.test.mjs`.
 - Deploy: `C:\Users\nikit\server-setup\deploy-gads.ps1`. First setup: `setup-gads.sh`. Data lives in `/srv/gads/data`, outside the releases.
 - Data: NOAA GHCN-Daily and GHCNh, both CC0, so commercial use is fine (Open-Meteo's free API is not). Timer `gads-update` runs at 03:40; log: `journalctl -u gads-update`. New place = a line in `places.json`: id, LV name, EN name, group, daily stations, [hourly station, first year], neighbours to borrow long gaps from.
-- Many Latvian stations have no public readings for 1975–76 and 1992–2008. Those days come from a neighbour and the page says so.
+- NOAA has whole days for only a few Latvian stations before 2009 (Rīga, Liepāja, Daugavpils, Gulbene, Kolka, Ainaži). A place starts at its first year with 330 own days; later gaps of a week or more come from a neighbour, and the page says so. Asking for an earlier date offers the neighbour.
 - Yarn colours are Printful's 36 knitwear yarns, at most 4 per sweater.
 
 ## Before the first sale

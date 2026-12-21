@@ -72,3 +72,4 @@ footer{padding-top:clamp(3rem,7vw,6rem);padding-bottom:2.5rem;font-size:.95rem}
 }
 @media(prefers-reduced-motion:reduce){html{transition:none}}
 .facts div[hidden]{display:none}
+#note button{display:block;margin-top:.6rem;min-height:2.75rem}
