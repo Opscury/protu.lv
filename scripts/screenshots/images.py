@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 
 GROUND = (18, 19, 24)  # #121318, the site's ground
 MAX_BYTES = 200_000
-SHOTS = [("ob2", "steps-1-add"), ("look", "steps-2-look"), ("live", "steps-3-live"), ("edit", "steps-4-edit")]
+SHOTS = [("look", "steps-2-look"), ("live", "steps-3-live"), ("edit", "steps-4-edit")]
 PROVENANCE = (
     "Screenshot of the real Protu lapas editor (protu-lapas {rev}, local dev run, DEBUG) at 1440x900 "
     "(phone view of the live site at 390x844). Invented person Rasa Dzērvīte; the paintings are the "

@@ -12,6 +12,7 @@ In English: protu.lv is a Latvian tool for creatives. A free portfolio site plus
 - [Dizainera portfolio](https://protu.lv/portfolio-dizainerim/)
 - [Arhitekta portfolio un A3 PDF](https://protu.lv/portfolio-arhitektam/)
 - [Portfolio PDF pieteikumam](https://protu.lv/portfolio-pdf/): konkursiem, rezidencēm un studijām
+- [Pamēģināt ar savām bildēm](https://mans.protu.lv/pameginat/): bez konta, bildes paliek pārlūkā
 - [Izveidot lapu](https://mans.protu.lv/): redaktors, latviski
 
 ## Atvērtie konkursi

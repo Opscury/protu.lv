@@ -3,9 +3,10 @@ import type { CSSProperties } from 'react'
 import { currentOrientation, PORTRAIT_QUERY, RAYS_DEFAULTS } from '../lightRaysSettings'
 import RaysTuner from './RaysTuner'
 import { blogPage, postHref, publishedPosts } from '../data/blog'
-import { builder, BUILDER_SIGNUP } from '../data/builder'
+import { builder, builderTry, BUILDER_SIGNUP } from '../data/builder'
 import { SERVICES_PATH } from '../data/services'
 import { onLinkClick } from '../router'
+import { track } from '../track'
 import type { Lang } from '../types'
 import '../services.css'
 import '../builder.css'
@@ -162,9 +163,10 @@ function BuilderIntro({ lang }: Props) {
         <h1 id="bld-title" className="lt-title">
           {t.title[lang]}
         </h1>
-        <a className="lt-cta" href={BUILDER_SIGNUP}>
-          {t.cta[lang]}
+        <a className="lt-cta" href={builderTry(sample.lookSlug)} onClick={() => track('try', { place: 'hero' })}>
+          {t.tryCta[lang]}
         </a>
+        <p className="lt-try-note">{t.tryNote[lang]}</p>
 
         {/* Lente: vārds un viņa lapa kustas kopā; izvēlētais pāris nonāk gaismā. */}
         <div
@@ -339,9 +341,15 @@ function BuilderIntro({ lang }: Props) {
 
       <section className="bld-end" aria-labelledby="bld-end">
         <h2 id="bld-end">{t.endTitle[lang]}</h2>
-        <a className="action action-primary svc-cta" href={BUILDER_SIGNUP}>
-          {t.cta[lang]}
+        <a className="action action-primary svc-cta" href={builderTry(sample.lookSlug)} onClick={() => track('try', { place: 'end' })}>
+          {t.tryCta[lang]}
         </a>
+        <p className="bld-custom">
+          {t.tryNote[lang]}{' '}
+          <a className="bld-link" href={BUILDER_SIGNUP}>
+            {t.orSignup[lang]}
+          </a>
+        </p>
         <p className="bld-custom">
           {t.callsTitle[lang]}{' '}
           <a className="bld-link" href="/konkursi/">

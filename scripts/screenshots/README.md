@@ -55,7 +55,7 @@ Optional environment variables:
 
 | Output | Viewport | Shows |
 | --- | --- | --- |
-| `public/builder/steps-1-add.webp` | 1440×900 | Onboarding "Pievieno bildes" with five uploaded paintings |
+| `public/builder/steps-1-try.webp` | 1440×900 | /pameginat/ with five paintings, taken at 960×600, scale 1.5 |
 | `public/builder/steps-2-look.webp` | 1440×900 | Izskats page: the looks side by side with the phone preview |
 | `public/builder/steps-3-live.webp` | 1440×900 desktop + 390×844 phone (2×), composed on #121318 | The published site |
 | `public/builder/steps-4-edit.webp` | 1440×900 | Izskats with "Vairāk iestatījumu" open (layout, home page, type) |

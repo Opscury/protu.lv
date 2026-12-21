@@ -98,7 +98,7 @@ try {
   await p.getByRole('button', { name: 'Gleznas un grafika' }).click()
   await p.setInputFiles('#ob-files', [1, 2, 3, 4, 5].map((i) => join(IMGS, `glezna-${i}.jpg`)))
   await p.waitForFunction(() => document.querySelectorAll('.ob-photo.done').length === 5, null, { timeout: 90000 })
-  await shot('ob2')
+  await shot('ob2') // steps-1-try.webp is taken separately, from /pameginat/ (see README)
   await p.getByRole('button', { name: 'Tālāk' }).click()
   await p.fill('#ob-name', 'Rasa Dzērvīte')
   await p.fill('#ob-line', 'gleznotāja · Rīga')

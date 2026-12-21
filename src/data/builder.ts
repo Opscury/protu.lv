@@ -3,6 +3,8 @@ import type { Lang } from '../types'
 /** Protu lapas (portfolio veidotājs) dzīvo mans.protu.lv; protu.lv sākumlapa ir tā vitrīna. */
 export const BUILDER_URL = 'https://mans.protu.lv'
 export const BUILDER_SIGNUP = `${BUILDER_URL}/registreties/`
+/** Izmēģinājums ar savām bildēm, bez konta (protu-lapas: sites/tryout.py). `look`: izskata slug, piem., 'papirs'. */
+export const builderTry = (look?: string) => `${BUILDER_URL}/pameginat/${look ? `?izskats=${look}` : ''}`
 export const BUILDER_LOGIN = `${BUILDER_URL}/ieiet/`
 export const BUILDER_TERMS = `${BUILDER_URL}/noteikumi/`
 export const BUILDER_PRIVACY = `${BUILDER_URL}/privatums/`
@@ -27,6 +29,8 @@ export type Sample = {
   address: string
   person: string
   look: T
+  /** Izskata slug redaktorā: izmēģinājums atveras ar to pašu izskatu. */
+  lookSlug: string
   caption: T
   /** Pieteikuma PDF: lappušu skaits, izmērs un faila lielums, kā tos uzrāda ģenerētais fails. */
   pdfPages: number
@@ -46,6 +50,7 @@ export const builder = {
       address: 'marta-zvirgzde.protu.lv',
       person: 'Marta Zvirgzde',
       look: { lv: 'Papīrs', en: 'Papīrs (paper)' },
+      lookSlug: 'papirs',
       caption: { lv: 'Kūts martā. Eļļa uz audekla, 80 × 100 cm, 2025', en: 'Oil on canvas, 80 × 100 cm, 2025' },
       pdfPages: 6,
       pdfFormat: 'A4',
@@ -59,6 +64,7 @@ export const builder = {
       address: 'kriss-vitols.protu.lv',
       person: 'Krišs Vītols',
       look: { lv: 'Tumsa', en: 'Tumsa (dark)' },
+      lookSlug: 'tumsa',
       caption: { lv: 'Sērija «Krasts», Pāvilosta, 2024, tirāža 5', en: 'Series “Shore”, Pāvilosta, 2024, edition of 5' },
       pdfPages: 6,
       pdfFormat: 'A4',
@@ -72,6 +78,7 @@ export const builder = {
       address: 'elina-rudzite.protu.lv',
       person: 'Elīna Rudzīte',
       look: { lv: 'Žurnāls', en: 'Žurnāls (magazine)' },
+      lookSlug: 'zurnals',
       caption: { lv: 'Māja pie bērziem, Jelgava, 240 m², realizēts', en: 'House by the birches, Jelgava, 240 m², built' },
       pdfPages: 6,
       pdfFormat: 'A3',
@@ -85,6 +92,7 @@ export const builder = {
       address: 'toms-apinis.protu.lv',
       person: 'Toms Apinis',
       look: { lv: 'Grāmata', en: 'Grāmata (book)' },
+      lookSlug: 'gramata',
       caption: { lv: 'Klusā osta, tulkojums FR → LV, 2024', en: 'Klusā osta, translated FR → LV, 2024' },
       pdfPages: 3,
       pdfFormat: 'A4',
@@ -105,17 +113,17 @@ export const builder = {
   /** Sākumlapas «Trīs soļi»: īsta redaktora ekrānuzņēmumi (public/builder/steps-*.webp, 1440 × 900). */
   howTitle: { lv: 'Trīs soļi līdz savai lapai', en: 'Three steps to your own site' },
   howBody: {
-    lv: 'Tas ir pats redaktors, nevis zīmējums. Ieliec bildes, izvēlies izskatu, publicē.',
-    en: 'This is the editor itself, not a mockup. Add pictures, pick a look, publish.',
+    lv: 'Tas ir pats redaktors, nevis zīmējums. Ieliec bildes, izvēlies izskatu, publicē. Pirmajiem diviem soļiem konts nav vajadzīgs.',
+    en: 'This is the editor itself, not a mockup. Add pictures, pick a look, publish. The first two steps need no account.',
   },
   how: [
     {
-      img: 'steps-1-add',
+      img: 'steps-1-try',
       title: { lv: 'Pievieno darbus', en: 'Add your work' },
       body: { lv: 'Ievelc bildes. Nosaukumus vari pielikt vēlāk.', en: 'Drop in your pictures. Titles can wait.' },
       alt: {
-        lv: 'Redaktora solis «Pievieno bildes» ar piecām augšupielādētām gleznām un pogu «Tālāk»',
-        en: 'The editor’s “Add pictures” step with five uploaded paintings and a Next button',
+        lv: 'Izmēģinājums «Pamēģini ar savām bildēm»: piecas pievienotas gleznas un gatava lapa ar tām blakus',
+        en: 'The try-out: five added paintings and a finished page made of them beside it',
       },
     },
     {
@@ -165,6 +173,10 @@ export const builder = {
     en: 'Add your work once. It becomes your site at name.protu.lv and a PDF for open calls, residencies and school applications, checked against what that application asks for. The editor is in Latvian.',
   },
   cta: { lv: 'Izveidot savu lapu', en: 'Create your site' },
+  /** Galvenā darbība: vispirms redzi savu lapu, tad veido kontu. */
+  tryCta: { lv: 'Pamēģini ar savām bildēm', en: 'Try it with your own pictures' },
+  tryNote: { lv: 'Bez konta. Bildes paliek tavā ierīcē.', en: 'No account needed. Your pictures stay on your device.' },
+  orSignup: { lv: 'Uzreiz izveidot lapu', en: 'Create your site right away' },
   login: { lv: 'Ieiet', en: 'Log in' },
   hasAccount: { lv: 'Man jau ir konts', en: 'I already have an account' },
   note: {
