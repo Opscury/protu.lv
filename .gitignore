@@ -30,5 +30,3 @@ dist-viesunams
 .impeccable/
 __pycache__
 
-# spele/ (muzeju spēles): uzbūvētais
-spele/dist

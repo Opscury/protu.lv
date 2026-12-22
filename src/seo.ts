@@ -13,7 +13,6 @@ import { caseFromPath, caseIds, works } from './data/works'
 import { landingHref, landingRoute, landings, type Landing } from './data/landing'
 import { isVisibilityPath, page as visibilityPage, prices as visibilityPrices, VISIBILITY_PATH } from './data/visibility'
 import { GUESTHOUSE_PATH, isGuesthousePath, page as guesthousePage, prices as guesthousePrices } from './data/guesthouse'
-import { isMuseumPath, MUSEUM_PATH, page as museumPage, prices as museumPrices } from './data/museumGame'
 import { isMapsPath, MAPS_PATH, page as mapsPage, prices as mapsPrices } from './data/maps'
 import type { Lang } from './types'
 
@@ -319,28 +318,6 @@ function guesthouseJsonLd() {
   ]
 }
 
-function museumJsonLd() {
-  const url = pageUrl(MUSEUM_PATH, 'lv')
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      '@id': `${url}#service`,
-      name: 'Muzeja spēle telefonā',
-      description: museumPage.description,
-      serviceType: 'Museum quest game for phones',
-      url,
-      provider,
-      areaServed,
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'EUR',
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: museumPrices.game, priceCurrency: 'EUR' },
-      },
-    },
-  ]
-}
-
 function mapsJsonLd() {
   const url = pageUrl(MAPS_PATH, 'lv')
   const from = (name: string, minPrice: number) => ({
@@ -384,16 +361,6 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
       jsonLd: guesthouseJsonLd(),
       lvOnly: true,
       image: guesthousePage.image,
-    }
-  }
-  if (!isPersonal && isMuseumPath(path)) {
-    return {
-      title: `${museumPage.title} · protu.lv`,
-      description: museumPage.description,
-      path: MUSEUM_PATH,
-      jsonLd: museumJsonLd(),
-      lvOnly: true,
-      image: museumPage.image,
     }
   }
   if (!isPersonal && isVisibilityPath(path)) {
@@ -606,7 +573,6 @@ export const prerenderPaths = isPersonal
       ...landings.map((l) => landingHref(l.slug)),
       VISIBILITY_PATH,
       GUESTHOUSE_PATH,
-      MUSEUM_PATH,
       MAPS_PATH,
     ]
 
@@ -650,7 +616,6 @@ export function sitemapXml() {
         ...landings.map((l) => ({ path: landingHref(l.slug), lastmod: l.updated })),
         { path: VISIBILITY_PATH, lastmod: undefined },
         { path: GUESTHOUSE_PATH, lastmod: undefined },
-        { path: MUSEUM_PATH, lastmod: undefined },
         { path: MAPS_PATH, lastmod: undefined },
       ]
   const blogEntries = blogPaths.map(

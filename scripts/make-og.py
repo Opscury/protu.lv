@@ -78,11 +78,6 @@ card(
     "No €690 · protu.lv/majaslapa-viesu-namam",
 )
 card(
-    "og-speles-muzejiem.png",
-    [("Muzeja darba", INK), ("lapa kļūst par", INK), ("spēli telefonā.", AMBER)],
-    "No €900 · protu.lv/speles-muzejiem",
-)
-card(
     "og-kartes.png",
     [("Interaktīva karte", INK), ("un maršrutu", INK), ("plānotājs.", AMBER)],
     "No €900 · protu.lv/interaktivas-kartes",

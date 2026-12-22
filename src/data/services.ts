@@ -1,7 +1,6 @@
 import type { Lang, Localized } from '../types'
 import { GUESTHOUSE_PATH, prices as guesthousePrices } from './guesthouse'
 import { MAPS_PATH, prices as mapsPrices } from './maps'
-import { MUSEUM_PATH, prices as museumPrices } from './museumGame'
 import { prices as visibilityPrices, VISIBILITY_PATH } from './visibility'
 
 /** Pakalpojumi: /pakalpojumi/ un /pakalpojumi/<slug>/. Dati vienuviet, komponentes tikai attēlo. */
@@ -110,14 +109,6 @@ export const institutionOffers: PriceRow[] = [
       en: 'An interactive map on your site, with a route planner if you need one',
     },
     cardPrice: { from: true, parts: [{ amount: mapsPrices.map }] },
-  },
-  {
-    slug: 'speles-muzejiem',
-    href: MUSEUM_PATH,
-    lvOnly: true,
-    problem: { lv: 'Muzeja darba lapa ir uz papīra', en: 'The museum worksheet is on paper' },
-    scope: { lv: 'Pārtaisu to par spēli telefonā', en: 'I turn it into a game on the phone' },
-    cardPrice: { from: true, parts: [{ amount: museumPrices.game }] },
   },
 ]
 
