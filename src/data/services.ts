@@ -917,6 +917,27 @@ export const servicesPage = {
   heroCta: { lv: 'Pieteikt bezmaksas skici', en: 'Ask for a free sketch' },
   /** Pakalpojuma lapas galvā, kur bezmaksas skice neder (hostings, portfolio, pārcelšana). */
   writeCta: { lv: 'Uzrakstīt par šo', en: 'Write to me about this' },
+  /**
+   * Virs cenām: viena īsta lapa no uzmetuma līdz gatavai. Uzmetums ir agrīnā versija (13.12.2026.),
+   * tas pats kods un logotips, no kura tapa tagadējā lapa. Nekas nav uzzīmēts šai vietai.
+   */
+  proof: {
+    title: { lv: 'Vispirms uzmetums, tad lapa', en: 'First a draft, then the site' },
+    lead: {
+      lv:
+        'Autoserviss Jelgavā. Kad uzmetumu apskatīja, pakalpojumi pārcēlās uz pašu sākumu, nosaukums kļuva ' +
+        'treknāks un dzeltenais mierīgāks. Arī jums vispirms parādu sākumlapu, un tas neko nemaksā.',
+      en:
+        'A car service in Jelgava. Once they had seen the draft, the services moved to the very top, the name got ' +
+        'bolder and the yellow calmer. You also see your home page first, and that costs nothing.',
+    },
+    draft: { lv: 'Uzmetums', en: 'Draft' },
+    draftAlt: {
+      lv: 'Meiju Autoserviss sākumlapas uzmetums: spilgti dzeltens fons, tievs nosaukums, pakalpojumi zem pirmā ekrāna',
+      en: 'Draft of the Meiju Autoserviss home page: bright yellow, a thin title, services below the first screen',
+    },
+    now: { lv: 'Tagad', en: 'Now' },
+  },
   /** Pirmā gada tāme: summas nāk no plāniem augstāk, te ir tikai teksti. */
   estimate: {
     title: { lv: 'Cik tas maksā gadā', en: 'What a year costs' },
@@ -974,19 +995,6 @@ export const servicesPage = {
     copied: { lv: 'Nokopēts', en: 'Copied' },
   },
   /** Darbu apraksti uzņēmējam, bez tehniskiem vārdiem. Gadījumu izpētēs un valdis.protu.lv ir savi teksti. */
-  meiju: {
-    label: { lv: 'Mājaslapa · Jelgava', en: 'Website · Jelgava' },
-    summary: {
-      lv:
-        'Viena lapa ģimenes autoservisam. Pakalpojumi, tālrunis un darba laiks ir redzami uzreiz, ' +
-        'un lapa pati parāda, vai serviss šobrīd strādā. Klients var atstāt numuru, lai viņam atzvana. ' +
-        'Mehāniķa logotipu uzzīmēju no jauna.',
-      en:
-        'One page for a family car service. Services, phone number and hours are visible at once, ' +
-        'and the page itself shows whether the workshop is open right now. Customers can leave a number ' +
-        'to be called back. I redrew the mechanic logo.',
-    },
-  },
   silvaSummary: {
     lv:
       'Pārbūvēju ģimenes bistro, konditorejas un banketu zāles mājaslapu. Tā ielādējas ātrāk, ' +

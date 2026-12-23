@@ -220,9 +220,6 @@ const allWorks: Work[] = [
  *  valdis.protu.lv rāda visu, arī VIZIUM un Senciems. */
 export const works: Work[] = isPersonal ? allWorks : CLIENT_CASES.flatMap((id) => allWorks.filter((w) => w.id === id))
 
-/** Meiju is an external client example: shown on /pakalpojumi/ only, not in the portfolio list or case routes. */
-export const meijuWork = allWorks.find((w) => w.id === 'meiju')
-
 /** Pilno lapu secība — "nākamais darbs" saitei. */
 export const caseIds = works.filter((w) => !w.external).map((w) => w.id)
 

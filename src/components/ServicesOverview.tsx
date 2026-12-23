@@ -4,7 +4,7 @@ import CostEstimate from './CostEstimate'
 import SketchForm from './SketchForm'
 import { FOLLOW_ON, institutionOffers, offers, serviceHref, services, servicesPage, type Price, type PriceRow } from '../data/services'
 import { metrics, shot, silva } from '../data/silva'
-import { meijuWork, works } from '../data/works'
+import { works } from '../data/works'
 import { ui } from '../data/ui'
 import { onLinkClick } from '../router'
 import { VALDIS_URL } from '../site'
@@ -47,9 +47,19 @@ function Price({ price, lang, id }: { price: Price; lang: Lang; id: string }) {
   )
 }
 
+/** The same first screen on a wide page and, on narrow screens, as a phone shows it. The browser picks one file. */
+function Screen({ name, alt }: { name: 'draft' | 'now'; alt: string }) {
+  return (
+    <picture>
+      <source media="(max-width: 40rem)" srcSet={`/work/meiju/${name}-mobile.webp`} width={480} height={1039} />
+      <img src={`/work/meiju/${name}-desktop.webp`} alt={alt} width={1440} height={900} loading="lazy" decoding="async" />
+    </picture>
+  )
+}
+
 type LampState = 'off' | 'on' | 'failed'
 
-/** /pakalpojumi/: a studio price list under one lamp, the case study that proves it, and an email to end on. */
+/** /pakalpojumi/: one real site from draft to finished, a studio price list under one lamp, more work, and an email to end on. */
 function ServicesOverview({ lang }: { lang: Lang }) {
   const t = servicesPage
   const u = ui[lang]
@@ -139,7 +149,6 @@ function ServicesOverview({ lang }: { lang: Lang }) {
 
   const anda = works.find((w) => w.id === 'anda')
   const silvaWork = works.find((w) => w.id === 'silva')
-  const meiju = meijuWork
   const device = phone ? 'mobile' : 'desktop'
 
   return (
@@ -161,6 +170,47 @@ function ServicesOverview({ lang }: { lang: Lang }) {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </p>
       </header>
+
+      <section className="svo-proof" id="paraugs" aria-labelledby="svo-proof-title">
+          <div className="svo-sec-head">
+            <h2 id="svo-proof-title">{t.proof.title[lang]}</h2>
+            <p>{t.proof.lead[lang]}</p>
+          </div>
+          <div className="svo-pair">
+            <figure>
+              <div className="svo-frame">
+                <Screen name="draft" alt={t.proof.draftAlt[lang]} />
+              </div>
+              <figcaption>{t.proof.draft[lang]}</figcaption>
+            </figure>
+            <figure>
+              <a
+                className="svo-frame"
+                href="https://meijuserviss.lv"
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={-1}
+                aria-hidden="true"
+                onClick={() => track('proof-open')}
+              >
+                <Screen name="now" alt="" />
+              </a>
+              <figcaption>
+                {t.proof.now[lang]}{' '}
+                <a
+                  className="svo-addr"
+                  href="https://meijuserviss.lv"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => track('proof-open')}
+                >
+                  meijuserviss.lv
+                  <span className="sr-only"> ({u.opensNew})</span>
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
 
       <div
         ref={board}
@@ -239,40 +289,7 @@ function ServicesOverview({ lang }: { lang: Lang }) {
           <p>{t.worksLead[lang]}</p>
         </div>
 
-        {meiju && (
-          <div className="svo-case svo-case-second svo-case-first">
-            <div className="svo-case-text">
-              <h3>{meiju.title}</h3>
-              <p className="svo-case-meta">
-                {t.meiju.label[lang]} · <time dateTime="2026">2026</time>
-              </p>
-              <p className="svo-case-summary">{t.meiju.summary[lang]}</p>
-              <ul className="svo-case-links">
-                <li>
-                  <a href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
-                    {meiju.cta[lang]}
-                    <span className="sr-only">, {meiju.title} ({u.opensNew})</span>
-                  </a>
-                </li>
-                <li>
-                  <a className="svo-addr" href="https://meijuserviss.lv" target="_blank" rel="noreferrer">
-                    meijuserviss.lv
-                    <span className="sr-only"> ({u.opensNew})</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <a className="svo-case-media svo-frame" href="https://meijuserviss.lv" target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-              {workNear ? (
-                <img src={meiju.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
-              ) : (
-                <span className="svo-img-wait" />
-              )}
-            </a>
-          </div>
-        )}
-
-        <div className="svo-case svo-case-ruled">
+        <div className="svo-case svo-case-first">
           <div className="svo-case-text">
             <h3>{silva.title}</h3>
             <p className="svo-case-meta">
