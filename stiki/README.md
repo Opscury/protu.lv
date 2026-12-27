@@ -5,14 +5,26 @@ Static site built by `node stiki/build.mjs` into `dist-stiki/`. No dependencies.
 - `shop.mjs`: products, prices (in cents), deals, delivery, seller details, and the `open` switch. Change the shop here.
 - `src/`: `cart.mjs` (sums, shared with the server), `app.mjs` (cart, favourites, filters), `forms.mjs` (checkout, withdrawal), page templates, `style.css`.
 - `img/s-*.webp`: **AI stand-ins, never the real products.** Replace with Agnese's drawings before opening.
-- `pakomati.mjs`: refreshes the Omniva parcel locker list (`pakomati.json`); the deploy script runs it.
+- `pakomati.mjs`: refreshes the Omniva parcel locker list (`pakomati.json`). Run it by hand now and then, commit the result.
+- `server/`: order server (Node 20, no dependencies; mail goes out through Python's smtplib). Not installed on the VPS yet, see below.
 
-Tests: `node --test stiki/`. Deploy: `C:\Users\nikit\server-setup\deploy-stiki.ps1`.
+Tests: `node --test stiki/test.mjs stiki/server/server.test.mjs`. Deploy: `C:\Users\nikit\server-setup\deploy-stiki.ps1`.
 
 ## Before setting `open: true`
 
 1. Real drawings and photos instead of the stand-ins; Agnese's photo; product list, prices and texts approved.
-2. `seller` (name, registration or tax number, address, email) and `sendDays`. The build refuses to open without them.
-3. A payment account and the order server connected.
+2. `seller` (name, registration or tax number, address, email, phone) and Agnese's photo (`@@FOTO@@` in `src/home.mjs`) and `sendDays`. The build refuses to open without them.
+3. A payment account and the order server connected (next section).
 4. The answer from VID on whether the surprise pack counts as a goods lottery.
 5. Don't write "ūdensizturīgas" until it has been tested.
+
+## Connecting payments (MakeCommerce)
+
+The server recomputes every sum from `shop.mjs`, sends the buyer to MakeCommerce's own page, and marks an order paid only on a correctly signed message with the right amount. Then it emails the buyer and the seller. Orders are JSON files in `/var/lib/stiki-veikals/pasutijumi`; unsent mail waits in `pasts/` and is retried every 2 minutes. Refunds are made in the MakeCommerce portal.
+
+1. On the VPS: `useradd --system stiki-veikals`; copy `shop.mjs`, `pakomati.json`, `src/cart.mjs` and `server/` to `/srv/stiki-veikals/` with the same folder layout.
+2. `/srv/stiki-veikals/.env` (root:stiki-veikals, 640, never in git): `MC_SHOP_ID`, `MC_SECRET`, `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `MAIL_FROM`. For their test system add `MC_HOST=https://api.test.maksekeskus.ee`; the public test shop is on https://makecommerce.net/test-environment/.
+3. Install `server/stiki-veikals.service`, put the `location /api/` block from `server/nginx.conf` into the site's 443 server block, reload nginx.
+4. Set the bank names on the checkout page (`src/pages.mjs`, `.pays`) to what the account really offers.
+5. `shop.mjs` is used by both the page and the server: after changing prices, deploy both.
+6. Place one real order, then refund it. Back up `/var/lib/stiki-veikals`.

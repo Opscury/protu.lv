@@ -10,7 +10,7 @@ export const shop = {
   open: false,
   freeFrom: 2000,
   post: 300,
-  seller: { name: '', regNo: '', address: '', email: '' },
+  seller: { name: '', regNo: '', address: '', email: '', phone: '' },
   sendDays: null, // cik darba dienās nosūta
 }
 

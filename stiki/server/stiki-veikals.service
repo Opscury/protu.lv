@@ -1,0 +1,19 @@
+[Unit]
+Description=STIKI pasutijumu serveris (stiki.protu.lv)
+After=network-online.target
+
+[Service]
+User=stiki-veikals
+EnvironmentFile=/srv/stiki-veikals/.env
+ExecStart=/usr/bin/node /srv/stiki-veikals/server/start.mjs
+StateDirectory=stiki-veikals
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

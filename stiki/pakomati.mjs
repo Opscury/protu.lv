@@ -1,4 +1,4 @@
-// node stiki/pakomati.mjs → pakomati.json: Omniva pakomāti Latvijā. Deploy to palaiž katru reizi; ja neizdodas, paliek vecais fails.
+// node stiki/pakomati.mjs → pakomati.json: Omniva pakomāti Latvijā. Palaiž ar roku reizi mēnesī un iekomitē; ja neizdodas, paliek vecais fails.
 import { writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

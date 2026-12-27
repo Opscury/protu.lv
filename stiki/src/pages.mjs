@@ -6,7 +6,7 @@ import { doodle, esc, st } from './bits.mjs'
 const { seller } = shop
 const who = seller.name ? `${esc(seller.name)}${seller.regNo ? `, ${esc(seller.regNo)}` : ''}` : ''
 const contact = who
-  ? `<li>${who}</li><li>${esc(seller.address)}</li><li><a href="mailto:${esc(seller.email)}">${esc(seller.email)}</a></li>`
+  ? `<li>${who}</li><li>${esc(seller.address)}</li><li><a href="mailto:${esc(seller.email)}">${esc(seller.email)}</a></li>${seller.phone ? `<li>${esc(seller.phone)}</li>` : ''}`
   : '<li>Pārdevēja vārds, adrese un e-pasts būs te pirms veikala atvēršanas.</li>'
 const free = eur(shop.freeFrom).replace(',00', '')
 
@@ -23,7 +23,7 @@ export const footer = () => `<footer class="ft wrap">
 const top = `<header class="hd wrap sub"><span></span><a class="logo" href="/" aria-label="${shop.name}, uz sākumu"><b>${shop.name}</b></a><span></span>${doodle('star', 'a')}${doodle('reg', 'b')}</header>`
 const doc = (inner, cls = '') => `${top}<main class="wrap doc ${cls}"><a class="back" href="/">Atpakaļ uz veikalu</a><article class="sheet-p">${inner}</article></main>${footer()}`
 const h1 = (t) => `<h1><span class="uline">${t}</span></h1>`
-const seen = who ? `${who}, ${esc(seller.address)}, ${esc(seller.email)}` : 'pārdevēja vārds, adrese un e-pasts būs te pirms veikala atvēršanas'
+const seen = who ? `${who}, ${esc(seller.address)}, ${esc(seller.email)}${seller.phone ? `, ${esc(seller.phone)}` : ''}` : 'pārdevēja vārds, adrese un e-pasts būs te pirms veikala atvēršanas'
 
 export const noteikumi = () => doc(`${h1('Piegāde un noteikumi')}
 <h2>Pārdevējs</h2><p>${seen[0].toUpperCase()}${seen.slice(1)}.</p>
@@ -43,7 +43,7 @@ export const privatums = () => doc(`${h1('Privātuma politika')}
 <li>Vārds, e-pasts, tālrunis un pakomāts vai adrese: lai izpildītu pasūtījumu (līguma izpilde).</li>
 <li>Pasūtījuma saturs un summa: grāmatvedībai (juridisks pienākums).</li>
 <li>Atteikuma formā ierakstītais: lai atteikumu apstrādātu (juridisks pienākums).</li></ul>
-<h2>Kam datus nododu</h2><p>Maksājumu pakalpojumam, lai saņemtu maksājumu, un piegādātājam, lai sūtījums tiktu pie tevis. Reklāmai datus nevienam nedodu.</p>
+<h2>Kam datus nododu</h2><p>Maksājumus apstrādā platforma makecommerce.lv, tāpēc maksājumam vajadzīgos datus (e-pastu, pasūtījuma numuru un summu) nododu tās īpašniekam Maksekeskus AS.</p><p>Pakomāta uzņēmums vai Latvijas Pasts saņem to, kas vajadzīgs piegādei: vārdu, tālruni un adresi vai pakomātu. Reklāmai datus nevienam nedodu.</p>
 <h2>Cik ilgi</h2><p>Grāmatvedības dokumentus glabāju tik, cik prasa likums. Pārējo dzēšu, kad pasūtījums ir pabeigts un beidzies sūdzību termiņš.</p>
 <h2>Sīkdatnes</h2><p>Reklāmas un izsekošanas sīkdatņu nav. Grozs un mīļākās uzlīmes glabājas tikai tavā pārlūkā.</p>
 <h2>Tavas tiesības</h2><p>Vari prasīt savus datus, labojumu vai dzēšanu, rakstot uz veikala e-pastu. Sūdzēties vari <a href="https://www.dvi.gov.lv/">Datu valsts inspekcijā</a>.</p>`)
@@ -55,7 +55,7 @@ export const atteikties = () => doc(`${h1('Atteikties no līguma')}
 <form class="form" novalidate data-withdraw>
 ${field('name', 'Vārds un uzvārds', 'autocomplete="name" required')}
 ${field('order', 'Pasūtījuma numurs', 'required autocomplete="off"', '(ir apstiprinājuma e-pastā)')}
-${field('email', 'E-pasts apstiprinājumam', 'type="email" autocomplete="email" required')}
+${field('email', 'E-pasts, ar kuru pasūtīji', 'type="email" autocomplete="email" required', '(tur atnāks apstiprinājums)')}
 <label class="fld" data-f="what">No kā atsakies? <small>(atstāj tukšu, ja no visa pasūtījuma)</small><textarea name="what" rows="3"></textarea></label>
 <p class="err" role="alert" data-error hidden></p>
 <button class="btn big" type="submit">APSTIPRINĀT ATTEIKUMU</button>
