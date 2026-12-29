@@ -13,7 +13,9 @@ Tests: `node --test stiki/test.mjs stiki/server/server.test.mjs`. Deploy: `C:\Us
 ## Before setting `open: true`
 
 1. Real drawings and photos instead of the stand-ins; Agnese's photo; product list, prices and texts approved.
-2. `seller` (name, registration or tax number, address, email, phone) and Agnese's photo (`@@FOTO@@` in `src/home.mjs`) and `sendDays`. The build refuses to open without them.
+2. `seller` (name, address, email, phone), Agnese's photo (`@@FOTO@@` in `src/home.mjs`) and `sendDays`. The build refuses to open without them. This repo is public, so only what may be public goes in here.
+   - `regNo` stays empty until VID or PTAC says whether the shop must show it: a self-employed person's number is their personal code. The build rejects anything that looks like one. MakeCommerce may ask for the number; give it to them in their form, not on the site.
+   - The shop's web address has to be registered with VID before the first sale.
 3. A payment account and the order server connected (next section).
 4. The answer from VID on whether the surprise pack counts as a goods lottery.
 5. Don't write "ūdensizturīgas" until it has been tested.

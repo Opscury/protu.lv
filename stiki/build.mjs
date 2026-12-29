@@ -12,8 +12,11 @@ const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, '..', 'dist-stiki')
 const preview = !shop.open
 
+// Pašnodarbinātā reģistrācijas numurs ir personas kods: tas nedrīkst nonākt ne lapā, ne publiskajā repo.
+if (/\d{6}\s*-?\s*\d{5}/.test(JSON.stringify(shop.seller))) throw new Error('shop.mjs seller laukos ir kaut kas līdzīgs personas kodam. Izņem to, pirms komitē.')
 if (shop.open) {
-  const empty = Object.entries(shop.seller).filter(([, v]) => !v).map(([k]) => `seller.${k}`)
+  // regNo nav obligāts, jo tas var būt personas kods (README, 2. punkts).
+  const empty = Object.entries(shop.seller).filter(([k, v]) => !v && k !== 'regNo').map(([k]) => `seller.${k}`)
   if (!shop.sendDays) empty.push('sendDays')
   if (empty.length) throw new Error(`Veikalu nevar atvērt, shop.mjs trūkst: ${empty.join(', ')}`)
 }
