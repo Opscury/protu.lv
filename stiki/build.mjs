@@ -73,6 +73,7 @@ ${preview || noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="stylesheet" href="${css}">
 <link rel="modulepreload" href="${url['cart.mjs']}">
 <script type="module" src="${url[script]}"></script>
+<script defer src="https://stats.protu.lv/script.js" data-website-id="${shop.umami}" data-domains="nevajag.lv"></script>
 </head>
 <body>
 <div class="pg" id="top">

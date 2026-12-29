@@ -46,7 +46,7 @@ export const privatums = () => doc(`${h1('Privātuma politika')}
 <li>Atteikuma formā ierakstītais: lai atteikumu apstrādātu (juridisks pienākums).</li></ul>
 <h2>Kam datus nododu</h2><p>Maksājumus apstrādā platforma makecommerce.lv, tāpēc maksājumam vajadzīgos datus (e-pastu, pasūtījuma numuru un summu) nododu tās īpašniekam Maksekeskus AS.</p><p>Pakomāta uzņēmums vai Latvijas Pasts saņem to, kas vajadzīgs piegādei: vārdu, tālruni un adresi vai pakomātu. Reklāmai datus nevienam nedodu.</p>
 <h2>Cik ilgi</h2><p>Grāmatvedības dokumentus glabāju tik, cik prasa likums. Pārējo dzēšu, kad pasūtījums ir pabeigts un beidzies sūdzību termiņš.</p>
-<h2>Sīkdatnes</h2><p>Reklāmas un izsekošanas sīkdatņu nav. Grozs un mīļākās uzlīmes glabājas tikai tavā pārlūkā.</p>
+<h2>Sīkdatnes</h2><p>Reklāmas un izsekošanas sīkdatņu nav. Apmeklējumus skaitu ar savu statistikas rīku, kas neizmanto sīkdatnes un neglabā IP adreses. Grozs un mīļākās uzlīmes glabājas tikai tavā pārlūkā.</p>
 <h2>Tavas tiesības</h2><p>Vari prasīt savus datus, labojumu vai dzēšanu, rakstot uz veikala e-pastu. Sūdzēties vari <a href="https://www.dvi.gov.lv/">Datu valsts inspekcijā</a>.</p>`)
 
 const field = (id, label, attrs, note = '') => `<label class="fld" data-f="${id}">${label}${note ? ` <small>${note}</small>` : ''}<input name="${id}" ${attrs}></label>`

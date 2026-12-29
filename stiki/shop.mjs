@@ -5,6 +5,7 @@
 export const shop = {
   name: 'Nevajag',
   site: 'https://nevajag.lv',
+  umami: '32c5d13a-2851-42de-b6c0-b5b3aa2fe2e8', // apmeklējumu skaits (stats.protu.lv, redzams admin.protu.lv)
   // false = priekšskatījums: josla augšā, noindex, pasūtīt nevar.
   // true tikai tad, kad ir īstie zīmējumi, pārdevēja dati un maksājumu konts (build.mjs to pārbauda).
   open: false,
