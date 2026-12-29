@@ -1,4 +1,6 @@
 // Mazie zīmējumi un gabaliņi, ko lieto visas lapas. @@fails@@ build.mjs nomaina pret īsto adresi.
+import { readFileSync } from 'node:fs'
+
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 const svg = (inner, box = 24, sw = 2) =>
@@ -15,13 +17,11 @@ export const icon = {
   x: svg('<path d="M6 6l12 12M18 6 6 18"/>', 24, 2.4),
 }
 
-const doodles = {
-  star: svg('<path d="M12.200 2.600l2.700 6 6.400.7-4.800 4.500 1.400 6.500-5.800-3.300-5.700 3.400 1.300-6.600L2.800 9.400l6.500-.8z"/>', 24, 1.7),
-  spark: svg('<path d="M12 2.500c.6 5 2.300 7.600 9.500 9.400-6.600 1.300-8.800 3.600-9.600 9.600-.9-5.700-3-8.200-9.400-9.500 6.300-1.300 8.700-3.800 9.500-9.500z"/>', 24, 1.7),
-  reg: svg('<circle cx="12" cy="12" r="5"/><path d="M12 2.500v19M2.500 12h19"/>', 24, 1.3),
-  ticks: svg('<path d="M4 20 8.500 14M12 19.500v-7M20 20l-4.500-6"/>', 24, 2.2),
-}
-export const doodle = (kind, cls) => `<span class="dd ${cls}">${doodles[kind]}</span>`
+const ne = readFileSync(new URL('./logo.svg', import.meta.url), 'utf8')
+/** Logo ar divām daļām: .ne noplīst no .va (style.css .logo). Krāsas nāk no CSS. */
+export const logo = ne.replace(/<metadata>.*<\/metadata>/s, '').replace(' xmlns:c2pa="http://c2pa.org/manifest"', '').replace('<svg ', '<svg class="nv" aria-hidden="true" ').replace(' xmlns="http://www.w3.org/2000/svg"', '')
+  .replace('<g transform="translate(26', '<g class="ne"><g transform="translate(26').replace('</g><g transform="translate(208', '</g></g><g transform="translate(208')
+  .replaceAll('fill="#fdf3e1"', 'class="t"').replaceAll('fill="#d95b3c"', 'class="l"')
 
 /** Uzlīme lapā: st('balodis', 'h-balodis', 'Balodis ar kroni'). Bez alt = tikai rotājums. */
 export const st = (name, cls = '', alt = '', style = '', eager = false) =>

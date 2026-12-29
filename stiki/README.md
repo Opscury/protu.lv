@@ -1,4 +1,4 @@
-# stiki: Agnese's sticker shop (stiki.protu.lv)
+# stiki: Agnese's shop Nevajag (stiki.protu.lv, later nevajag.lv)
 
 Static site built by `node stiki/build.mjs` into `dist-stiki/`. No dependencies.
 
@@ -7,6 +7,8 @@ Static site built by `node stiki/build.mjs` into `dist-stiki/`. No dependencies.
 - `img/s-*.webp`: **AI stand-ins, never the real products.** Replace with Agnese's drawings before opening.
 - `pakomati.mjs`: refreshes the Omniva parcel locker list (`pakomati.json`). Run it by hand now and then, commit the result.
 - `server/`: order server (Node 20, no dependencies; mail goes out through Python's smtplib). See below.
+
+Look (29 Dec 2026): everything is a tear-off ticket. The logo is `src/logo.svg` (NE and VAJAG are separate groups, coloured from CSS), the tab icon is `img/ikona.svg`. "VAJAG" is the add-to-cart button: NE tears off when it is pressed. Headings: Bricolage Grotesque Condensed 800. The surprise pack picture carries the Nevajag logo.
 
 Tests: `node --test stiki/test.mjs stiki/server/server.test.mjs`. Deploy: `C:\Users\nikit\server-setup\deploy-stiki.ps1`.
 

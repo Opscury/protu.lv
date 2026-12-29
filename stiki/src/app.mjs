@@ -52,6 +52,7 @@ export function render() {
     const on = filter === 'visas' || (filter === 'fav' ? favs.has(el.dataset.card) : el.dataset.tags.split(' ').includes(filter))
     any ||= on
     show(el, on)
+    el.classList.toggle('got', items[el.dataset.card] > 0)
   })
   show($('[data-grid]'), any)
   show($('.deal'), filter === 'visas' || filter === 'lapas')
@@ -87,6 +88,7 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('a,button')
   if (!el) return
   const d = el.dataset
+  if (d.add && el.matches('.vj')) { el.classList.remove('tear'); void el.offsetWidth; el.classList.add('tear') }
   if (d.add || d.sub) { items = bump(items, d.add || d.sub, d.add ? 1 : -1, catalog); save('stiki.grozs', items); return render() }
   if ('moreAdd' in d) { items = bump(items, d.moreAdd, 1, catalog); save('stiki.grozs', items); dialog.close(); return render() }
   if ('dialogX' in d) return dialog.close()

@@ -11,7 +11,7 @@ m = json.load(sys.stdin)
 sender = os.environ.get("MAIL_FROM", os.environ["EMAIL_HOST_USER"])
 msg = EmailMessage()
 msg["Subject"] = m["subject"]
-msg["From"] = formataddr(("STIKI", sender))
+msg["From"] = formataddr(("Nevajag", sender))
 msg["To"] = m["to"]
 msg["Reply-To"] = m["replyTo"]
 msg["Date"] = formatdate(localtime=True)

@@ -1,5 +1,5 @@
 [Unit]
-Description=STIKI pasutijumu serveris (stiki.protu.lv)
+Description=Nevajag pasutijumu serveris (stiki.protu.lv)
 After=network-online.target
 
 [Service]

@@ -1,7 +1,7 @@
 import { shop } from '../shop.mjs'
 import { eur } from './cart.mjs'
 import { cartLines } from './home.mjs'
-import { doodle, esc, st } from './bits.mjs'
+import { esc, logo, st } from './bits.mjs'
 
 const { seller } = shop
 const who = seller.name ? `${esc(seller.name)}${seller.regNo ? `, ${esc(seller.regNo)}` : ''}` : ''
@@ -10,7 +10,8 @@ const contact = who
   : '<li>Pārdevēja vārds, adrese un e-pasts būs te pirms veikala atvēršanas.</li>'
 const free = eur(shop.freeFrom).replace(',00', '')
 
-export const footer = () => `<footer class="ft wrap">
+export const footer = () => `<footer class="ft"><div class="wrap">
+  <p class="ft-big">Pērc šodien, nožēlo nekad.</p>
   <div class="ft-cols">
     <div><h2>Piegāde</h2><ul><li>Pakomāts vai vēstule: ${eur(shop.post)}</li><li>No ${free} bez maksas</li>${shop.sendDays ? `<li>Nosūtu ${shop.sendDays} darba dienu laikā</li>` : ''}</ul></div>
     <div><h2>Pircējam</h2><ul><li><a href="/noteikumi/">Piegāde un noteikumi</a></li><li><a href="/noteikumi/#atteikums">14 dienu atteikuma tiesības</a></li><li><a href="/atteikties/">Atteikties no līguma</a></li><li><a href="/privatums/">Privātuma politika</a></li></ul></div>
@@ -18,11 +19,11 @@ export const footer = () => `<footer class="ft wrap">
   </div>
   <p class="ft-note">Dekoratīvas uzlīmes laptopam, telefonam un plānotājam. © 2027 ${shop.name}</p>
   ${st('kaija', 'e-kaija', 'Kaija ar frī kartupeli')}${st('b-cau', 'e-cau', 'Burbulis: čau')}
-</footer>`
+</div></footer>`
 
-const top = `<header class="hd wrap sub"><span></span><a class="logo" href="/" aria-label="${shop.name}, uz sākumu"><b>${shop.name}</b></a><span></span>${doodle('star', 'a')}${doodle('reg', 'b')}</header>`
+const top = `<header class="hd wrap sub"><span></span><a class="logo" href="/" aria-label="${shop.name}, uz sākumu">${logo}</a><span></span></header>`
 const doc = (inner, cls = '') => `${top}<main class="wrap doc ${cls}"><a class="back" href="/">Atpakaļ uz veikalu</a><article class="sheet-p">${inner}</article></main>${footer()}`
-const h1 = (t) => `<h1><span class="uline">${t}</span></h1>`
+const h1 = (t) => `<h1>${t}</h1>`
 const seen = who ? `${who}, ${esc(seller.address)}, ${esc(seller.email)}${seller.phone ? `, ${esc(seller.phone)}` : ''}` : 'pārdevēja vārds, adrese un e-pasts būs te pirms veikala atvēršanas'
 
 export const noteikumi = () => doc(`${h1('Piegāde un noteikumi')}

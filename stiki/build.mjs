@@ -66,9 +66,9 @@ ${preview || noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${shop.site}${path}">
 <meta property="og:locale" content="lv_LV">
-<meta name="theme-color" content="#b5875d">
-<link rel="icon" href="@@s-i-zvaigzne.webp@@" type="image/webp">
-<link rel="preload" href="@@caveat-brush-latin-400.woff2@@" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#d95b3c">
+<link rel="icon" href="@@ikona.svg@@" type="image/svg+xml">
+<link rel="preload" href="@@bricolage-condensed-800.woff2@@" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="@@courier-prime-latin-400.woff2@@" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${css}">
 <link rel="modulepreload" href="${url['cart.mjs']}">
@@ -87,7 +87,7 @@ ${body}
 
 const D = 'Latviešu uzlīmes ar dzīvniekiem, kuriem ir savs viedoklis: komplekti, lapas un numurēta sērija. Laptopam, pudelei, telefonam un plānotājam.'
 const pages = [
-  { path: '/', file: 'index.html', title: `${shop.name}: uzlīmes, ko līmēt visur`, description: D, body: home({ footer: footer(), preview }) },
+  { path: '/', file: 'index.html', title: `${shop.name}: uzlīmes, ko nevajag, bet gribas`, description: D, body: home({ footer: footer(), preview }) },
   { path: '/kase/', title: `Kase | ${shop.name}`, description: 'Pasūtījuma noformēšana.', body: kase(), script: 'forms.mjs', noindex: true },
   { path: '/paldies/', title: `Paldies! | ${shop.name}`, description: 'Pasūtījuma statuss.', body: paldies(), script: 'forms.mjs', noindex: true },
   { path: '/noteikumi/', title: `Piegāde un noteikumi | ${shop.name}`, description: 'Kā pasūtīt, samaksāt, saņemt un atdot uzlīmes.', body: noteikumi() },

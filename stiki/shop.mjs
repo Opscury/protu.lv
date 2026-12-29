@@ -3,8 +3,8 @@
 // Preču saraksts: 27.12.2026. priekšlikums, Agnese un Valdis to vēl nav apstiprinājuši. Teksti ir uzmetumi.
 
 export const shop = {
-  name: 'STIKI',
-  site: 'https://stiki.protu.lv',
+  name: 'Nevajag',
+  site: 'https://stiki.protu.lv', // → https://nevajag.lv, kad domēns ir nopirkts un pieslēgts
   // false = priekšskatījums: josla augšā, noindex, pasūtīt nevar.
   // true tikai tad, kad ir īstie zīmējumi, pārdevēja dati un maksājumu konts (build.mjs to pārbauda).
   open: false,
