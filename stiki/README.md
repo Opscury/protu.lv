@@ -1,4 +1,4 @@
-# stiki: Agnese's shop Nevajag (stiki.protu.lv, later nevajag.lv)
+# stiki: Agnese's shop Nevajag (nevajag.lv)
 
 Static site built by `node stiki/build.mjs` into `dist-stiki/`. No dependencies.
 

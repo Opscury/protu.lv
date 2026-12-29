@@ -4,7 +4,7 @@
 
 export const shop = {
   name: 'Nevajag',
-  site: 'https://stiki.protu.lv', // → https://nevajag.lv, kad domēns ir nopirkts un pieslēgts
+  site: 'https://nevajag.lv',
   // false = priekšskatījums: josla augšā, noindex, pasūtīt nevar.
   // true tikai tad, kad ir īstie zīmējumi, pārdevēja dati un maksājumu konts (build.mjs to pārbauda).
   open: false,
