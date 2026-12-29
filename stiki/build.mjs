@@ -11,6 +11,7 @@ import { atteikties, footer, kase, missing, noteikumi, paldies, privatums } from
 const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, '..', 'dist-stiki')
 const preview = !shop.open
+const about = (d) => (preview ? `Lapa vēl tiek būvēta. ${d}` : d)
 
 // Pašnodarbinātā reģistrācijas numurs ir personas kods: tas nedrīkst nonākt ne lapā, ne publiskajā repo.
 if (/\d{6}\s*-?\s*\d{5}/.test(JSON.stringify(shop.seller))) throw new Error('shop.mjs seller laukos ir kaut kas līdzīgs personas kodam. Izņem to, pirms komitē.')
@@ -59,11 +60,11 @@ function page({ path, title, description, body, script = 'app.mjs', noindex = fa
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(about(description))}">
 ${preview || noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${shop.site}${path}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:description" content="${esc(about(description))}">
 <meta property="og:url" content="${shop.site}${path}">
 <meta property="og:locale" content="lv_LV">
 <meta name="theme-color" content="#d95b3c">
@@ -77,7 +78,7 @@ ${preview || noindex ? '<meta name="robots" content="noindex">' : ''}
 </head>
 <body>
 <div class="pg" id="top">
-${preview ? '<p class="pre"><b>Veikals vēl top.</b> Attēli ir mākslīgā intelekta paraugi, nevis īstās uzlīmes, un pasūtīt vēl nevar.</p>' : ''}
+${preview ? '<div class="pre"><b>Lapa vēl tiek būvēta</b><p>Veikalu atvērsim pavasarī, līdz tam pasūtīt nevar. Attēli ir mākslīgā intelekta paraugi, nevis īstās uzlīmes.</p></div>' : ''}
 ${body}
 </div>
 <script type="application/json" id="dati">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>

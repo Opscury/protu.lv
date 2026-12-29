@@ -259,8 +259,9 @@ body{margin:0}
 .spec dt{font-weight:700}
 
 /* josla, kamēr veikals nav atvērts */
-.pre{position:relative;z-index:3;padding:9px 16px 10px;background:var(--ink);color:var(--cream);font-size:13px;line-height:1.35;text-align:center;text-wrap:balance}
-.pre b{color:var(--sun)}
+.pre{position:relative;z-index:3;padding:16px 16px 17px;background:var(--ink);color:var(--cream);font-size:14px;line-height:1.4;text-align:center;text-wrap:balance}
+.pre b{display:block;margin-bottom:4px;font:800 clamp(24px,4vw,32px)/1.05 var(--disp);color:var(--sun)}
+.pre p{margin:0}
 
 /* teksta lapas un kase */
 .doc{max-width:760px}
