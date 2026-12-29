@@ -169,6 +169,20 @@ const C={teal:'#47bdb2',deep:'#0f3d44',paper:'#f3fbf8',line:'#a9d5cf',red:'#c92a
 const $=s=>document.querySelector(s), img={};
 </script>
 <script>
+/* ---------- visit counting (Umami, protu.lv only, not on itch or in local copies) ----------
+   Only the event goes out. A shared link carries the cat's name after the #, so data-exclude-hash must stay. */
+const track=(()=>{
+ if(!/^(www\.)?protu\.lv$/.test(location.hostname)||!/AppleWebKit\/(537\.36|[6-9]\d\d)|Firefox\/\d{2,}/.test(navigator.userAgent))return()=>{};
+ const s=document.createElement('script'),wait=[];let on=false;
+ s.src='https://stats.protu.lv/script.js';s.dataset.websiteId='63809845-9018-41cb-9562-4ac6e0dd6018';s.dataset.excludeHash=s.dataset.excludeSearch='true';
+ s.onload=()=>{on=true;wait.splice(0).forEach(a=>track(...a))};document.head.append(s);
+ return(...a)=>{if(on)window.umami?.track(...a);else wait.push(a)}
+})();
+let counted=false;
+const made=()=>{if(!counted){counted=true;track('cat-report-made')}}; // once per visit: the first thing the visitor fills in or picks
+const sent=how=>{if(!S.got)made();track('cat-report-shared',{how})}, saved=()=>{if(!S.got)made();track('cat-report-saved')};
+</script>
+<script>
 /* ---------- card ---------- */
 const cv=$('#card');
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -280,6 +294,7 @@ function lang(l){S.l=l;document.documentElement.lang=l;const u=L().ui;document.t
  $('#coats').innerHTML=COATS.map((c,i)=>`<label title="${u.coats[i]}"><input type="radio" name="coat" value="${c}" aria-label="${u.coats[i]}" ${c===S.coat?'checked':''}><span style="background-image:url(${swatch(c)})"></span></label>`).join('');
  crimes();ui();draw()}
 const see=e=>{if(innerWidth<860)e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},show=()=>see(cv);
+$('#form').addEventListener('input',made);
 $('#nm').oninput=e=>{S.name=e.target.value;keep();draw()};
 $('#nm').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('#own').oninput=e=>{S.own=e.target.value;draw()};
@@ -289,7 +304,7 @@ $('#crimes').onchange=e=>{const i=+e.target.value;if(S.m==='s'){const b=data().v
 $('.tabs').onclick=e=>{const m=e.target.dataset.m;if(m&&m!==S.m){S.m=m;S.appeal=false;crimes();ui();draw()}};
 $('#mini').onclick=show;
 $('#more').onclick=()=>{S.all=true;crimes();ui();document.querySelectorAll('[name=crime]')[8].focus()};
-$('#rnd').onclick=()=>{S.c=(S.c%OWN+1+(Math.random()*(OWN-1)|0))%OWN;S.v=Math.random()*4|0;S.appeal=false;if(S.c>7)S.all=true;crimes();ui();draw(true);show()};
+$('#rnd').onclick=()=>{made();S.c=(S.c%OWN+1+(Math.random()*(OWN-1)|0))%OWN;S.v=Math.random()*4|0;S.appeal=false;if(S.c>7)S.all=true;crimes();ui();draw(true);show()};
 $('#again').onclick=()=>{S.v=S.appeal?(S.v+1)%4:[2,3,1,0][S.v];draw(true)};
 const flip=()=>{S.appeal=!S.appeal;ui();draw(true)};
 $('#appeal').onclick=()=>{flip();show()};$('#gotAppeal').onclick=()=>{flip();show()};
@@ -320,19 +335,19 @@ function open(){ // reads a shared link, returns its language
  const[l,k,coat,x,v,n]=location.hash.slice(1).split('/');if(!k||!CONTENT[l]||!COATS.includes(coat))return CONTENT[l]?l:'';
  let name='';try{name=decodeURIComponent(n||'')}catch(_){}
  const i=CONTENT[l].crimes.findIndex(c=>c.id===x);if(k==='s'){const m=parseInt(x,36);if(!(m>=0&&m<2**OWN))return l;S.r=new Set([...Array(OWN).keys()].filter(i=>m>>i&1));S.m='s'}else if((k==='r'||k==='p')&&i>=0&&i<OWN){S.m='r';S.c=i;S.v=v&3;S.appeal=k==='p'}else return l;
- S.name=[...name].slice(0,14).join('');S.coat=coat;S.got=k;return l}
+ S.name=[...name].slice(0,14).join('');S.coat=coat;S.got=k;track('cat-report-opened');return l}
 function toast(s){const e=$('#toast');e.textContent=s;clearTimeout(tt);tt=setTimeout(()=>e.textContent='',4500)}
-function save(b){const u=L().ui,r=new FileReader();r.onload=()=>{$('#out').src=r.result;$('#out').alt=cv.getAttribute('aria-label');$('#dl').href=r.result;$('#dl').download=u.file+'.png';$('#dlg').showModal()};r.readAsDataURL(b)}
+function save(b){saved();const u=L().ui,r=new FileReader();r.onload=()=>{$('#out').src=r.result;$('#out').alt=cv.getAttribute('aria-label');$('#dl').href=r.result;$('#dl').download=u.file+'.png';$('#dlg').showModal()};r.readAsDataURL(b)}
 // Synchronous on purpose: Chrome sometimes never answers toBlob when it is called inside the click itself.
 function png(){if(blob)return blob;cancelAnimationFrame(raf);drawCard(data(),cv);const s=atob(cv.toDataURL('image/png').split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return blob=new Blob([a],{type:'image/png'})}
 async function share(b){const u=L().ui,f=new File([b],u.file+'.png',{type:'image/png'}),d={files:[f],text:(S.c===OWN&&S.m==='r'?u.shareText:u['text'+(S.m==='s'?'S':S.appeal?'P':'R')])+' '+link()};
- try{if(navigator.canShare&&navigator.canShare(d)){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
+ try{if(navigator.canShare&&navigator.canShare(d)){await navigator.share(d);sent('menu');return}}catch(e){if(e.name==='AbortError')return}
  save(b)}
 async function copy(){ // only the picture goes on the clipboard: with text beside it some chats paste the text
- try{await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);const b=$('#share');b.textContent=L().ui.copied.replace('{k}',PASTE);b.classList.add('ok');clearTimeout(ct);ct=setTimeout(()=>{b.classList.remove('ok');b.textContent=L().ui.copy},5000)}catch(_){save(png())}}
+ try{await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);sent('picture');const b=$('#share');b.textContent=L().ui.copied.replace('{k}',PASTE);b.classList.add('ok');clearTimeout(ct);ct=setTimeout(()=>{b.classList.remove('ok');b.textContent=L().ui.copy},5000)}catch(_){save(png())}}
 $('#share').onclick=()=>{if(PC)return copy();share(png())};
-$('#save').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(png());a.href=u;a.download=L().ui.file+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
-$('#link').onclick=async()=>{const u=link();try{await navigator.clipboard.writeText(u);toast(L().ui.linked)}catch(_){const x=document.createElement('textarea');x.value=u;document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();toast(ok?L().ui.linked:u)}};
+$('#save').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(png());a.href=u;a.download=L().ui.file+'.png';a.click();saved();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
+$('#link').onclick=async()=>{const u=link();try{await navigator.clipboard.writeText(u);sent('link');toast(L().ui.linked)}catch(_){const x=document.createElement('textarea');x.value=u;document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();if(ok)sent('link');toast(ok?L().ui.linked:u)}};
 $('#cls').onclick=()=>$('#dlg').close();
 $('#dlg').onclick=e=>{if(e.target===e.currentTarget)e.target.close()};
 onhashchange=()=>{if(location.hash.includes('/')){S.got='';S.photo=null;lang(open()||S.l);scrollTo(0,0)}};
