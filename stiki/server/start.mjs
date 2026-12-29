@@ -8,7 +8,8 @@ import { veikals } from './veikals.mjs'
 
 const file = (p) => fileURLToPath(new URL(p, import.meta.url))
 const missing = ['MC_SHOP_ID', 'MC_SECRET', 'EMAIL_HOST', 'EMAIL_HOST_USER', 'EMAIL_HOST_PASSWORD'].filter((k) => !process.env[k])
-if (missing.length) throw new Error(`Vidē trūkst: ${missing.join(', ')}`)
+// Slēgts veikals drīkst griezties bez atslēgām (visu noraida); atvērts bez tām nestartē.
+if (missing.length && shop.open) throw new Error(`Vidē trūkst: ${missing.join(', ')}`)
 
 const send = (m) => new Promise((ok, no) => {
   const p = spawn('python3', [file('pasts.py')], { stdio: ['pipe', 'ignore', 'pipe'], timeout: 40000 })
@@ -26,4 +27,4 @@ const { server, flush } = veikals({
 })
 flush()
 setInterval(flush, 120000)
-server.listen(Number(process.env.PORT ?? 8031), '127.0.0.1', () => console.log('stiki-veikals klausās'))
+server.listen(Number(process.env.PORT ?? 8031), '127.0.0.1', () => console.log(`stiki-veikals klausās, veikals ${shop.open ? 'ATVĒRTS' : 'slēgts'}${missing.length ? `, vēl trūkst: ${missing.join(', ')}` : ''}`))

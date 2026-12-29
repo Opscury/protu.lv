@@ -29,7 +29,7 @@ export function makeCommerce({ host = 'https://api.maksekeskus.ee', shopId, secr
     },
     /** Pārbauda paraksta kodu. Atgriež { nr, trx, state, cents } vai null, ja ziņa nav īsta. */
     read({ json, mac }) {
-      if (typeof json !== 'string' || typeof mac !== 'string') return null
+      if (!secret || typeof json !== 'string' || typeof mac !== 'string') return null
       const want = Buffer.from(createHash('sha512').update(json + secret).digest('hex').toUpperCase())
       const got = Buffer.from(mac)
       if (want.length !== got.length || !timingSafeEqual(want, got)) return null

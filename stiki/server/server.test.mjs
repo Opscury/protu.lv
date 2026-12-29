@@ -86,6 +86,10 @@ test('viltots paraksts, cita summa, cits veikals vai darījums: pasūtījums pal
     assert.ok((await tell(m)).status >= 400)
   assert.equal(file(o.nr).state, 'waiting')
 })
+test('bez slepenās atslēgas nevienai ziņai netic', () => {
+  const m = Object.fromEntries(message({ total: 100, nr: 'S1', trx: 't' }, 'COMPLETED', {}, 'undefined'))
+  for (const secret of [undefined, '']) assert.equal(makeCommerce({ shopId: 'sh', secret, site: '' }).read(m), null)
+})
 test('atcelts maksājums, pēc tam tomēr samaksā', async () => {
   const o = await place()
   await tell(message(o, 'CANCELLED'), 'atpakal')

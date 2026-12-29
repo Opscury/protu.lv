@@ -6,7 +6,7 @@ Static site built by `node stiki/build.mjs` into `dist-stiki/`. No dependencies.
 - `src/`: `cart.mjs` (sums, shared with the server), `app.mjs` (cart, favourites, filters), `forms.mjs` (checkout, withdrawal), page templates, `style.css`.
 - `img/s-*.webp`: **AI stand-ins, never the real products.** Replace with Agnese's drawings before opening.
 - `pakomati.mjs`: refreshes the Omniva parcel locker list (`pakomati.json`). Run it by hand now and then, commit the result.
-- `server/`: order server (Node 20, no dependencies; mail goes out through Python's smtplib). Not installed on the VPS yet, see below.
+- `server/`: order server (Node 20, no dependencies; mail goes out through Python's smtplib). See below.
 
 Tests: `node --test stiki/test.mjs stiki/server/server.test.mjs`. Deploy: `C:\Users\nikit\server-setup\deploy-stiki.ps1`.
 
@@ -22,9 +22,10 @@ Tests: `node --test stiki/test.mjs stiki/server/server.test.mjs`. Deploy: `C:\Us
 
 The server recomputes every sum from `shop.mjs`, sends the buyer to MakeCommerce's own page, and marks an order paid only on a correctly signed message with the right amount. Then it emails the buyer and the seller. Orders are JSON files in `/var/lib/stiki-veikals/pasutijumi`; unsent mail waits in `pasts/` and is retried every 2 minutes. Refunds are made in the MakeCommerce portal.
 
-1. On the VPS: `useradd --system stiki-veikals`; copy `shop.mjs`, `pakomati.json`, `src/cart.mjs` and `server/` to `/srv/stiki-veikals/` with the same folder layout.
-2. `/srv/stiki-veikals/.env` (root:stiki-veikals, 640, never in git): `MC_SHOP_ID`, `MC_SECRET`, `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `MAIL_FROM`. For their test system add `MC_HOST=https://api.test.maksekeskus.ee`; the public test shop is on https://makecommerce.net/test-environment/.
-3. Install `server/stiki-veikals.service`, put the `location /api/` block from `server/nginx.conf` into the site's 443 server block, reload nginx.
+Installed on the VPS on 29 Dec 2026 by `C:\Users\nikit\server-setup\setup-stiki-veikals.sh`, running closed and without keys (it answers "not open" to every order). `deploy-stiki.ps1` updates the page and the server together. To connect:
+
+1. Fill in `/srv/stiki-veikals/.env` (root:stiki-veikals, 640, never in git): `MC_SHOP_ID`, `MC_SECRET`, `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `MAIL_FROM`. For their test system add `MC_HOST=https://api.test.maksekeskus.ee`; the public test shop is on https://makecommerce.net/test-environment/.
+2. `systemctl restart stiki-veikals`, then `journalctl -u stiki-veikals -n 3` says what is still missing.
+3. Set `open: true` and deploy. With `open: true` the server refuses to start without all keys.
 4. Set the bank names on the checkout page (`src/pages.mjs`, `.pays`) to what the account really offers.
-5. `shop.mjs` is used by both the page and the server: after changing prices, deploy both.
-6. Place one real order, then refund it. Back up `/var/lib/stiki-veikals`.
+5. Place one real order, then refund it. Back up `/var/lib/stiki-veikals`.
