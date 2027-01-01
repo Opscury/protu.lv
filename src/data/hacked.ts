@@ -7,7 +7,7 @@ export const isHackedPath = (path: string) => /^\/uzlauzta-majaslapa\/?$/.test(p
 
 /** Melnraksts: adrese strādā, bet ir noindex, nav sitemap un nav cenrādī.
  *  Kad Valdis cenas apstiprina: false, un lapa parādās visur pati. */
-export const DRAFT: boolean = true
+export const DRAFT: boolean = false
 
 export const prices = { cleanup: 190, shop: 290, care: 25 }
 

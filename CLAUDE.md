@@ -36,4 +36,4 @@ NODE_ENV=production is set in the Windows user environment, so `npm install` ski
 
 ## /uzlauzta-majaslapa/ (1 Jan 2027)
 
-- Hacked WordPress cleanup offer. Prices and the `DRAFT` switch are only in `src/data/hacked.ts` (the €190 on `og-uzlauzta.png` comes from `scripts/make-og.py`). While `DRAFT` is true the address works but is noindex, out of the sitemap and not in the price list on /pakalpojumi/.
+- Hacked WordPress cleanup offer, live since 1 Jan 2027 (prices confirmed by Valdis). Prices and the `DRAFT` switch are only in `src/data/hacked.ts` (the €190 on `og-uzlauzta.png` comes from `scripts/make-og.py`). While `DRAFT` is true the address works but is noindex, out of the sitemap and not in the price list on /pakalpojumi/.
