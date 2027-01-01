@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Žoga cenas kalkulators, paraugs</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Izvēlieties žogu, augstumu un vārtus, un cena parādās uzreiz. Paraugs ar izdomātām cenām.">
+<meta property="og:title" content="Žoga cenas kalkulators, paraugs">
+<meta property="og:description" content="Izvēlieties žogu, augstumu un vārtus, un cena parādās uzreiz. Paraugs ar izdomātām cenām.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="lv_LV">
+<meta property="og:url" content="https://protu.lv/zoga-kalkulators/">
+<meta property="og:image" content="https://protu.lv/zoga-kalkulators/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- Skaita tikai apmeklējumus (Umami, bez sīkdatnēm). Lauku saturs nekur netiek sūtīts. -->
+<script defer src="https://stats.protu.lv/script.js" data-website-id="63809845-9018-41cb-9562-4ac6e0dd6018" data-domains="protu.lv"></script>
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#161c21);--ink:light-dark(#1b2328,#eef2f4);--soft:light-dark(#56636b,#a9b6be);
+--line:light-dark(#c9d1d5,#3a464e);--sky:light-dark(#a9d0e4,#1c3447);--far:light-dark(#8fbdd3,#27465c);
+--grass:light-dark(#6f9447,#2f4a2b);--earth:light-dark(#4f7031,#223a20);--wall:light-dark(#f3e7cf,#54616a);--roof:light-dark(#a34a35,#6d3a30);
+--win:light-dark(#5b7f92,#ffdf8a);--man:light-dark(#234a63,#dfe9ee);
+--tape:#ffd21f;--tapeink:#1b2328;--pane:light-dark(#1b2328,#0c1114);--paneink:#fff;--panesoft:#b9c5cc;--bad:light-dark(#b3261e,#ff9d94)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(27px,3vw,36px)}h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--sky)}
+header .wrap{padding-block:22px 6px;display:flex;flex-wrap:wrap;gap:6px 32px;align-items:end;justify-content:space-between}
+header p{max-width:46ch}
+#scene{display:block;width:100%;height:clamp(250px,34vw,400px);background:var(--sky)}
+#cap{background:var(--earth);color:#fff;font-size:15px}#cap .wrap{padding-block:7px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:48px;padding-block:32px 56px;align-items:start}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{font:700 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;padding:0;margin-bottom:12px}
+label,button,input{font:inherit}
+input[type=number],input[type=text],input:not([type]),textarea{width:100%;min-height:46px;padding:8px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+textarea{font-family:inherit;resize:vertical}
+:is(input,textarea)[aria-invalid=true]{border-color:var(--bad)}
+input[type=range]{width:100%;height:44px;accent-color:var(--tape)}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--ink);margin:0}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.opts{display:grid;gap:10px}.types{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt>span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:4px;text-align:center;line-height:1.2}
+.types .opt>span{flex-direction:column;align-items:stretch;padding:0 0 9px;gap:9px;overflow:hidden;font-weight:500}
+.types svg{width:100%;height:72px;background:var(--sky);display:block}
+.opt input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+.opt input:focus-visible+span{outline:3px solid var(--tape);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row .opt>span{min-width:76px}
+.dot{width:20px;height:20px;border-radius:50%;border:1px solid var(--soft);margin-right:9px;flex:none}
+.len{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:18px;align-items:center}
+.unit{position:relative;display:block}.unit input{padding-right:40px!important}.unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--soft);pointer-events:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lab{display:block;font-weight:500;margin-bottom:6px}.hint{font-size:15px;color:var(--soft);margin-top:7px}
+.step{display:grid;grid-template-columns:minmax(0,46px) minmax(28px,56px) minmax(0,46px);align-items:center;text-align:center}
+.step output{font-weight:600;font-size:19px}
+button{cursor:pointer;min-height:46px;border-radius:4px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px}
+.step button{padding:0;font-size:22px;line-height:1}button:disabled{opacity:.4;cursor:default}
+.chk{display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer}
+#gx{margin-top:16px}[hidden]{display:none!important}
+aside{position:sticky;top:16px;background:var(--pane);color:var(--paneink);border-radius:6px;padding:24px}
+aside h2{font-size:19px;font-weight:600}
+#sum{font:700 54px/1.05 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;margin:4px 0}
+aside .s{color:var(--panesoft);font-size:15px}
+#err{color:#ffb4ab;font-weight:500;margin:10px 0}
+#lines{list-style:none;margin:18px 0;padding:0;border-top:1px solid #45525a}
+#lines li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #45525a}
+#lines b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:4px;background:var(--tape);color:var(--tapeink);border:0;font-weight:600;font-size:17px;text-decoration:none;text-align:center}
+.band{border-top:1px solid var(--line);padding-block:48px}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.req form{display:grid;gap:16px;margin-top:20px}
+.mail{background:light-dark(#e8f1f6,#1f2b33);border-radius:6px;padding:22px}
+.mail pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 18px}
+.top{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:end;margin-bottom:22px}.top p{max-width:62ch;margin-top:8px}
+table{width:100%;border-collapse:collapse}th{font-weight:500;font-size:15px;text-align:left;vertical-align:bottom;padding:6px 5px;line-height:1.2}
+td{padding:5px}tbody th{vertical-align:middle;font-size:16px;font-weight:600;min-width:112px}
+.other{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;align-items:end}
+footer p{max-width:62ch}footer a{color:inherit;font-weight:600}footer p+p{margin-top:8px}
+#bar{display:none}
+@media(max-width:960px){html{scroll-padding-block:16px 76px}main{grid-template-columns:minmax(0,1fr);gap:8px}aside{position:static}.req{grid-template-columns:minmax(0,1fr);gap:32px}.other{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bar{display:flex;position:sticky;bottom:0;z-index:3;background:var(--pane);color:#fff;align-items:center;justify-content:space-between;gap:12px;padding:9px max(16px,3vw)}
+#bar b{font:700 27px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}#bar .go{width:auto;padding:0 18px;font-size:16px}
+table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 0;border-top:1px solid var(--line);align-items:end}tbody th{grid-column:1/-1;font-size:18px}td::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft);line-height:1.2;margin-bottom:4px}}
+@media(max-width:560px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}tr{grid-template-columns:repeat(2,minmax(0,1fr))}.len{grid-template-columns:minmax(0,1fr) 104px}.row .opt{flex:1 0 auto}#sum{font-size:46px}}
+</style></head><body>
+<header><div class="wrap"><h1>Cik maksās jūsu žogs?</h1><p>Izvēlieties žogu un vārtus, cena mainīsies uzreiz. Šis ir paraugs, un visas cenas tajā ir izdomātas.</p></div></header>
+<svg id="scene" role="img" aria-label="Izvēlētā žoga zīmējums mērogā"></svg>
+<div id="cap"><div class="wrap" id="capt"></div></div>
+
+<div class="wrap"><main><form id="cfg">
+<fieldset><legend>Žoga veids</legend><div class="opts types" id="types"></div></fieldset>
+<fieldset><legend>Garums kopā ar vārtiem</legend><div class="len"><input type="range" id="lenr" min="5" max="200" step="1" aria-label="Garums metros"><label class="unit"><input type="number" id="len" min="5" max="1000" step="0.5" inputmode="decimal" aria-label="Garums metros, precīzi"><i>m</i></label></div></fieldset>
+<fieldset><legend>Augstums</legend><div class="row" id="hs"></div></fieldset>
+<fieldset><legend>Krāsa</legend><div class="row" id="cols"></div></fieldset>
+<fieldset><legend>Iebraucamie vārti</legend><div class="row" id="gates"></div>
+<div id="gx" class="two"><div><label class="lab" for="gw">Vārtu platums</label><label class="unit"><input type="number" id="gw" min="2.5" max="8" step="0.1" inputmode="decimal"><i>m</i></label></div><label class="chk" style="align-self:end"><input type="checkbox" id="auto">Automātika ar pulti</label></div></fieldset>
+<fieldset><legend>Vārtiņi un stūri</legend><div class="two"><div><span class="lab">Gājēju vārtiņi, 1 m</span><div class="step" data-k="wick" data-max="4"><button type="button" aria-label="Mazāk vārtiņu">−</button><output></output><button type="button" aria-label="Vairāk vārtiņu">+</button></div></div>
+<div><span class="lab">Žoga stūri</span><div class="step" data-k="corn" data-max="12"><button type="button" aria-label="Mazāk stūru">−</button><output></output><button type="button" aria-label="Vairāk stūru">+</button></div></div></div></fieldset>
+<fieldset style="margin-bottom:12px"><legend>Darbi un piegāde</legend><div class="two"><div><label class="chk"><input type="checkbox" id="inst">Uzstādīšana</label><label class="chk"><input type="checkbox" id="demo">Vecā žoga nojaukšana</label></div><div><label class="lab" for="km">Attālums līdz objektam</label><label class="unit"><input type="number" id="km" min="0" max="500" step="1" inputmode="numeric"><i>km</i></label></div></div></fieldset>
+<button type="button" id="reset">Sākt no jauna</button>
+</form>
+<aside><h2>Aptuvenā cena</h2><div id="sum" aria-live="polite"></div><p class="s" id="perm"></p><p id="err" role="alert" hidden></p><ul id="lines"></ul><a class="go" href="#pieprasijums">Sagatavot pieprasījumu</a><p class="s" style="margin-top:12px">Cenas ar PVN. Precīzu summu nosaka pēc uzmērīšanas.</p></aside></main></div>
+
+<section class="band" id="pieprasijums"><div class="wrap req"><div><h2>Pieprasījums ar visiem izmēriem</h2><form id="ask" novalidate>
+<div><label class="lab" for="nm">Vārds</label><input id="nm" type="text" autocomplete="name"></div>
+<div><label class="lab" for="ct">Tālrunis vai e-pasts</label><input id="ct" type="text"></div>
+<div><label class="lab" for="nt">Piezīmes, ja ir</label><textarea id="nt" rows="3"></textarea></div>
+<p id="aerr" role="alert" style="color:var(--bad);font-weight:500" hidden></p>
+<button class="go">Parādīt gatavo pieprasījumu</button><p class="hint">Paraugā nekas netiek nosūtīts.</p></form></div>
+<div class="mail"><h3 id="mh">Šādu ziņu saņemtu uzņēmums</h3><pre id="msg"></pre><button type="button" id="copy">Kopēt ziņu</button></div></div></section>
+
+<section class="band"><div class="wrap"><div class="top"><div><h2>Cenas uzņēmums maina pats</h2><p>Šo daļu klients neredz. Pamainiet jebkuru skaitli, un aprēķins augšā uzreiz rēķina ar jauno cenu. Visas cenas eiro ar PVN.</p></div><button type="button" id="preset">Atjaunot parauga cenas</button></div>
+<table><thead id="pth"></thead><tbody id="ptb"></tbody></table><div class="other" id="oth"></div></div></section>
+<footer class="band"><div class="wrap"><h2>Gribat šādu savā mājaslapā?</h2><p style="margin-top:10px">Kalkulatoru pielāgoju jūsu žogiem, cenām un izskatam, un pieprasījumi nāk uz jūsu e-pastu. Cenu pasaku pirms darba sākuma.</p><p>Valdis Viška, Jelgava, <a href="mailto:valdis@protu.lv?subject=%C5%BDoga%20kalkulators">valdis@protu.lv</a></p></div></footer>
+<div id="bar"><b id="bsum"></b><a class="go" href="#pieprasijums">Pieprasījums</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='zogs1';
+const T=[['siets','Sieta žogs'],['panelis','3D paneļi'],['staketa','Štaketu žogs'],['lameles','Horizontālās lameles']];
+const HS=[1.2,1.5,1.7,2];
+const C=[['7016','Antracīts','#383e42','RAL 7016'],['8017','Brūns','#4a3328','RAL 8017'],['6005','Tumši zaļš','#0f4336','RAL 6005'],['zn','Cinkots','#a7b0b5','bez krāsojuma']];
+const G=[['nav','Bez vārtiem'],['div','Divviru'],['bid','Bīdāmie']];
+// Vienīgā vieta ar cenām. Rinda: 4 augstumi €/m, uzstādīšana €/m, vārtiņi €/gab., divviru €/m, bīdāmie €/m
+const P0={t:{siets:[14,17,20,24,16,240,180,320],panelis:[22,26,30,35,18,280,210,350],staketa:[48,58,66,78,26,390,290,450],lameles:[75,92,105,124,30,480,360,540]},
+ o:{corner:35,paint:8,auto:650,wi:90,gi:220,demo:7,km:0.9}};
+const PC=['1,2 m, €/m','1,5 m, €/m','1,7 m, €/m','2 m, €/m','Uzstādīšana, €/m','Vārtiņi, €/gab.','Divviru vārti, €/m','Bīdāmie vārti, €/m'];
+const OL={corner:'Stūra stabs, €/gab.',paint:'Krāsojums, %',auto:'Vārtu automātika, €',wi:'Vārtiņu uzstādīšana, €',gi:'Vārtu uzstādīšana, €',demo:'Vecā žoga nojaukšana, €/m',km:'Piegāde, €/km'};
+const S0={type:'staketa',len:48,h:1.5,col:'7016',gate:'bid',gw:4,auto:true,wick:1,corn:2,inst:true,demo:false,km:25};
+const clone=o=>JSON.parse(JSON.stringify(o)),ok=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
+let S={...S0},P=clone(P0);
+const f=(n,d=0)=>new Intl.NumberFormat('lv-LV',{maximumFractionDigits:d,useGrouping:'always'}).format(n),eur=n=>f(Math.round(n))+' €';
+const name=(a,k)=>a.find(x=>x[0]===k)[1];
+function load(s,p){
+ if(s){const n={...S0,...s};if(T.some(x=>x[0]===n.type)&&HS.includes(n.h)&&C.some(x=>x[0]===n.col)&&G.some(x=>x[0]===n.gate)&&ok(n.len,5,1000)&&ok(n.gw,2.5,8)&&ok(n.km,0,500)&&ok(n.wick,0,4)&&ok(n.corn,0,12))S=n}
+ if(p&&p.t&&p.o){for(const k in P.t)P.t[k].forEach((v,i)=>{const x=p.t[k]?.[i];if(ok(x,0,1e5))P.t[k][i]=x});for(const k in P.o)if(ok(p.o[k],0,1e5))P.o[k]=p.o[k]}}
+function calc(s,p){
+ const t=p.t[s.type],gw=s.gate==='nav'?0:s.gw,fm=Math.round((s.len-gw-s.wick)*100)/100;
+ if(fm<0)return{fm};
+ const L=[],add=(n,v)=>{if(v>0)L.push([n,Math.round(v)])};
+ const a=fm*t[HS.indexOf(s.h)],w=s.wick*t[5],g=gw*t[s.gate==='div'?6:7];
+ add('Žogs, '+f(fm,1)+' m',a);add('Stūra stabi, '+s.corn+' gab.',s.corn*p.o.corner);add('Vārtiņi, '+s.wick+' gab.',w);
+ add((s.gate==='div'?'Divviru':'Bīdāmie')+' vārti, '+f(gw,1)+' m',g);
+ if(s.col!=='zn')add('Krāsojums',(a+w+g)*p.o.paint/100);
+ if(gw&&s.auto)add('Vārtu automātika',p.o.auto);
+ if(s.inst)add('Uzstādīšana',fm*t[4]+s.wick*p.o.wi+(gw?p.o.gi:0));
+ if(s.demo)add('Vecā žoga nojaukšana',s.len*p.o.demo);
+ add('Piegāde, '+f(s.km)+' km',s.km*p.o.km);
+ return{fm,L,sum:L.reduce((q,x)=>q+x[1],0),sec:Math.ceil(fm/2.5)}}
+
+// Zīmējums
+const R=(x,y,w,h,c,e='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" fill="${c}" ${e}/>`;
+let uid=0;
+function infill(type,x,y,w,h,s,c){ // x,y,w,h pikseļos; s = px/m
+ if(w<=1)return'';let o='',i;
+ if(type==='staketa'){o+=R(x,y+h*.18,w,s*.04,c,'opacity=".75"')+R(x,y+h*.8,w,s*.04,c,'opacity=".75"');const n=Math.max(1,Math.round(w/(s*.15))),st=w/n;for(i=0;i<n;i++)o+=R(x+i*st+st*.13,y,st*.74,h,c,`rx="${(st*.16).toFixed(1)}"`)+R(x+i*st+st*.4,y+2,st*.12,h-3,'#fff','opacity=".13"')}
+ else if(type==='lameles'){const n=Math.round(h/(s*.12)),st=h/n;for(i=0;i<n;i++)o+=R(x,y+i*st,w,st*.84,c)+R(x,y+i*st,w,Math.max(1,st*.14),'#fff','opacity=".18"')}
+ else if(type==='panelis'){let d='';const n=Math.max(1,Math.round(w/(s*.1)));for(i=0;i<=n;i++)d+=`M${(x+i*w/n).toFixed(1)} ${y.toFixed(1)}v${h.toFixed(1)}`;const m=Math.round(h/(s*.2));for(i=0;i<=m;i++)d+=`M${x.toFixed(1)} ${(y+h*.03+i*h*.94/m).toFixed(1)}h${w.toFixed(1)}`;
+  o+=`<path d="${d}" stroke="${c}" stroke-width="${Math.max(.8,s*.012)}" fill="none"/>`;for(const k of[.12,.5,.86])o+=R(x,y+h*k,w,s*.035,c,'opacity=".7"')}
+ else{const id='m'+(++uid),q=s*.13;o+=`<pattern id="${id}" width="${q}" height="${q}" patternUnits="userSpaceOnUse"><path d="M0 0L${q} ${q}M${q} 0L0 ${q}" stroke="${c}" stroke-width="${Math.max(.8,s*.011)}"/></pattern>`+R(x,y,w,h,`url(#${id})`)+R(x,y,w,s*.02,c)+R(x,y+h-s*.02,w,s*.02,c)}
+ return o}
+function draw(){
+ const el=$('scene'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const c=C.find(x=>x[0]===S.col)[2],gw=S.gate==='nav'?0:S.gw,fm=S.len-gw-S.wick;
+ const need=1.7+(S.wick?3.5:0)+(gw?gw+1.8:3.6),s=Math.min(W/need,(H-46)/3.1,92),V=W/s,gy=H-46,full=S.len<=V-1.2;
+ const open=[];for(let i=0;i<(full?S.wick:Math.min(1,S.wick));i++)open.push(['w',1]);if(gw)open.push(['g',gw]);
+ let o='',x;
+ // fons
+ o+=`<path d="M0 ${gy}V${gy-s*1.5}Q${W*.25} ${gy-s*2.5} ${W*.52} ${gy-s*1.55}T${W} ${gy-s*1.9}V${gy}Z" fill="var(--far)"/>`;
+ const hs=s*.78,hx=W*(W>700?.56:.5),hw=hs*7,wy=gy-hs*2.6;
+ const tree=(tx,h)=>{let q=R(tx-s*.06,gy-s*.4,s*.12,s*.4,'var(--roof)');for(let i=0;i<3;i++){const b=gy-s*.3-i*h*.25,ww=h*(.27-i*.06);q+=`<path d="M${tx-ww} ${b}Q${tx} ${b+h*.05} ${tx+ww} ${b}L${tx} ${b-h*.44}Z" fill="var(--earth)"/>`}return q};
+ o+=tree(W*.1,s*3)+tree(W*.17,s*2.3)+(W>700?tree(W*.95,s*3):'');
+ o+=R(hx,wy,hw,hs*2.6,'var(--wall)')+R(hx+hw*.7,wy,hw*.3,hs*2.6,'#000','opacity=".07"')+`<path d="M${hx-hs*.4} ${wy}L${hx+hs*.7} ${wy-hs*1.5}H${hx+hw-hs*.7}L${hx+hw+hs*.4} ${wy}Z" fill="var(--roof)"/>`+R(hx+hw*.68,wy-hs*1.95,hs*.5,hs*.9,'var(--roof)');
+ for(const k of[.08,.3,.76])o+=R(hx+hw*k,wy+hs*.5,hs*1.05,hs*1.15,'var(--win)')+R(hx+hw*k+hs*.49,wy+hs*.5,hs*.07,hs*1.15,'var(--wall)');
+ o+=R(hx+hw*.55,wy+hs*.5,hs*.9,hs*2.1,'var(--roof)');
+ o+=R(0,gy-s*.12,W,H,'var(--grass)');
+ if(fm>=0){
+  const n=open.length+1,parts=[];
+  if(full){x=(W-S.len*s)/2;for(let i=0;i<n;i++){parts.push(['f',fm/n]);if(open[i])parts.push(open[i])}}
+  else{x=-.8*s;for(let i=0;i<n;i++){parts.push(['f',i<n-1?2.5:V+3]);if(open[i])parts.push(open[i])}}
+  const h=S.h*s,y=gy-h,pw=Math.max(3,s*.07),post=px=>R(px-pw/2,y-s*.05,pw,h+s*.05,c)+R(px-pw/2,y-s*.05,pw*.3,h+s*.05,'#fff','opacity=".2"');
+  // cilvēks aiz žoga
+  let px,cx=x,best=0;for(const[k,w]of parts){const a=Math.max(cx,0),b=Math.min(cx+w*s,W);if(k==='f'&&b-a>=best){best=b-a;px=Math.min(a+Math.min((b-a)/2,s*1.6),W-s*.5)}cx+=w*s}
+  const m=1.75*s;if(best>s*.5)o+=`<g fill="var(--man)"><circle cx="${px}" cy="${gy-m+m*.075}" r="${m*.075}"/><path d="M${px-m*.13} ${gy-m*.78}q0 ${-m*.05} ${m*.05} ${-m*.05}h${m*.16}q${m*.05} 0 ${m*.05} ${m*.05}v${m*.33}h${-m*.05}V${gy}h${-m*.07}v${-m*.42}h${-m*.02}V${gy}h${-m*.07}V${gy-m*.45}h${-m*.05}z"/></g>`;
+  o+=`<path d="M0 ${gy}h${W}v${s*.12}H0z" fill="#000" opacity=".12"/>`;
+  let posts='',gx=null;const fr=Math.max(3,s*.06);
+  for(const[k,w]of parts){const ww=w*s;
+   if(k==='f'){o+=infill(S.type,x,y,ww,h-s*.05,s,c);for(let q=0;q<w-.3;q+=2.5)posts+=post(x+q*s);posts+=post(x+ww)}
+   else{const yy=y+s*.02,hh=h-s*.08,two=k==='g'&&S.gate==='div'?2:1,lw=ww/two;
+    for(let i=0;i<two;i++){const lx=x+i*lw+pw*.7,l=lw-pw*1.4;o+=infill(S.type,lx+fr,yy+fr,l-2*fr,hh-2*fr,s,c)+`<rect x="${lx+fr/2}" y="${yy+fr/2}" width="${l-fr}" height="${hh-fr}" fill="none" stroke="${c}" stroke-width="${fr}"/>`;
+     if(k==='w'||two===2){const kx=k==='w'?lx+l-fr*1.6:i?lx+fr*.6:lx+l-fr*1.6;o+=R(kx,yy+hh*.5,Math.max(4,s*.05),Math.max(8,s*.15),'var(--tape)')}}
+    if(k==='g'){gx=[x,ww];if(S.gate==='bid')o+=R(x,gy-s*.1,ww,s*.09,c)+R(x,gy,ww+s*.8,Math.max(2,s*.03),'#1b2328');
+     if(S.auto){const bx=x+ww+s*.12;posts+=R(bx,gy-s*.42,s*.26,s*.42,'#e9edef','stroke="#1b2328"')+R(x+ww-s*.05,y-s*.19,s*.1,s*.14,'var(--tape)','rx="2"')}}}
+   x+=ww}
+  o+=posts;
+  // mērlenta
+  const lab=(cx,cy,t)=>{const lw=t.length*8.2+14;return R(cx-lw/2,cy-13,lw,26,'var(--tape)','rx="3"')+`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="15" font-weight="600" fill="#1b2328">${t}</text>`};
+  const tx=full?Math.max(18,(W-S.len*s)/2-24):24;
+  o+=R(tx-3,y,6,h,'var(--tape)')+R(tx-10,y-1,20,3,'var(--tape)')+R(tx-10,gy-2,20,3,'var(--tape)')+lab(Math.max(tx,36),y-18,f(S.h,1)+' m');
+  if(gx){o+=R(gx[0],gy+20,gx[1],6,'var(--tape)')+R(gx[0]-1,gy+13,3,20,'var(--tape)')+R(gx[0]+gx[1]-2,gy+13,3,20,'var(--tape)')+lab(gx[0]+gx[1]/2,gy+23,f(gw,1)+' m')}
+ }
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=o;
+ $('capt').textContent=(full?'Viss žogs, '+f(S.len,1)+' m.':'Redzams '+f(Math.floor(V))+' m posms no '+f(S.len,1)+' m.')+' Mērogam cilvēks 1,75 m augumā.'}
+
+function message(){const r=calc(S,P);if(r.fm<0)return'Vispirms palieliniet žoga garumu, lai tajā ietilptu vārti.';
+ const col=C.find(x=>x[0]===S.col),v=i=>$(i).value.trim();
+ return['Vārds: '+(v('nm')||'(klienta vārds)'),'Saziņa: '+(v('ct')||'(tālrunis vai e-pasts)'),'',
+ 'Žogs: '+name(T,S.type)+', '+f(S.h,1)+' m augsts','Kopējais garums: '+f(S.len,1)+' m, no tā žogs '+f(r.fm,1)+' m (ap '+r.sec+' posmiem)','Krāsa: '+col[1]+', '+col[3],'Stūri: '+S.corn,'Vārtiņi: '+(S.wick||'nav'),
+ 'Iebraucamie vārti: '+(S.gate==='nav'?'nav':name(G,S.gate).toLowerCase()+', '+f(S.gw,1)+' m'+(S.auto?', ar automātiku':', bez automātikas')),
+ 'Uzstādīšana: '+(S.inst?'jā':'nē'),'Vecā žoga nojaukšana: '+(S.demo?'jā':'nē'),'Attālums: '+f(S.km)+' km','','Klients redzēja cenu: '+eur(r.sum)+' ar PVN',...(v('nt')?['','Piezīmes: '+v('nt')]:[])].join('\n')}
+function out(){const r=calc(S,P),bad=r.fm<0;
+ $('sum').textContent=$('bsum').textContent=bad?'–':eur(r.sum);$('err').hidden=!bad;$('err').textContent='Vārti ir platāki par visu žogu. Palieliniet garumu vismaz līdz '+f(S.len-r.fm,1)+' m.';
+ $('perm').textContent=bad?'':'Vidēji '+eur(r.sum/S.len)+' par metru';
+ $('lines').innerHTML=bad?'':r.L.map(([n,v])=>`<li><span>${n}</span><b>${eur(v)}</b></li>`).join('');
+ $('msg').textContent=message();$('gx').hidden=S.gate==='nav';
+ document.querySelectorAll('.step').forEach(e=>{const v=S[e.dataset.k],[a,b]=e.querySelectorAll('button');e.querySelector('output').textContent=v;a.disabled=v<=0;b.disabled=v>=+e.dataset.max});
+ try{localStorage.setItem(KEY,JSON.stringify({S,P}))}catch(e){}
+ draw()}
+function put(){ // stāvoklis -> lauki
+ for(const[n,v]of[['type',S.type],['h',S.h],['col',S.col],['gate',S.gate]])document.querySelectorAll(`input[name=${n}]`).forEach(e=>e.checked=e.value===String(v));
+ for(const k of['len','gw','km']){$(k).value=S[k];$(k).removeAttribute('aria-invalid')}$('lenr').value=S.len;for(const k of['auto','inst','demo'])$(k).checked=S[k];out()}
+function putP(){
+ $('pth').innerHTML='<tr><th>Žoga veids</th>'+PC.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+ $('ptb').innerHTML=T.map(([k,n])=>`<tr><th scope="row">${n}</th>`+PC.map((l,i)=>`<td data-l="${l}"><input type="number" min="0" step="0.01" inputmode="decimal" id="p-${k}-${i}" data-t="${k}" data-i="${i}" value="${P.t[k][i]}" aria-label="${n}: ${l}"></td>`).join('')+'</tr>').join('');
+ $('oth').innerHTML=Object.keys(OL).map(k=>`<div><label class="lab" for="o-${k}">${OL[k]}</label><input type="number" min="0" step="0.01" inputmode="decimal" id="o-${k}" data-o="${k}" value="${P.o[k]}"></div>`).join('')}
+const num=(e,a,b)=>{const v=parseFloat(e.value),g=ok(v,a,b);g?e.removeAttribute('aria-invalid'):e.setAttribute('aria-invalid','true');return g?v:null};
+
+function start(){
+ let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ load(sv?.S,sv?.P);
+ const radio=(n,v,h)=>`<label class="opt"><input type="radio" name="${n}" id="${n}-${v}" value="${v}"><span>${h}</span></label>`;
+ $('types').innerHTML=T.map(([k,n])=>radio('type',k,`<svg viewBox="0 0 160 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${infill(k,-4,14,168,58,62,'#383e42')}</svg>${n}`)).join('');
+ $('hs').innerHTML=HS.map(h=>radio('h',h,f(h,1)+' m')).join('');
+ $('cols').innerHTML=C.map(([k,n,c])=>radio('col',k,`<i class="dot" style="background:${c}"></i>${n}`)).join('');
+ $('gates').innerHTML=G.map(([k,n])=>radio('gate',k,n)).join('');
+ putP();put();
+ new ResizeObserver(draw).observe($('scene'))}
+$('cfg').addEventListener('submit',e=>e.preventDefault());
+$('cfg').addEventListener('input',e=>{const t=e.target;
+ if(t.type==='radio')S[t.name]=t.name==='h'?+t.value:t.value;
+ else if(t.type==='checkbox')S[t.id]=t.checked;
+ else if(t.id==='lenr'){S.len=+t.value;$('len').value=S.len;$('len').removeAttribute('aria-invalid')}
+ else{const v=num(t,+t.min,+t.max);if(v===null)return;S[t.id]=v;if(t.id==='len')$('lenr').value=v}
+ out()});
+$('cfg').addEventListener('focusout',e=>{const t=e.target;if(t.type==='number'&&t.getAttribute('aria-invalid')){t.value=S[t.id];t.removeAttribute('aria-invalid')}});
+document.querySelectorAll('.step').forEach(e=>e.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;S[e.dataset.k]+=b===e.lastElementChild?1:-1;out()}));
+$('reset').addEventListener('click',()=>{S={...S0};put()});
+$('preset').addEventListener('click',()=>{P=clone(P0);putP();out()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.t||d.o){const v=num(t,0,1e5);if(v===null)return;d.t?P.t[d.t][d.i]=v:P.o[d.o]=v;out()}});
+$('ask').addEventListener('input',()=>{$('msg').textContent=message()});
+$('ask').addEventListener('submit',e=>{e.preventDefault();const n=!$('nm').value.trim(),c=$('ct').value.trim(),cb=!(/^\S+@\S+\.\S+$/.test(c)||c.replace(/\D/g,'').length>=8),bad=calc(S,P).fm<0;
+ $('nm').setAttribute('aria-invalid',n);$('ct').setAttribute('aria-invalid',cb);$('aerr').hidden=!(n||cb||bad);
+ $('aerr').textContent=n?'Ierakstiet vārdu.':cb?'Ierakstiet tālruni ar vismaz 8 cipariem vai e-pasta adresi.':'Vispirms palieliniet žoga garumu, lai tajā ietilptu vārti.';
+ if(n){$('nm').focus();return}if(cb){$('ct').focus();return}if(bad)return;
+ $('msg').textContent=message();$('mh').textContent='Pieprasījums ir gatavs';$('mh').scrollIntoView({block:'center'})});
+$('copy').addEventListener('click',async()=>{let t='Nokopēts';try{await navigator.clipboard.writeText($('msg').textContent)}catch(e){t='Neizdevās, iezīmējiet tekstu';getSelection().selectAllChildren($('msg'))}$('copy').textContent=t;setTimeout(()=>$('copy').textContent='Kopēt ziņu',2500)});
+start();
+}
+</script></body></html>
