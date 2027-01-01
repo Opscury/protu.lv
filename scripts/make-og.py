@@ -82,3 +82,8 @@ card(
     [("Interaktīva karte", INK), ("un maršrutu", INK), ("plānotājs.", AMBER)],
     "No €900 · protu.lv/interaktivas-kartes",
 )
+card(
+    "og-uzlauzta.png",
+    [("Uzlauztas", INK), ("WordPress lapas", INK), ("tīrīšana.", AMBER)],
+    "€190 · protu.lv/uzlauzta-majaslapa",
+)

@@ -33,3 +33,7 @@ NODE_ENV=production is set in the Windows user environment, so `npm install` ski
 - Own package: tourist route planner demo, embedded on `/interaktivas-kartes/`. Static files, no API keys, no outside services. Data rebuild and deploy: `karte/README.md`.
 - The 62 MB base map (`latgale.pmtiles`) is not in git; on the server it lives outside the releases.
 - Prices for maps are only in `src/data/maps.ts` (the text on `og-kartes.png` comes from `scripts/make-og.py`).
+
+## /uzlauzta-majaslapa/ (1 Jan 2027)
+
+- Hacked WordPress cleanup offer. Prices and the `DRAFT` switch are only in `src/data/hacked.ts` (the €190 on `og-uzlauzta.png` comes from `scripts/make-og.py`). While `DRAFT` is true the address works but is noindex, out of the sitemap and not in the price list on /pakalpojumi/.

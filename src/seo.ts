@@ -14,6 +14,7 @@ import { landingHref, landingRoute, landings, type Landing } from './data/landin
 import { isVisibilityPath, page as visibilityPage, prices as visibilityPrices, VISIBILITY_PATH } from './data/visibility'
 import { GUESTHOUSE_PATH, isGuesthousePath, page as guesthousePage, prices as guesthousePrices } from './data/guesthouse'
 import { isMapsPath, MAPS_PATH, page as mapsPage, prices as mapsPrices } from './data/maps'
+import { DRAFT as HACKED_DRAFT, HACKED_PATH, isHackedPath, page as hackedPage, prices as hackedPrices } from './data/hacked'
 import type { Lang } from './types'
 
 /** Virsraksts, apraksts, kanoniskā adrese un JSON-LD katrai lapai.
@@ -342,7 +343,50 @@ function mapsJsonLd() {
   ]
 }
 
+function hackedJsonLd() {
+  const url = pageUrl(HACKED_PATH, 'lv')
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: 'Uzlauztas WordPress mājaslapas tīrīšana',
+      description: hackedPage.description,
+      serviceType: 'Hacked WordPress site cleanup',
+      url,
+      provider,
+      areaServed,
+      offers: [
+        { '@type': 'Offer', name: 'Tīrīšana', price: hackedPrices.cleanup, priceCurrency: 'EUR' },
+        {
+          '@type': 'Offer',
+          name: 'Uzturēšana',
+          priceCurrency: 'EUR',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: hackedPrices.care,
+            priceCurrency: 'EUR',
+            unitCode: 'MON',
+            unitText: 'month',
+          },
+        },
+      ],
+    },
+  ]
+}
+
 export function pageMeta(path: string, lang: Lang): PageMeta {
+  if (!isPersonal && isHackedPath(path)) {
+    return {
+      title: `${hackedPage.title} · protu.lv`,
+      description: hackedPage.description,
+      path: HACKED_PATH,
+      jsonLd: hackedJsonLd(),
+      lvOnly: true,
+      noindex: HACKED_DRAFT,
+      image: hackedPage.image,
+    }
+  }
   if (!isPersonal && isMapsPath(path)) {
     return {
       title: `${mapsPage.title} · protu.lv`,
@@ -574,6 +618,7 @@ export const prerenderPaths = isPersonal
       VISIBILITY_PATH,
       GUESTHOUSE_PATH,
       MAPS_PATH,
+      HACKED_PATH,
     ]
 
 /** Gadījuma izpētes nav iepriekšrenderētas (tās lasa ekrāna platumu jau pirmajā renderī), bet tām ir
@@ -617,6 +662,7 @@ export function sitemapXml() {
         { path: VISIBILITY_PATH, lastmod: undefined },
         { path: GUESTHOUSE_PATH, lastmod: undefined },
         { path: MAPS_PATH, lastmod: undefined },
+        ...(HACKED_DRAFT ? [] : [{ path: HACKED_PATH, lastmod: undefined }]),
       ]
   const blogEntries = blogPaths.map(
     ({ path, lastmod }) => `  <url>

@@ -1,5 +1,6 @@
 import type { Lang, Localized } from '../types'
 import { GUESTHOUSE_PATH, prices as guesthousePrices } from './guesthouse'
+import { DRAFT as HACKED_DRAFT, HACKED_PATH, prices as hackedPrices } from './hacked'
 import { MAPS_PATH, prices as mapsPrices } from './maps'
 import { prices as visibilityPrices, VISIBILITY_PATH } from './visibility'
 
@@ -95,6 +96,21 @@ export const offers: PriceRow[] = [
     },
     cardPrice: { parts: [{ amount: visibilityPrices.setup }] },
   },
+  ...(HACKED_DRAFT
+    ? []
+    : [
+        {
+          slug: 'uzlauzta-majaslapa',
+          href: HACKED_PATH,
+          lvOnly: true,
+          problem: { lv: 'Lapā ir sveši kazino raksti', en: 'Someone else’s casino posts are on your site' },
+          scope: {
+            lv: 'Iztīru uzlauztu WordPress lapu un aizveru caurumus',
+            en: 'I clean a hacked WordPress site and close the holes',
+          },
+          cardPrice: { from: true, parts: [{ amount: hackedPrices.cleanup }] },
+        },
+      ]),
 ]
 
 /** Muzejiem un tūrisma iestādēm: cits lasītājs, tāpēc sava grupa cenrāža beigās. */
